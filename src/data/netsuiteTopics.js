@@ -69,11 +69,17 @@ export const netsuiteTopics = [
   },
   {
     slug: 'netsuite-salesforce-integration',
+    // 2026-12-03, Search Console (45 days): 857 impressions, 0 clicks. Head terms at ~70; the asks already in the top
+    // 10 are about quotes reaching NetSuite billing (62 impressions at ~9), CPQ timeline (~1), connector pricing (~5)
+    // and implementation cost (~4.5), so the title, description and FAQs now say quotes, CPQ, connector and cost.
+    // Oracle's Salesforce Connector checked on docs.oracle.com the same day (section_0602040117,
+    // article_2155722791): runs in the NetSuite Connector Platform SuiteApp, OneWorld with a subsidiary, Salesforce
+    // edition with API access; the pages state no price and no record list, so neither is claimed here.
     status: 'published',
-    updatedAt: '2026-10-05',
-    title: 'NetSuite Salesforce Integration: Cost, Timeline and Approach',
+    updatedAt: '2026-12-03',
+    title: 'NetSuite Salesforce Integration: Connectors, CPQ Quotes and Cost',
     description:
-      'How to integrate Salesforce with Oracle NetSuite: which system owns accounts, quotes and orders, what a connector, middleware or custom build costs, and the sync mistakes that create duplicate customers.',
+      'Connecting Salesforce to NetSuite: Oracle’s Salesforce Connector, Celigo or custom code; how quotes and CPQ reach NetSuite orders and billing; what drives cost and timeline; and the sync mistakes that create duplicate customers.',
     h1: 'NetSuite + Salesforce integration: quote in one, invoice in the other',
     lede:
       'Salesforce runs the sales process and NetSuite runs the money. The integration is the handoff between them: a closed deal becomes a NetSuite customer and sales order, and invoices, payments and order status flow back so sales can see them without a NetSuite login.',
@@ -84,6 +90,7 @@ export const netsuiteTopics = [
       'Products and prices are the second decision. If Salesforce price books are kept by hand, they drift from NetSuite price levels within months. Most teams make NetSuite the owner of items and list prices and push them one way into Salesforce products and price book entries, and let reps discount on the opportunity line. Whether that discount reaches NetSuite as a line rate or a separate discount item has to be decided before the first order syncs.',
     ],
     decisionTable: [
+      { option: 'Oracle’s Salesforce Connector (NetSuite Connector Platform SuiteApp)', bestFor: 'OneWorld accounts that want the connector Oracle supports, with standard flows.', tradeoff: 'Needs OneWorld with at least one subsidiary and a Salesforce edition with API access; check which records it syncs against your flows, and its price with Oracle.' },
       { option: 'Integration app (e.g. Celigo’s Salesforce–NetSuite app)', bestFor: 'Standard account, opportunity-to-order and invoice flows with modest customization.', tradeoff: 'Annual license; custom objects and approval rules push against its templates.' },
       { option: 'General middleware', bestFor: 'Several systems besides Salesforce, with a team that wants one place to watch every flow.', tradeoff: 'Mappings and business rules live in a vendor tool rather than in code.' },
       { option: 'Custom (Salesforce Apex/Flows + NetSuite RESTlets or REST API)', bestFor: 'CPQ or custom objects, multi-subsidiary rules, or a portal reading both systems.', tradeoff: 'You own the code, its monitoring and its tests.' },
@@ -106,7 +113,15 @@ export const netsuiteTopics = [
     faqs: [
       {
         q: 'Does NetSuite have a native Salesforce integration?',
-        a: 'Oracle does not ship a built-in Salesforce sync in NetSuite. Teams use an integration app or middleware (Celigo is common), or build a custom integration on the Salesforce APIs and NetSuite RESTlets or REST web services.',
+        a: 'Oracle offers a Salesforce Connector that runs in the NetSuite Connector Platform SuiteApp. Its setup guide requires a NetSuite OneWorld account with at least one subsidiary and a Salesforce edition with API access, and an administrator to install it. The alternatives are an integration app or middleware (Celigo is common) or a custom integration on the Salesforce APIs and NetSuite RESTlets or REST web services.',
+      },
+      {
+        q: 'How do Salesforce quotes (or CPQ quotes) get to NetSuite billing?',
+        a: 'Usually not as quotes. The quote stays in Salesforce until the deal is won; at closed-won the integration turns the accepted quote’s lines into a NetSuite sales order, and NetSuite bills from that order. Whatever tool you use, check three things: that CPQ bundles and discounts arrive as NetSuite items and rates finance recognizes, that subscription or milestone terms become the right billing schedule in NetSuite, and that invoice status flows back so the rep sees the deal was billed.',
+      },
+      {
+        q: 'What decides the cost and timeline of a Salesforce NetSuite integration?',
+        a: 'Mostly the scope, not the tool: how many records sync (accounts, products and prices, orders, invoices, payments), whether any sync both ways, whether CPQ bundles or subscriptions are involved, and how many subsidiaries and currencies the rules must handle. A one-way handoff from closed-won to sales order with invoices flowing back is the short version; CPQ with subscription billing is the long one. The cost table on this page gives a range for each approach.',
       },
       {
         q: 'Should Salesforce or NetSuite own customer records?',
@@ -175,12 +190,15 @@ export const netsuiteTopics = [
   },
   {
     slug: 'netsuite-bigcommerce-integration',
+    // 2026-12-03, Search Console (45 days): "bigcommerce netsuite integration" 138 impressions at ~56, "netsuite
+    // bigcommerce integration" 51 at ~43, "bigcommerce netsuite connector" 36 at ~32, plus B2B Edition asks;
+    // "Connector" and the B2B FAQs answer those.
     status: 'published',
-    updatedAt: '2026-10-05',
-    title: 'NetSuite BigCommerce Integration: Cost, Timeline and Approach',
+    updatedAt: '2026-12-03',
+    title: 'NetSuite BigCommerce Integration & Connector: Cost and B2B',
     description:
       'How to integrate BigCommerce with Oracle NetSuite: catalog and variants, B2B price lists, orders and fulfillments, and when a connector stops being enough.',
-    h1: 'NetSuite + BigCommerce integration: catalog, prices and orders',
+    h1: 'NetSuite BigCommerce integration and connector: catalog, prices and orders',
     lede:
       'BigCommerce stores often connect to NetSuite through Oracle’s NetSuite Connector or an integration app, and that works for standard catalogs. The cost and risk rise with B2B pricing, customer-specific catalogs and products that NetSuite stores as kits or matrix items.',
     estimate: { system: 'bigcommerce', records: ['items', 'inventory', 'pricing', 'orders', 'fulfillments'], direction: 'two-way' },
@@ -221,6 +239,14 @@ export const netsuiteTopics = [
       {
         q: 'How are BigCommerce variants mapped to NetSuite?',
         a: 'Usually each BigCommerce variant maps to a NetSuite matrix child item by SKU, and the BigCommerce product maps to the matrix parent. Items that are not matrix items in NetSuite need a mapping table.',
+      },
+      {
+        q: 'Should I use a BigCommerce NetSuite connector or a custom integration?',
+        a: 'Start with a connector when the store sells standard products at list prices from one warehouse: items, stock, orders and tracking numbers are what connectors do well. Move to middleware or custom code when wholesale customers need NetSuite prices, products are kits or assemblies, or orders must be split across locations by your own rules. Before buying, run your hardest real order (a kit, a B2B price, a partial shipment) through the connector’s trial.',
+      },
+      {
+        q: 'How does BigCommerce B2B Edition connect to NetSuite?',
+        a: 'The same flows apply, with companies in place of single shoppers: each B2B Edition company should match one NetSuite customer, with its buyers as contacts, so orders from any buyer land on the company’s record with its terms. Prices should come from NetSuite (price levels or customer item pricing) and be pushed into the company’s price list, never edited on both sides. Check whether your connector maps companies at all before you rely on it; some only know individual customers.',
       },
     ],
     relatedCaseStudy: null,
@@ -542,7 +568,7 @@ define(['N/record', 'N/search'], (record, search) => {
       },
     ],
     relatedCaseStudy: 'total-warehouse-netsuite-digital-showroom',
-    relatedTopics: ['netsuite-restlet-vs-rest-api', 'suiteql-vs-saved-search'],
+    relatedTopics: ['netsuite-rental-management', 'netsuite-restlet-vs-rest-api', 'suiteql-vs-saved-search'],
   },
   {
     slug: 'netsuite-ai',
@@ -614,8 +640,11 @@ define(['N/record', 'N/search'], (record, search) => {
     // TODO(owner): name the fields the Total Warehouse "Rented" formula reads, and add any rental gotchas you hit.
     // 2026-11-03: "netsuite for rental management companies" had 288 impressions at ~60 in three months, plus long-tail
     // asks about maintenance, utilization, re-rents and scheduling; the title, SuiteApp names and those FAQs answer them.
+    // 2026-12-03: 735 impressions in 45 days (371 for "netsuite for rental management companies" at ~58);
+    // "rental contract billing" and "rental invoicing" rank ~10; asset tracking, rental inventory, project billing and
+    // forecasting asks rank 25-65: the FAQs below answer them.
     status: 'published',
-    updatedAt: '2026-11-03',
+    updatedAt: '2026-12-03',
     title: 'NetSuite Rental Management for Equipment Rental Companies',
     description:
       'How equipment rental companies run on Oracle NetSuite: a rental SuiteApp, custom records and scripts, or rental software synced to NetSuite. Covers availability and scheduling, contracts, period billing, re-rents, maintenance, utilization and the fleet as fixed assets.',
@@ -683,6 +712,18 @@ define(['N/record', 'N/search'], (record, search) => {
       {
         q: 'Can NetSuite bill rentals monthly?',
         a: 'Yes, through SuiteBilling (a licensed module), through a rental SuiteApp, or through a scheduled script that creates an invoice for each contract and period. Whichever you use, bill from the actual return date and guard against creating the same period’s invoice twice.',
+      },
+      {
+        q: 'How do you track rental assets and inventory in NetSuite?',
+        a: 'Track each unit, not a quantity: a serialized inventory item (or a custom unit record) per machine, with its serial number, location, hour meter and rented status, and a Fixed Assets Management record for its value. Rental inventory is then a saved search over those units by category and location: how many are on rent, available, in the shop or due back this week. Units for sale and units in the rental fleet should be told apart by a field or a location, so sales can’t sell a machine that is out on rent.',
+      },
+      {
+        q: 'How do you bill rentals to a customer’s project or job?',
+        a: 'Link each rental contract to the customer’s project (a job record in NetSuite) as well as the customer, so every period’s charge carries the project. Contractors usually want one invoice per job per period with all the units on that site, rather than one per unit; group the period’s charges by project when the invoices are created, and put the job name and the customer’s PO number on the invoice.',
+      },
+      {
+        q: 'Can NetSuite forecast rental demand and availability?',
+        a: 'Not out of the box. The data for it comes from the contracts: planned returns tell you which units come back and when, reservations tell you which are spoken for, and past contracts give the seasonal pattern by category and branch. A saved search or SuiteQL query over those, run weekly, shows where a branch will be short so units can be moved or re-rented before the order comes in.',
       },
       {
         q: 'Can rental equipment be depreciated in NetSuite?',

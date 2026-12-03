@@ -124,7 +124,7 @@ export default function SalesOrderAutomationPage() {
           ]}
         >
           <PrimaryCta href="/call/">Book a free 30-min call</PrimaryCta>
-          <SecondaryCta href="/ai-document-processing/">How emailed POs are read</SecondaryCta>
+          <SecondaryCta href="/sales-order-automation/example/">See a PO go through it</SecondaryCta>
         </PageHero>
 
         <Block index="01" label="Where orders come in" title={<>One order flow, <Accent>every channel.</Accent></>}>

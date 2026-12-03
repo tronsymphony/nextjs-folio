@@ -68,9 +68,7 @@ export default function CallPage() {
             )}
             <p className="mt-8 text-sm text-muted">
               Already know you want a written assessment? See the fixed-price{' '}
-              <Link href="/netsuite-audit/" className="text-accent underline">NetSuite audit</Link>,{' '}
-              <Link href="/ai-app-audit/" className="text-accent underline">app audit</Link> or{' '}
-              <Link href="/seo/technical-seo-audit/" className="text-accent underline">SEO audit</Link>.
+              <Link href="/netsuite-audit/" className="text-accent underline">NetSuite integration audit</Link>.
             </p>
           </div>
         </section>

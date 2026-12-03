@@ -7,6 +7,7 @@ import { ArrowUpRight } from 'lucide-react';
 const NETSUITE_LINKS = [
   ['/netsuite/', 'NetSuite overview'],
   ['/netsuite/material-handling/', 'Material handling & logistics'],
+  ['/netsuite/netsuite-rental-management/', 'Equipment rental'],
   ['/netsuite-audit/', 'Integration audit'],
   ['/tools/netsuite-integration-estimator/', 'Integration cost estimator'],
   ['/edi/', 'EDI reference'],
@@ -15,7 +16,7 @@ const NETSUITE_LINKS = [
 
 const LINKS = [
   ['/netsuite/', 'NetSuite', NETSUITE_LINKS],
-  ['/ai-app-audit/', 'App audit'],
+  ['/sales-order-automation/', 'Order automation'],
   ['/seo/', 'SEO'],
   ['/work/', 'Work'],
   ['/pricing/', 'Pricing'],

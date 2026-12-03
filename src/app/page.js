@@ -15,10 +15,10 @@ export default function Home() {
 // The OG image comes from src/app/opengraph-image.jsx.
 export const metadata = {
   title: {
-    absolute: "Casa Dev: AI Integrations, Data Products & Systems Integration",
+    absolute: "Casa Dev: NetSuite Integrations, Order Automation & AI",
   },
   description:
-    "AI assistants connected to your business tools, data turned into maps and pages people search for, and integrations that keep your systems in sync. From a Los Angeles engineer with 15 years of experience; it starts with a free call.",
+    "NetSuite connected to Shopify, BigCommerce, Salesforce, HubSpot and EDI partners; emailed purchase orders entered by AI; equipment rental on NetSuite. From a Los Angeles engineer with 15 years of experience; it starts with a free call.",
   alternates: {
     canonical: "/",
   },
@@ -34,9 +34,9 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: "Your tools, your data, and AI that works with both",
+    title: "Every order entered once",
     description:
-      "AI connected to your business tools, data products and maps, and systems integration from one senior engineer. It starts with a free call.",
+      "NetSuite integrations, order-entry automation and rental on NetSuite for businesses that move goods, from one senior engineer. It starts with a free call.",
     url: "/",
     type: "website",
   },

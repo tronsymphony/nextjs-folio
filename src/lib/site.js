@@ -5,6 +5,11 @@
 export const SITE_URL = 'https://www.casa-dev.com';
 export const SITE_NAME = 'Casa Dev';
 
+// Google Analytics measurement ID (public: it ships in every page). Kept here rather than only in a
+// Vercel setting, because production lost that setting in April 2026 and recorded nothing for 8 months.
+// NEXT_PUBLIC_GOOGLE_ANALYTICS overrides it.
+export const GA_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS || 'G-BLRZ2X2X5W';
+
 export const PERSON = {
   name: 'Nitya Hoyos',
   jobTitle: 'Oracle NetSuite & Custom Front-End Engineer',
@@ -63,8 +68,8 @@ export const OFFERS = {
     price: 395, // USD. Set low on 2026-10-05 to win first clients.
     durationDays: null, // TODO(owner): business days to deliver; null hides the figure
   },
-  implementationFrom: null, // e.g. 15000 (USD), "typical engagements start at"
-  retainerFrom: null, // e.g. 3000 (USD / month)
+  implementationFrom: 5000, // USD, fixed-scope builds start at (set 2026-12-03)
+  retainerFrom: 1000, // USD / month, integration support (set 2026-12-03)
 };
 
 export const formatUSD = (n) =>

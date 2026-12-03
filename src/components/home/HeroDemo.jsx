@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import SyncDemo from './SyncDemo';
-import AuditDemo from './AuditDemo';
 import SeoDemo from './SeoDemo';
 
 // The homepage hero's demo: one tab per line of work, each something the
@@ -10,7 +9,6 @@ import SeoDemo from './SeoDemo';
 
 const TABS = [
   { id: 'sync', label: 'NetSuite sync', Demo: SyncDemo },
-  { id: 'audit', label: 'App audit', Demo: AuditDemo },
   { id: 'seo', label: 'Technical SEO', Demo: SeoDemo },
 ];
 

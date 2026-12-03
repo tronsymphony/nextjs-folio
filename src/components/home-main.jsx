@@ -17,24 +17,24 @@ const ladder = [
   {
     step: "01",
     title: "Review",
-    body: "A free call, then a fixed-price review if it helps: the work you want AI to take on, the data you want people to find, or the systems that don't agree. You get a written plan you own.",
-    detail: "Free call · fixed-fee audits",
+    body: "A free call, then a fixed-price integration audit if it helps: which systems disagree, where orders get retyped, and what to fix first. You get a written plan you own.",
+    detail: OFFERS.audit.price ? `Free call · ${formatUSD(OFFERS.audit.price)} audit` : "Free call · fixed-fee audit",
   },
   {
     step: "02",
     title: "Build",
-    body: "Fixed-scope work on what the review found: an AI connector, a map or data site, or the integration fixes.",
+    body: "Fixed-scope work on what the review found: an integration, an order-entry flow, or rental on NetSuite.",
     detail: OFFERS.implementationFrom ? `From ${formatUSD(OFFERS.implementationFrom)}` : "Fixed scope",
   },
   {
     step: "03",
     title: "Retain",
-    body: "An engineer who already knows your systems, on call for fixes, the next connector or integration, and monthly search reviews.",
+    body: "Monthly support from the engineer who built it: monitoring, fixes when a system changes, and the next connection.",
     detail: OFFERS.retainerFrom ? `From ${formatUSD(OFFERS.retainerFrom)}/mo` : "Monthly",
   },
 ];
 
-const SYSTEMS = ["Claude", "ChatGPT", "MCP", "Mapbox", "PostgreSQL", "Shopify", "HubSpot", "NetSuite", "Supabase", "Search Console", "Next.js", "React"];
+const SYSTEMS = ["NetSuite", "Shopify", "BigCommerce", "Salesforce", "HubSpot", "EDI", "SuiteScript", "Celigo", "Claude", "ChatGPT", "PostgreSQL", "Next.js"];
 
 // "Area: first item" for each expertise group, as a compact list.
 const capabilities = expertise.map(({ area, items }) => [area, items[0]]);
@@ -68,16 +68,25 @@ function RevealWords({ segments, delay = 150, step = 55 }) {
 }
 
 export default function HomeMain({ hero = "sync" }) {
-  // Guides grouped by line of work (AI first, NetSuite last), each list ending in a link to the rest.
+  // Guides grouped by line of work (NetSuite first since 2026-12-03), each list ending in a link to the rest.
+  const netsuiteGuides = {
+    label: "NetSuite & EDI",
+    more: ["/netsuite/", "All NetSuite guides"],
+    items: [
+      { href: "/edi/", title: "EDI documents explained: 850, 855, 856, 810 and more" },
+      ...publishedTopics().map((t) => ({ href: `/netsuite/${t.slug}/`, title: t.h1 })),
+    ],
+  };
   const guideGroups = [
+    netsuiteGuides,
     {
-      label: "AI for your business",
+      label: "Orders & AI",
       more: ["/ai-integration/", "AI integration"],
       items: [
+        { href: "/sales-order-automation/", title: "Sales order automation: customer POs straight into your ERP" },
+        { href: "/ai-document-processing/", title: "AI document processing: emailed orders and invoices into your system" },
         { href: "/ai-integration/", title: "AI integration: connect ChatGPT and Claude to your business tools" },
         { href: "/mcp-server-development/", title: "Custom MCP servers: your systems inside Claude and ChatGPT" },
-        { href: "/ai-document-processing/", title: "AI document processing: emailed orders and invoices into your system" },
-        { href: "/sales-order-automation/", title: "Sales order automation: customer POs straight into your ERP" },
         { href: "/netsuite/netsuite-ai/", title: "NetSuite AI: what’s built in, and what’s worth adding" },
         { href: "/api-integration-services/", title: "API integration services: store, CRM and ERP kept in sync" },
       ],
@@ -90,14 +99,6 @@ export default function HomeMain({ hero = "sync" }) {
         { href: "/seo/technical-seo-audit/", title: "Technical SEO audit: fixed scope, done by an engineer" },
         { href: "/seo/llms-txt/", title: "What is llms.txt? How to add one to Next.js or WordPress" },
         { href: "/tools/llms-txt-checker/", title: "Free llms.txt checker and generator" },
-      ],
-    },
-    {
-      label: "NetSuite & EDI",
-      more: ["/netsuite/", "All NetSuite guides"],
-      items: [
-        { href: "/edi/", title: "EDI documents explained: 850, 855, 856, 810 and more" },
-        ...publishedTopics().map((t) => ({ href: `/netsuite/${t.slug}/`, title: t.h1 })),
       ],
     },
   ];
@@ -124,7 +125,7 @@ export default function HomeMain({ hero = "sync" }) {
       {/* 01 Three lines of work */}
       <section className={`${WRAP} pt-28 md:pt-40`}>
         <SectionHead index="01" label="What I do" title={<>Three lines of work, <Accent>one engineer.</Accent></>}>
-          Each starts with a free call or a fixed-price audit, so you can judge the work before committing to more.
+          For businesses that move goods. Each starts with a free call or a fixed-price audit, so you can judge the work before committing to more.
         </SectionHead>
         <ol className="grid lg:grid-cols-3 border-t border-line">
           {LINES.map((line, i) => (
@@ -300,10 +301,10 @@ function SyncHero({ background = "grid" }) {
         <div className="lg:col-span-6">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.18em] text-muted mb-[clamp(1rem,3vh,2rem)] animate-[fadeInUp_0.9s_ease-out_forwards]">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-            AI integrations · Data &amp; maps · Systems integration
+            NetSuite integrations · Order automation · Rental on NetSuite
           </p>
           <h1 className="max-w-[14ch] text-[clamp(2.5rem,min(5.4vw,9.5vh),6.25rem)] font-medium leading-[0.94] tracking-[-0.05em]">
-            <RevealWords segments={[["Your tools, your data, and AI that"], ["works with both.", true]]} />
+            <RevealWords segments={[["Every order entered"], ["once.", true]]} />
           </h1>
           <div className="opacity-0 animate-[fadeInUp_1s_ease-out_0.35s_forwards]">
             <p className="mt-[clamp(1.25rem,4vh,2.5rem)] text-base md:text-lg text-muted leading-relaxed max-w-md">{HERO_INTRO}</p>

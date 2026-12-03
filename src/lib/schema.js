@@ -29,7 +29,7 @@ export function organizationNode() {
     url: SITE_URL,
     logo: url('/images/casa-dev-logo.svg'),
     description:
-      'Oracle NetSuite integrations and customer portals, security and production-readiness audits for apps built with AI tools, and technical SEO.',
+      'Oracle NetSuite integrations with stores, CRMs and EDI partners, order-entry automation with AI, equipment rental on NetSuite, customer portals and data products.',
     founder: { '@id': PERSON_ID },
     telephone: PERSON.telephone,
     areaServed: [

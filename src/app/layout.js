@@ -5,7 +5,7 @@ import { GoogleAnalytics } from '@next/third-parties/google';
 import { PostHogProvider } from '../providers/providers';
 import JsonLd from '../components/JsonLd';
 import RevealObserver from '../components/ui/RevealObserver';
-import { SITE_NAME, SITE_URL } from '../lib/site';
+import { GA_ID, SITE_NAME, SITE_URL } from '../lib/site';
 import { graph, organizationNode, personNode } from '../lib/schema';
 
 const display = Inter_Tight({ subsets: ['latin'], variable: '--font-display' });
@@ -46,9 +46,8 @@ export default function RootLayout({ children }) {
       <body className="font-sans bg-canvas text-ink">
         <RevealObserver />
         <JsonLd data={graph(organizationNode(), personNode())} />
-        {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS && (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS} />
-        )}
+        {/* Production builds only, so local runs stay out of the numbers */}
+        {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId={GA_ID} />}
         <PostHogProvider>
           <main data-scroll-container>{children}</main>
         </PostHogProvider>
