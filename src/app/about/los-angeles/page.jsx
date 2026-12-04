@@ -59,7 +59,7 @@ const fit = [
 const faqs = [
   {
     q: 'Do you only work with Los Angeles companies?',
-    a: `No. I'm based in ${PERSON.location} and work with businesses across California and the rest of the U.S. Most of the work happens over video calls and shared screens, on Pacific time.`,
+    a: `No. I'm based in ${PERSON.location} and work with businesses across California and the rest of the U.S. In Southern California we can meet in person; the rest happens on video calls and shared screens, on Pacific time.`,
   },
   {
     q: 'What does the free 30-minute review cover?',
@@ -113,7 +113,7 @@ export default function LosAngelesPage() {
           facts={[
             ['Based in', PERSON.location],
             ['Experience', `${PERSON.yearsExperience} years of software engineering`],
-            ['First step', 'Free 30-minute review'],
+            ['First step', 'Free 30-minute review, in person or on video'],
             ['Audits from', formatUSD(Math.min(OFFERS.audit.price, OFFERS.appAudit.price, OFFERS.seoAudit.price))],
           ]}
         >

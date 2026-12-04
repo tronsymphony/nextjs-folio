@@ -27,7 +27,7 @@ function Document({ sample }) {
         {text}
       </pre>
       {sample.file && (
-        <a href={sample.file} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-accent underline">
+        <a href={sample.file} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm !text-accent underline">
           Open the PDF
         </a>
       )}

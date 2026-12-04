@@ -14,6 +14,7 @@
   --color-faint: #8a909c;
   --color-line: rgb(11 13 18 / 0.11);
   --color-accent: #2952ff;
+  --color-surface: #ffffff; /* cards on the canvas (product homepage, 2026-12-03) */
 }
 
 /* Fonts stay inline: their variables are set by next/font on <html>. */
@@ -59,6 +60,29 @@ a {
 }
 
 /* Entrance animations used by the homepage hero. */
+/* The homepage hero's order run (home-product/HeroRun.jsx): the dot between stages, and lines appearing. */
+@keyframes runX {
+  from { left: 0; opacity: 0; }
+  30%, 70% { opacity: 1; }
+  to { left: calc(100% - 8px); opacity: 0; }
+}
+/* The pulse at Los Angeles on the homepage's Southern California map (home-product/Local.jsx). */
+@keyframes homePing {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The dot that runs between the product homepage's hero panels (home-product/ProductHero.jsx). */
+@keyframes joint {
+  0% { left: 0; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { left: calc(100% - 6px); opacity: 0; }
+}
+
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(40px); }
   to { opacity: 1; transform: translateY(0); }

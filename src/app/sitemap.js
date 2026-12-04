@@ -8,6 +8,8 @@ import { SITE_URL } from '../lib/site';
 // no lastModified: a date that always says "today" teaches Google to ignore it.
 const STATIC_ROUTES = [
   ['/', 1],
+  ['/ai/', 0.9],
+  ['/ai/tools/', 0.8],
   ['/ai-integration/', 0.9],
   ['/mcp-server-development/', 0.9],
   ['/ai-document-processing/', 0.9],

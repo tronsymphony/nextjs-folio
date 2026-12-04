@@ -135,7 +135,7 @@ export default function AiIntegrationPage() {
           <DataTable columns={['Shape', 'How it works', 'Best for']} rows={shapes} />
         </Block>
 
-        <Block index="03" label="Limits, built in" title={<>It can only see and do <Accent>what you allow.</Accent></>}>
+        <Block index="03" id="limits" label="Limits, built in" title={<>It can only see and do <Accent>what you allow.</Accent></>}>
           <NumberedList items={guardrails} tone="accent" />
         </Block>
 

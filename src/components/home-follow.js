@@ -22,7 +22,7 @@ export default function Header() {
         scrolled ? 'bg-canvas/75 backdrop-blur-xl border-line' : 'bg-transparent border-transparent'
       }`}
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 h-[72px] flex items-center justify-between">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 h-[72px] flex items-center justify-between">
         <Link href="/" className="relative z-[60] flex items-center" aria-label="Casa Dev home">
           <Logo />
         </Link>

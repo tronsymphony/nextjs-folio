@@ -89,7 +89,11 @@ export const caseStudies = [
     ],
     stack: ['Next.js', 'React', 'Mapbox GL', 'Three.js', 'Postgres', 'Tailwind CSS'],
     integrations: ['CCRS (data.ca.gov)', 'NHTSA FARS', 'OpenStreetMap', 'National Weather Service', 'Caltrans'],
-    metrics: [],
+    // Impressions from Google Search Console, sc-domain:safestreetsmap.com, 2026-11-04 to 2026-12-01: 14,208.
+    metrics: [
+      { label: 'Pages', value: 'More than 1,500', note: 'Cities, streets, roads and crash statistics' },
+      { label: 'Google search impressions', value: 'About 14,000', note: 'In four weeks, November 2026' },
+    ],
     quote: null,
     heroImage: '/images/safestreets-map-la.webp',
     liveUrl: 'https://www.safestreetsmap.com/',

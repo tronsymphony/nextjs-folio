@@ -29,11 +29,16 @@ export function organizationNode() {
     url: SITE_URL,
     logo: url('/images/casa-dev-logo.svg'),
     description:
-      'Oracle NetSuite integrations with stores, CRMs and EDI partners, order-entry automation with AI, equipment rental on NetSuite, customer portals and data products.',
+      'Design, marketing and development for businesses that sell online: storefronts and websites, SEO and AI search, and Oracle NetSuite integrations with stores, CRMs and EDI partners, including order-entry automation.',
     founder: { '@id': PERSON_ID },
     telephone: PERSON.telephone,
     areaServed: [
       { '@type': 'City', name: 'Los Angeles', containedInPlace: { '@type': 'State', name: 'California' } },
+      ...['Los Angeles', 'Orange', 'Ventura', 'Riverside', 'San Bernardino', 'San Diego', 'Santa Barbara'].map((c) => ({
+        '@type': 'AdministrativeArea',
+        name: `${c} County`,
+        containedInPlace: { '@type': 'State', name: 'California' },
+      })),
       { '@type': 'State', name: 'California' },
       { '@type': 'Country', name: 'United States' },
     ],
