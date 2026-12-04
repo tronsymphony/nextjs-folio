@@ -55,11 +55,12 @@ const tiers = [
     name: 'Retainer',
     price: retainerFrom ? `From ${formatUSD(retainerFrom)}` : 'Monthly',
     cadence: retainerFrom ? 'per month' : 'reserved capacity',
-    summary: 'An engineer who already knows your systems, on call for fixes, changes, the next integration and monthly search reviews.',
+    summary: 'Your developer, designer and marketer, who already knows your systems: on call for fixes, changes, the next integration and a monthly look at search.',
     includes: [
       'Reserved hours each month',
       'Monitoring of integrations and error queues',
       'Priority response when something breaks',
+      'Check-ins in person across Southern California, or on video',
     ],
     cta: { href: '/call/', label: 'Ask about availability' },
   },
