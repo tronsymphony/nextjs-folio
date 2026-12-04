@@ -1,0 +1,47 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Length 1254 >>
+stream
+BT /F1 16 Tf 50 760 Td (Bayside Produce Co.) Tj ET
+BT /F1 10 Tf 50 738 Td (1200 Example Way, Commerce, CA 90040) Tj ET
+BT /F1 9 Tf 50 722 Td () Tj ET
+BT /F1 14 Tf 50 707 Td (PURCHASE ORDER) Tj ET
+BT /F1 9 Tf 50 687 Td (PO Number: 88213          Date: 12/01/2026          Deliver by: 12/08/2026) Tj ET
+BT /F1 9 Tf 50 672 Td (Vendor: Example Industrial Supply) Tj ET
+BT /F1 9 Tf 50 657 Td (Ship to: 1200 Example Way, Dock 4, Commerce, CA 90040) Tj ET
+BT /F1 9 Tf 50 642 Td () Tj ET
+BT /F1 9 Tf 50 627 Td (Line   Part #        Description                          Qty   Unit    Price     Amount) Tj ET
+BT /F1 9 Tf 50 612 Td (1      BP-WRAP18     Stretch wrap 18 in x 1500 ft 80 ga    12   RL      29.50     354.00) Tj ET
+BT /F1 9 Tf 50 597 Td (2      BP-GLOVE-L    Nitrile gloves, large \(100/bx\)        20   BX      11.25     225.00) Tj ET
+BT /F1 9 Tf 50 582 Td (3      PR-33-EX      Propane cylinder 33 lb exchange        6   EA      38.00     228.00) Tj ET
+BT /F1 9 Tf 50 567 Td () Tj ET
+BT /F1 9 Tf 50 552 Td (                                                          Total               807.00) Tj ET
+BT /F1 9 Tf 50 537 Td () Tj ET
+BT /F1 9 Tf 50 522 Td (Please reference our PO number on all invoices.  Buyer: J. Sample, purchasing@example.com) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000309 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1615
+%%EOF

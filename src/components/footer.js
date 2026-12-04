@@ -1,117 +1,122 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from 'next/navigation'
-import { Linkedin, Github, Instagram, Mail, ArrowUpRight } from 'lucide-react';
-import BackToTopButton from '../components/BackToTopButton';
+import { usePathname } from "next/navigation";
+import ClosingCall from "./ClosingCall";
+import Logo from "./Logo";
+import { FREE, SERVICES } from "./Navigation";
+import { PERSON } from "../lib/site";
 
-export default function Footer() {
-  const [showModal, setShowModal] = useState(false);
+// Site footer (rebuilt 2026-12-03 with the broadened homepage): the call band, then every service group, the free
+// tools and the studio pages, so each page links to all of them. The columns are the navigation's groups, so the two
+// can't drift apart. Links take ! colours: globals.css's unlayered `a { color: inherit }` beats Tailwind's utilities.
 
+// Pages that already end in a booking or contact form, or their own audit call, don't need the band.
+const HIDE_CTA_ON = ["/contact/", "/call/", "/netsuite-audit/"];
+const hideCta = (pathname) =>
+  HIDE_CTA_ON.includes(pathname) || pathname?.startsWith("/ai-app-audit/") || pathname?.startsWith("/seo/");
+
+const STUDIO = {
+  title: "Studio",
+  links: [
+    ["/work/", "Case studies"],
+    ["/ai/", "AI for business"],
+    ["/pricing/", "Pricing"],
+    ["/about/", "About"],
+    ["/contact/", "Contact"],
+    ["/privacy-policy/", "Privacy policy"],
+  ],
+};
+
+const COLUMNS = [...SERVICES, ...FREE, STUDIO];
+
+const SOCIAL = [
+  ["LinkedIn", PERSON.linkedin],
+  ["GitHub", PERSON.github],
+];
+
+// Los Angeles time, ticking twice a minute. Rendered only in the browser so the
+// static HTML never carries a stale time.
+function LocalTime() {
+  const [time, setTime] = useState(null);
   useEffect(() => {
-    const modalShown = sessionStorage.getItem("modalShown");
-    if (!modalShown) {
-      const timer = setTimeout(() => {
-        setShowModal(true);
-        sessionStorage.setItem('modalShown', 'true');
-      }, 30000);
-      return () => clearTimeout(timer);
-    }
+    const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = setInterval(tick, 30000);
+    return () => clearInterval(id);
   }, []);
-  const pathname = usePathname()
+  return <span suppressHydrationWarning>{time ?? "—"}</span>;
+}
 
-  console.log(pathname);
-
-
-  const closeModal = () => {
-    setShowModal(false);
-  };
+// cta={false}: the page ends in its own call band (the homepage).
+export default function Footer({ cta = true }) {
+  const pathname = usePathname();
+  const link = "!text-ink/70 hover:!text-ink transition-colors";
 
   return (
     <>
+      {cta && !hideCta(pathname) && <ClosingCall />}
 
-
-      {pathname !== '/contact/' && (
-        <section className="relative py-16 bg-[#0a0a0a] overflow-hidden border-t border-white/5" data-scroll-section>
-          <div className="absolute inset-0 flex items-center justify-around opacity-[0.02] pointer-events-none select-none">
-            <span className="text-[20vw] font-black uppercase tracking-tighter">nitya</span>
-          </div>
-
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="max-w-4xl mx-auto text-center">
-              <h2 className="text-4xl md:text-6xl font-black text-white mb-6 uppercase tracking-tighter">
-                Reach <span className="text-blue-500">Out.</span>
-              </h2>
-              <p className="text-lg md:text-xl text-neutral-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-                I am always on the lookout for <span className="text-white font-bold text-base">great clients</span> who are{" "}
-                <span className="text-blue-400 font-bold text-base">passionate</span>
-                about their <span className="text-white font-bold text-base">business and customers</span>. Let&rsquo;s build something exceptional.
+      <footer className="border-t border-line bg-surface">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 pt-16 md:pt-20">
+          <div className="grid gap-12 pb-14 lg:grid-cols-[1fr_3fr] lg:gap-16">
+            <div>
+              <Link href="/" aria-label="Casa Dev home" className="inline-flex">
+                <Logo />
+              </Link>
+              <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-muted">
+                Websites that bring in customers, connected to the tools you already use. Design, marketing and development in Los Angeles.
               </p>
               <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 px-10 py-4 bg-white !text-black font-black text-lg rounded-lg hover:bg-neutral-200 transition-all hover:scale-105"
+                href="/call/"
+                className="mt-6 inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-[15px] font-medium !text-canvas hover:bg-accent transition-colors"
               >
-                Start Your Project
-                <ArrowUpRight className="w-5 h-5" />
+                Book a free 30-min call
               </Link>
-            </div>
-          </div>
-        </section>
-      )}
-
-
-      <footer className="bg-[#050505] border-t border-neutral-900 pt-16 pb-8" data-scroll-section>
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-
-          <div className="flex flex-col items-center text-center mb-16">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-8">Find Me On</h2>
-
-            {/* Social Icons */}
-            <div className="flex items-center gap-6">
-              <SocialLink href="https://www.linkedin.com/in/nityananda-h-b5a65080/" icon={Linkedin} label="LinkedIn" />
-              <SocialLink href="https://github.com/tronsymphony" icon={Github} label="Github" />
-              <SocialLink href="https://www.instagram.com/la_rider21/" icon={Instagram} label="Instagram" />
-              <SocialLink href="mailto:nityahoyos@gmail.com?subject=Inquiry from Website" icon={Mail} label="Email" />
+              <p className="mt-6 text-sm text-muted">
+                <Link href="/about/los-angeles/" className={link}>
+                  {PERSON.location}
+                </Link>{" "}
+                · <LocalTime />
+              </p>
             </div>
 
-            <address className="mt-8 text-neutral-500 not-italic">
-              Los Angeles, California 90066
-            </address>
-          </div>
-
-          {/* Bottom Bar */}
-          <div className="border-t border-neutral-900 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-neutral-500">
-            <div>
-              © {new Date().getFullYear()} Nitya Hoyos. All Rights Reserved.
-            </div>
-            <nav className="flex gap-6">
-              <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
-              <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 xl:grid-cols-5">
+              {COLUMNS.map((col) => (
+                <div key={col.title}>
+                  <h3 className="mb-4 text-[13px] font-semibold">{col.title}</h3>
+                  <ul className="space-y-2.5">
+                    {col.links.map(([href, label]) => (
+                      <li key={href}>
+                        <Link href={href} className={`text-[14px] ${link}`}>
+                          {label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </nav>
           </div>
 
-        </div>
-
-        {/* Back To Top Button */}
-        <div className="fixed bottom-8 right-8 z-50">
-          <BackToTopButton />
+          <div className="flex flex-col justify-between gap-4 border-t border-line py-6 text-[13px] text-faint sm:flex-row sm:items-center">
+            <span>
+              © {new Date().getFullYear()} {PERSON.name}. All rights reserved.
+            </span>
+            <div className="flex items-center gap-6">
+              {SOCIAL.map(([label, href]) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="!text-faint hover:!text-ink transition-colors">
+                  {label}
+                </a>
+              ))}
+              <a href="#" className="!text-faint hover:!text-ink transition-colors">
+                Back to top ↑
+              </a>
+            </div>
+          </div>
         </div>
       </footer>
-
     </>
-  );
-}
-
-function SocialLink({ href, icon: Icon, label }) {
-  return (
-    <Link
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={label}
-      className="w-12 h-12 flex items-center justify-center rounded-xl bg-neutral-900 text-neutral-400 hover:bg-white hover:text-black hover:-translate-y-1 transition-all duration-300"
-    >
-      <Icon size={20} />
-    </Link>
   );
 }
