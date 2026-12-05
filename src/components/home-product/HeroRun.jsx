@@ -17,7 +17,7 @@ const ICONS = { lead: UserPlus, store: ShoppingCart, email: Mail, crm: Handshake
 const STEP_MS = 850;
 const LAST = 4; // 0 waiting, 1 arrived, 2 read, 3 checked, 4 saved
 
-const card = 'rounded-xl border border-line bg-canvas/60 p-3';
+const card = 'rounded-xl border border-line bg-canvas/70 p-3';
 const small = 'text-[11px] text-faint';
 
 function Stage({ n, step, title, children, stageRef }) {
@@ -26,13 +26,17 @@ function Stage({ n, step, title, children, stageRef }) {
     <div
       ref={stageRef}
       className={`relative flex w-[82%] min-w-0 shrink-0 snap-center flex-col rounded-2xl border bg-surface p-4 md:w-auto md:shrink transition-[opacity,border-color,box-shadow,transform] duration-500 ${
-        state === 'wait' ? 'border-line opacity-45' : state === 'now' ? 'border-accent/60 shadow-[0_16px_40px_-18px_rgb(41_82_255/0.45)] -translate-y-0.5' : 'border-line'
+        state === 'wait'
+          ? 'border-line opacity-45'
+          : state === 'now'
+            ? 'border-accent/70 shadow-[0_16px_40px_-18px_rgb(12_102_156/0.35)] -translate-y-0.5'
+            : 'border-line'
       }`}
     >
       <p className="flex items-center gap-2 text-[13px] font-semibold">
         <span
           className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-semibold transition-colors ${
-            step > n ? 'bg-ink text-canvas' : step === n ? 'bg-accent text-canvas' : 'bg-canvas-2 text-faint'
+            step > n ? 'bg-ink text-canvas' : step === n ? 'bg-accent text-white' : 'bg-canvas-2 text-faint'
           }`}
         >
           {step > n ? <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" /> : n}
@@ -49,7 +53,7 @@ function Joint({ live }) {
   return (
     <div aria-hidden="true" className="relative hidden md:block md:h-px md:w-full md:self-center md:bg-ink/15">
       {live && (
-        <span className="absolute left-0 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_4px_rgb(41_82_255/0.15)] motion-safe:animate-[runX_0.8s_ease-in-out_both]" />
+        <span className="absolute left-0 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_4px_rgb(12_102_156/0.18)] motion-safe:animate-[runX_0.8s_ease-in-out_both]" />
       )}
     </div>
   );
@@ -90,7 +94,7 @@ function Start({ scenario, run }) {
         </p>
       ) : (
         <p className="text-[12px] text-muted">
-          {read.lines.length} items{scenario.id === 'crm' && <span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 font-medium text-emerald-800">Won</span>}
+          {read.lines.length} items{scenario.id === 'crm' && <span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 font-medium text-emerald-800 ring-1 ring-emerald-200">Won</span>}
         </p>
       )}
     </div>
@@ -179,19 +183,19 @@ function Alert({ scenario, run }) {
       : `${checked.customer?.name}, ready to pick and ship.`;
   return (
     <div className="space-y-2">
-      <div className="rounded-2xl bg-ink p-3 text-canvas shadow-[0_12px_30px_-12px_rgb(11_13_18/0.6)]">
-        <p className="flex items-center justify-between text-[11px] text-canvas/55">
+      <div className="rounded-2xl bg-ink p-3 text-canvas shadow-[0_12px_30px_-12px_rgb(20_19_17/0.55)]">
+        <p className="flex items-center justify-between text-[11px] text-canvas/60">
           <span className="flex items-center gap-1.5">
-            <span className={`grid h-4 w-4 place-items-center rounded ${held ? 'bg-amber-400 text-ink' : 'bg-accent'}`}>
+            <span className={`grid h-4 w-4 place-items-center rounded ${held ? 'bg-amber-400 text-ink' : 'bg-accent text-white'}`}>
               <Bell className="h-2.5 w-2.5" aria-hidden="true" />
             </span>
             {lead ? 'Sales' : 'Orders'}
           </span>
           now
         </p>
-        <p className="mt-1.5 text-[13px] font-semibold">{title}</p>
+        <p className="mt-1.5 text-[13px] font-semibold text-canvas">{title}</p>
         <p className="mt-0.5 text-[12px] leading-snug text-canvas/75">{body}</p>
-        {!held && <p className="mt-2 text-xl font-semibold tracking-[-0.03em]">{money(checked.total)}</p>}
+        {!held && <p className="mt-2 text-lg font-semibold tracking-[-0.03em] text-canvas">{money(checked.total)}</p>}
       </div>
       <p className="text-[11px] leading-snug text-muted">
         {held
@@ -279,7 +283,10 @@ export default function HeroRun() {
   const stage = (i) => (el) => (stages.current[i] = el);
 
   return (
-    <figure ref={box} className="rounded-[28px] border border-line bg-surface/70 p-3 shadow-[0_30px_80px_-40px_rgb(11_13_18/0.35)] backdrop-blur md:p-4">
+    <figure ref={box} className="rounded-[28px] border border-line bg-surface/90 p-3 shadow-[0_28px_70px_-36px_rgb(20_19_17/0.2)] backdrop-blur md:p-4">
+      <p className="px-1 pb-2 text-[11px] font-mono uppercase tracking-[0.08em] text-faint md:px-2">
+        Interactive demo · Pick how business arrives
+      </p>
       <div className="flex flex-wrap items-center justify-between gap-3 px-1 pb-3 md:px-2">
         <div role="tablist" aria-label="What comes in" className="inline-flex max-w-full overflow-x-auto rounded-full bg-canvas-2 p-1">
           {SCENARIOS.map((s) => {
@@ -309,7 +316,7 @@ export default function HeroRun() {
             aria-checked={messy}
             onClick={toggleMessy}
             className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors ${
-              messy ? 'border-amber-300 bg-amber-50' : 'border-line bg-surface hover:border-amber-300'
+              messy ? 'border-amber-300 bg-amber-50 text-amber-950' : 'border-line bg-surface text-ink hover:border-amber-300'
             }`}
           >
             <span className={`relative h-4 w-7 rounded-full transition-colors ${messy ? 'bg-amber-500' : 'bg-ink/20'}`} aria-hidden="true">

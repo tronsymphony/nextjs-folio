@@ -82,7 +82,7 @@ export default async function NetSuiteTopicPage({ params }) {
           lede={topic.lede}
           facts={[
             ['Updated', formatDay(topic.updatedAt)],
-            ['Written by', PERSON.name],
+            ['Written by', 'Casa Dev'],
             ['Covers', topic.estimate ? 'Approach, cost, mapping' : 'Approach, trade-offs'],
             ['Questions', `${topic.faqs.length} answered below`],
           ]}

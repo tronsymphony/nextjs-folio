@@ -10,8 +10,14 @@ import { OFFERS, formatUSD } from '../../lib/site';
 export function SectionTitle({ eyebrow, title, children, center = false }) {
   return (
     <div className={center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
-      {eyebrow && <p className="text-sm font-medium text-accent">{eyebrow}</p>}
-      <h2 className="mt-3 text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.04em] [text-wrap:balance]">{title}</h2>
+      {eyebrow && (
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-accent">
+          {eyebrow}
+        </p>
+      )}
+      <h2 className="mt-3 text-[clamp(2.1rem,4.2vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance] heading-sheen">
+        {title}
+      </h2>
       {children && <p className="mt-4 text-lg leading-relaxed text-muted">{children}</p>}
     </div>
   );
@@ -61,9 +67,13 @@ const PILLARS = [
   },
 ];
 
-function Card({ pillar, visual, className = '', split = false }) {
+function Card({ pillar, visual, className = '', split = false, delay = 0 }) {
   return (
-    <article className={`flex flex-col gap-6 rounded-3xl border border-line bg-canvas p-5 sm:gap-8 sm:p-6 md:p-8 ${split ? 'md:grid md:grid-cols-2 md:items-center md:gap-12' : ''} ${className}`}>
+    <article
+      data-reveal
+      style={{ '--reveal-delay': `${delay}ms` }}
+      className={`flex flex-col gap-6 rounded-3xl border border-line bg-canvas p-5 sm:gap-8 sm:p-6 md:p-8 ${split ? 'md:grid md:grid-cols-2 md:items-center md:gap-12' : ''} ${className}`}
+    >
       <div>
         <h3 className="text-2xl font-semibold tracking-[-0.03em]">{pillar.title}</h3>
         <p className="mt-3 leading-relaxed text-muted">{pillar.body}</p>
@@ -96,13 +106,15 @@ export function Pillars() {
   return (
     <section className="py-14 md:py-24 bg-surface border-y border-line">
       <div className={WRAP}>
-        <SectionTitle eyebrow="What I do" title="Three parts of one job.">
-          A business that sells online needs its site, its search and its systems to work together. Take one, or all three.
-        </SectionTitle>
+        <div data-reveal>
+          <SectionTitle eyebrow="What I do" title="Three parts of one job.">
+            A business that sells online needs its site, its search and its systems to work together. Take one, or all three.
+          </SectionTitle>
+        </div>
         <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-12">
-          <Card pillar={design} className="md:col-span-7" visual={<BrowserShot src="/images/bulletproof.jpg" url="bulletproof.com" />} />
-          <Card pillar={search} className="md:col-span-5" visual={<AuditChecklist />} />
-          <Card pillar={systems} className="md:col-span-12" split visual={<SyncMap />} />
+          <Card pillar={design} delay={0} className="md:col-span-7" visual={<BrowserShot src="/images/bulletproof.jpg" url="bulletproof.com" />} />
+          <Card pillar={search} delay={100} className="md:col-span-5" visual={<AuditChecklist />} />
+          <Card pillar={systems} delay={140} className="md:col-span-12" split visual={<SyncMap />} />
         </div>
       </div>
     </section>

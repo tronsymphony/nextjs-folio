@@ -17,7 +17,7 @@ export const metadata = {
 
 const EXAMPLE = `# Casa Dev
 
-> Casa Dev is the practice of Nitya Hoyos, a Los Angeles software engineer.
+> Casa Dev is a Los Angeles software engineering studio.
 > It builds Oracle NetSuite integrations, customer portals and storefronts.
 
 ## Services
@@ -129,7 +129,7 @@ export default function LlmsTxtGuide() {
           lede="llms.txt is a short Markdown file at the root of a site that tells language models what the site is and which pages matter. Here is what goes in it, what it does and doesn’t do today, and how to add one to Next.js or WordPress."
           facts={[
             ['Updated', formatDay(UPDATED)],
-            ['Written by', PERSON.name],
+            ['Written by', 'Casa Dev'],
             ['Time to add', 'Under an hour'],
             ['Live example', 'casa-dev.com/llms.txt'],
           ]}

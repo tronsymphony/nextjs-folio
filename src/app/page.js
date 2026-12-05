@@ -1,36 +1,28 @@
 import HomeFollow from "../components/home-follow";
 import Footer from "../components/footer";
-import ProductHero from "../components/home-product/ProductHero";
-import { Pillars } from "../components/home-product/ProductSections";
-import { FreeToUse, Work } from "../components/home-product/ProductWork";
-import Marketing from "../components/home-product/Marketing";
-import Local from "../components/home-product/Local";
-import Month from "../components/home-product/Month";
-import { Closing, Questions, Start } from "../components/home-product/ProductProof";
+import StoryHero from "../components/home-product/StoryHero";
+import StoryTension from "../components/home-product/StoryTension";
+import StoryChain from "../components/home-product/StoryChain";
+import StoryWork from "../components/home-product/StoryWork";
+import StoryClose from "../components/home-product/StoryClose";
+import ClosingCall from "../components/ClosingCall";
 
-// The homepage (2026-12-03, from /lab/home/product/): design, marketing and development for businesses that sell
-// online. The old studio homepage (components/home-main.jsx) is still used by the /lab/home pages.
-// Title broadened the same day: the homepage had 2 search impressions in the 4 weeks to 2026-12-01 (both "casa dev"),
-// so its title protected no rankings; the NetSuite pages that get impressions keep theirs.
-// Made local the same day (Los Angeles and Southern California): none of the site's 246 queries in the 90 days to
-// 2026-12-01 named a place, so no ranking depended on the old wording.
+// The homepage: a tight 5-chapter story built around "One senior builder vs. three disconnected agencies"
+// (StoryHero -> StoryTension -> StoryChain -> StoryWork -> StoryClose -> ClosingCall).
+// Deep links to all services, NetSuite guides, and free tools stay in the narrative, nav, and footer.
 
 export default function Home() {
   return (
     <>
       <HomeFollow />
-      <main className="bg-canvas">
-        <ProductHero />
-        <Month />
-        <Pillars />
-        <Local />
-        <Work />
-        <Marketing />
-        <FreeToUse />
-        <Start />
-        <Questions />
-        <Closing />
-      </main>
+      <div className="bg-canvas">
+        <StoryHero />
+        <StoryTension />
+        <StoryChain />
+        <StoryWork />
+        <StoryClose />
+        <ClosingCall />
+      </div>
       <Footer cta={false} />
     </>
   );

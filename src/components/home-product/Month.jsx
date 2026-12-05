@@ -40,7 +40,7 @@ export default function Month() {
   return (
     <section id="monthly" className="scroll-mt-28 border-y border-line bg-surface py-14 md:py-20">
       <div className={WRAP}>
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
           <SectionTitle eyebrow="Monthly" title="How a month with me works.">
             Usually after an audit or a build, so I start the month already knowing your systems.
           </SectionTitle>
@@ -49,14 +49,27 @@ export default function Month() {
             <p className="text-sm text-muted">a month</p>
           </div>
         </div>
-        <ul className="mt-8 grid gap-2.5 sm:gap-3 md:mt-10 sm:grid-cols-2 lg:grid-cols-5">
-          {PARTS.map(({ Icon, title, body }) => (
-            <li key={title} className="rounded-2xl border border-line bg-canvas p-4 sm:p-5">
-              <p className="flex items-center gap-2.5 font-semibold leading-snug tracking-[-0.02em] lg:block">
-                <Icon className="h-5 w-5 shrink-0 text-accent lg:mb-4" aria-hidden="true" />
+        <ul className="mt-8 grid gap-3 md:mt-10 sm:grid-cols-2 lg:grid-cols-6">
+          {PARTS.map(({ Icon, title, body }, i) => (
+            <li
+              key={title}
+              data-reveal
+              style={{ "--reveal-delay": `${i * 70}ms` }}
+              className={`rounded-2xl border border-line bg-canvas p-5 sm:p-6 ${
+                i < 3
+                  ? "lg:col-span-2"
+                  : i === 3
+                    ? "lg:col-span-3"
+                    : "sm:col-span-2 lg:col-span-3"
+              }`}
+            >
+              <p className="flex items-center gap-2.5 font-semibold leading-snug tracking-[-0.02em]">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
                 {title}
               </p>
-              <p className="mt-2 text-[14px] leading-relaxed text-muted">{body}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">{body}</p>
             </li>
           ))}
         </ul>

@@ -63,7 +63,7 @@ export default async function AppAuditGuidePage({ params }) {
           lede={guide.lede}
           facts={[
             ['Updated', formatDay(guide.updatedAt)],
-            ['Written by', PERSON.name],
+            ['Written by', 'Casa Dev'],
             ['Checks', `${guide.checks.length}, each with a fix`],
             ['You need', 'A browser and a terminal'],
           ]}

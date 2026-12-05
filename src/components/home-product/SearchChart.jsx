@@ -17,7 +17,7 @@ export default function SearchChart() {
   const w = SEARCH_WEEKS[active];
 
   return (
-    <figure className="rounded-3xl border border-line bg-surface p-5 shadow-[0_30px_70px_-40px_rgb(11_13_18/0.35)] md:p-7">
+    <figure className="rounded-3xl border border-line bg-surface p-5 shadow-[0_24px_60px_-32px_rgb(20_19_17/0.2)] md:p-7">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-sm font-medium">Safe Streets Map in Google search</p>

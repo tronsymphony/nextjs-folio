@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import ClosingCall from "./ClosingCall";
 import Logo from "./Logo";
 import { FREE, SERVICES } from "./Navigation";
-import { PERSON } from "../lib/site";
+import { PERSON, SITE_NAME } from "../lib/site";
 
 // Site footer (rebuilt 2026-12-03 with the broadened homepage): the call band, then every service group, the free
 // tools and the studio pages, so each page links to all of them. The columns are the navigation's groups, so the two
@@ -88,7 +88,7 @@ export default function Footer({ cta = true }) {
                   <h3 className="mb-4 text-[13px] font-semibold">{col.title}</h3>
                   <ul className="space-y-2.5">
                     {col.links.map(([href, label]) => (
-                      <li key={href}>
+                      <li key={`${href}-${label}`}>
                         <Link href={href} className={`text-[14px] ${link}`}>
                           {label}
                         </Link>
@@ -102,7 +102,7 @@ export default function Footer({ cta = true }) {
 
           <div className="flex flex-col justify-between gap-4 border-t border-line py-6 text-[13px] text-faint sm:flex-row sm:items-center">
             <span>
-              © {new Date().getFullYear()} {PERSON.name}. All rights reserved.
+              © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
             </span>
             <div className="flex items-center gap-6">
               {SOCIAL.map(([label, href]) => (

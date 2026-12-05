@@ -29,7 +29,7 @@ export default function CallPage() {
             <Eyebrow>30 minutes · Free · Video call</Eyebrow>
             <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.04em] mt-6 mb-6">Book a free 30-minute review.</h1>
             <p className="text-lg text-muted max-w-2xl">
-              You&rsquo;ll talk to me directly, {PERSON.name}, not a sales rep. {PERSON.yearsExperience} years of
+              You&rsquo;ll talk directly to the senior engineer who builds your work, not a sales rep. {PERSON.yearsExperience} years of
               engineering across NetSuite integrations, app security and technical SEO.
             </p>
             <dl className="grid md:grid-cols-3 gap-6 mt-12">

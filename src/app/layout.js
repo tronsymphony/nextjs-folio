@@ -1,6 +1,6 @@
 import './globals.css';
 
-import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { IBM_Plex_Mono, Manrope, Syne } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { PostHogProvider } from '../providers/providers';
 import JsonLd from '../components/JsonLd';
@@ -8,9 +8,9 @@ import RevealObserver from '../components/ui/RevealObserver';
 import { GA_ID, SITE_NAME, SITE_URL } from '../lib/site';
 import { graph, organizationNode, personNode } from '../lib/schema';
 
-const display = Inter_Tight({ subsets: ['latin'], variable: '--font-display' });
-const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-serif-accent' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-label' });
+const body = Manrope({ subsets: ['latin'], variable: '--font-body' });
+const heading = Syne({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-heading' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-label' });
 
 export const viewport = {
   width: 'device-width',
@@ -42,7 +42,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en" className={`${body.variable} ${heading.variable} ${mono.variable}`}>
       <body className="font-sans bg-canvas text-ink">
         <RevealObserver />
         <JsonLd data={graph(organizationNode(), personNode())} />

@@ -75,7 +75,7 @@ const faqs = [
   },
   {
     q: 'Who will I work with?',
-    a: `Me, ${PERSON.name}. ${PERSON.yearsExperience} years of software engineering, and the person on your first call is the person writing your code.`,
+    a: `Directly with the senior engineer behind Casa Dev. ${PERSON.yearsExperience} years of software engineering, and the person on your first call is the person writing your code.`,
   },
 ];
 
@@ -109,7 +109,7 @@ export default function LosAngelesPage() {
           back={['/about/', 'About']}
           eyebrow="Los Angeles · California"
           title={<>NetSuite, AI and search engineering for <Accent>Los Angeles businesses.</Accent></>}
-          lede={`I'm ${PERSON.name}, a senior engineer based in Los Angeles. I connect NetSuite to the rest of your business, add AI to the tools you already run, audit apps built with AI before launch, and fix the technical SEO that keeps sites out of search. You work with me directly, from the first call to launch.`}
+          lede="Casa Dev is an independent senior engineering studio based in Los Angeles. I connect NetSuite to the rest of your business, add AI to the tools you already run, audit apps built with AI before launch, and fix the technical SEO that keeps sites out of search. You work with me directly, from the first call to launch."
           facts={[
             ['Based in', PERSON.location],
             ['Experience', `${PERSON.yearsExperience} years of software engineering`],
