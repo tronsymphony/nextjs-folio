@@ -17,7 +17,7 @@ export const metadata = {
   alternates: {
     canonical: "/about/",
   },
-  title: "About Nitya Hoyos: NetSuite & Front-End Engineer",
+  title: "About Casa Dev: NetSuite & Front-End Engineering",
   description:
-    "Nitya Hoyos is a Los Angeles-based software engineer with 15 years of experience: Oracle NetSuite integrations and portals, product development, maps and data products, Shopify, WordPress, accessibility, and front ends in Next.js, React, and Angular.",
+    "Casa Dev is a Los Angeles-based software engineering studio with 15 years of experience: Oracle NetSuite integrations and portals, product development, maps and data products, Shopify, WordPress, accessibility, and front ends in Next.js, React, and Angular.",
 };

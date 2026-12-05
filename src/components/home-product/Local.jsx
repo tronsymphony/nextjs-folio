@@ -38,12 +38,12 @@ function SoCalMap() {
   const la = counties.find((c) => c.fips === '06037');
   const pct = ([x, y]) => ({ left: `${(x / width) * 100}%`, top: `${(y / height) * 100}%` });
   return (
-    <figure className="rounded-3xl border border-line bg-surface p-3 shadow-[0_30px_70px_-40px_rgb(11_13_18/0.35)] md:p-5">
+    <figure className="rounded-3xl border border-line bg-surface p-3 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.8),inset_0_1px_0_rgb(255_255_255/0.06)] md:p-5">
       <div className="relative">
         <svg viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" role="img" aria-label="Map of Southern California's counties, with Los Angeles County highlighted">
           <defs>
             <pattern id="socal-land" width="10" height="10" patternUnits="userSpaceOnUse">
-              <circle cx="5" cy="5" r="2.7" className="fill-ink/40" />
+              <circle cx="5" cy="5" r="2.5" className="fill-white/22" />
             </pattern>
             <pattern id="socal-home" width="10" height="10" patternUnits="userSpaceOnUse">
               <circle cx="5" cy="5" r="2.9" className="fill-accent" />
@@ -62,8 +62,8 @@ function SoCalMap() {
           {counties.map((c) => (
             <path key={c.fips} d={c.d} fill="none" className="stroke-surface" strokeWidth="3" strokeLinejoin="round" />
           ))}
-          <circle cx={home.at[0]} cy={home.at[1]} r="9" className="fill-ink" />
-          <circle cx={home.at[0]} cy={home.at[1]} r="9" fill="none" className="stroke-ink motion-safe:animate-[homePing_2.4s_ease-out_infinite]" strokeWidth="2" style={{ transformOrigin: `${home.at[0]}px ${home.at[1]}px`, transformBox: 'view-box' }} />
+          <circle cx={home.at[0]} cy={home.at[1]} r="9" className="fill-white" />
+          <circle cx={home.at[0]} cy={home.at[1]} r="9" fill="none" className="stroke-accent motion-safe:animate-[homePing_2.4s_ease-out_infinite]" strokeWidth="2.5" style={{ transformOrigin: `${home.at[0]}px ${home.at[1]}px`, transformBox: 'view-box' }} />
         </svg>
         {counties
           .filter((c) => c.label)
@@ -73,13 +73,13 @@ function SoCalMap() {
               aria-hidden="true"
               style={pct(c.at)}
               className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full px-1.5 text-[10px] font-medium sm:text-[12px] ${
-                c.fips === '06037' ? 'bg-accent text-canvas' : 'bg-surface/85 text-muted'
+                c.fips === '06037' ? 'bg-accent text-white shadow-[0_0_16px_rgb(94_129_255/0.5)]' : 'border border-white/10 bg-canvas/90 text-muted'
               } ${['Imperial', 'Santa Barbara'].includes(c.label) ? 'max-sm:hidden' : ''}`}
             >
               {c.label}
             </span>
           ))}
-        <span style={pct(home.at)} aria-hidden="true" className="pointer-events-none absolute ml-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-ink px-1.5 text-[10px] font-semibold text-canvas sm:ml-4 sm:text-[12px]">
+        <span style={pct(home.at)} aria-hidden="true" className="pointer-events-none absolute ml-3 -translate-y-1/2 whitespace-nowrap rounded-full border border-white/15 bg-canvas px-2 py-0.5 font-mono text-[10px] font-medium text-ink shadow-lg sm:ml-4 sm:text-[11px]">
           Based here
         </span>
       </div>
@@ -94,7 +94,7 @@ export default function Local() {
   return (
     <section className="py-14 md:py-24">
       <div className={`${WRAP} grid items-center gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16`}>
-        <div>
+        <div data-reveal>
           <SectionTitle eyebrow="Los Angeles & Southern California" title="Based in LA, building for Southern California.">
             Websites, search and integrations for businesses across the region, from one engineer in Los Angeles.
           </SectionTitle>
@@ -119,7 +119,9 @@ export default function Local() {
             ))}
           </p>
         </div>
-        <SoCalMap />
+        <div data-reveal style={{ '--reveal-delay': '120ms' }}>
+          <SoCalMap />
+        </div>
       </div>
     </section>
   );

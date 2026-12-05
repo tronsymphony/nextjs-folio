@@ -12,7 +12,7 @@ export default function BasinMap({ id = "basin", labels = true }) {
     left: `${(x / width) * 100}%`,
     top: `${(y / height) * 100}%`,
   });
-  const longBeach = places.find((p) => p.name === "Long Beach");
+  const coords = Object.fromEntries(places.map((p) => [p.name, pct(p.at)]));
   return (
     <div className="relative">
       <svg
@@ -27,7 +27,7 @@ export default function BasinMap({ id = "basin", labels = true }) {
             height="13"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="6.5" cy="6.5" r="3" className="fill-ink/30" />
+            <circle cx="6.5" cy="6.5" r="2.6" className="fill-white/22" />
           </pattern>
           <pattern
             id={`${id}-lit`}
@@ -35,7 +35,7 @@ export default function BasinMap({ id = "basin", labels = true }) {
             height="13"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="6.5" cy="6.5" r="3.4" className="fill-accent" />
+            <circle cx="6.5" cy="6.5" r="3.2" className="fill-accent" />
           </pattern>
           <clipPath id={`${id}-clip`}>
             {counties.map((c) => (
@@ -75,8 +75,8 @@ export default function BasinMap({ id = "basin", labels = true }) {
             style={pct(p.at)}
             className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
           >
-            <span className="block h-2 w-2 rounded-full bg-ink ring-[3px] ring-canvas" />
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-canvas/90 px-1.5 text-[12px] font-medium text-muted">
+            <span className="block h-2 w-2 rounded-full bg-white/75 ring-[3px] ring-canvas" />
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-white/10 bg-canvas/90 px-2 py-0.5 font-mono text-[11px] text-muted backdrop-blur">
               {p.name}
             </span>
           </span>
@@ -86,16 +86,16 @@ export default function BasinMap({ id = "basin", labels = true }) {
         style={pct(home.at)}
         className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 ${labels ? "" : "hidden"}`}
       >
-        <span className="absolute inset-0 rounded-full bg-ink motion-safe:animate-ping" />
-        <span className="relative block h-3.5 w-3.5 rounded-full bg-ink ring-4 ring-canvas" />
+        <span className="absolute inset-0 rounded-full bg-accent motion-safe:animate-ping" />
+        <span className="relative block h-3.5 w-3.5 rounded-full bg-white ring-4 ring-accent/35 shadow-[0_0_14px_#5e81ff]" />
         <span
-          className={`absolute left-5 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-ink px-2.5 ${labels ? "" : "hidden"} py-1 text-[12px] font-semibold text-canvas shadow-lg`}
+          className={`absolute left-5 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-white/15 bg-surface/95 px-2.5 ${labels ? "" : "hidden"} py-1 font-mono text-[11px] font-medium text-ink shadow-[0_10px_28px_rgb(0_0_0/0.65)] backdrop-blur`}
         >
           Casa Dev · Los Angeles
         </span>
       </span>
 
-      {labels && longBeach && <BasinPing at={pct(longBeach.at)} />}
+      {labels && <BasinPing coords={coords} />}
     </div>
   );
 }

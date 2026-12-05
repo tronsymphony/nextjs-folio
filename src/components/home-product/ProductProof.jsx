@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { WRAP } from "./ProductHero";
 import { SectionTitle } from "./ProductSections";
-import { OFFERS, PERSON, formatUSD } from "../../lib/site";
+import StartFinder from "./StartFinder";
+import { OFFERS, PERSON, SITE_NAME, formatUSD } from "../../lib/site";
 
 // The product homepage's end: how an engagement starts, questions beside who you'd work with, and the closing call.
 // Prices come from OFFERS.
@@ -30,17 +31,24 @@ export function Start() {
   return (
     <section className="py-14 md:py-24 bg-surface border-y border-line">
       <div className={WRAP}>
-        <SectionTitle eyebrow="How it works" title="Start small, then decide.">
-          Fixed prices at every step, so you can judge the work before
-          committing to more.
-        </SectionTitle>
+        <div data-reveal>
+          <SectionTitle eyebrow="How it works" title="Start small, then decide.">
+            Fixed prices at every step, so you can judge the work before
+            committing to more.
+          </SectionTitle>
+        </div>
         <ol className="relative mt-8 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-8">
           <div
             aria-hidden="true"
             className="absolute left-[11px] top-3 bottom-3 w-px bg-line md:left-3 md:right-0 md:top-[11px] md:bottom-auto md:h-px md:w-auto"
           />
           {steps.map(([title, price, body, href], i) => (
-            <li key={title} className="relative pl-10 md:pl-0">
+            <li
+              key={title}
+              data-reveal
+              style={{ "--reveal-delay": `${i * 90}ms` }}
+              className="relative pl-10 md:pl-0"
+            >
               <span className="absolute left-0 top-0 grid h-6 w-6 place-items-center rounded-full bg-ink text-[12px] font-semibold text-canvas ring-4 ring-surface md:static">
                 {i + 1}
               </span>
@@ -58,6 +66,7 @@ export function Start() {
             </li>
           ))}
         </ol>
+        <StartFinder />
       </div>
     </section>
   );
@@ -82,19 +91,18 @@ const FAQS = [
   ],
   [
     "Who will I work with?",
-    `Me, ${PERSON.name}. The person on your first call is the person writing your code.`,
+    "Directly with the founder and senior engineer at Casa Dev. The person on your first call is the person writing your code.",
   ],
 ];
 
-// Who you'd work with, from PERSON. No photo yet, so initials.
+// Who you'd work with.
 function Who() {
-  const initials = PERSON.name.split(" ").map((w) => w[0]).join("");
   return (
     <div className="mt-8 rounded-2xl border border-line bg-surface p-5">
       <div className="flex items-center gap-4">
-        <span className="grid h-12 w-12 place-items-center rounded-full bg-ink text-sm font-semibold text-canvas">{initials}</span>
+        <span className="grid h-12 w-12 place-items-center rounded-full bg-ink text-sm font-semibold text-canvas">CD</span>
         <div>
-          <p className="font-semibold">{PERSON.name}</p>
+          <p className="font-semibold">{SITE_NAME}</p>
           <p className="text-sm text-muted">
             {PERSON.yearsExperience} years building software · {PERSON.location.split(",")[0]}
           </p>

@@ -3,25 +3,30 @@
 
 @source "..";
 
-/* Design tokens. A cool light page (canvas, the "cobalt" palette chosen 2026-10-11) with near-black text (ink)
-   and one accent. Fonts come from next/font in layout.js. */
+/* Design tokens: Bold Swiss Studio palette — pure white, stark jet black, crisp neutral hairlines,
+   and punchy vermilion red-orange accent. Fonts come from next/font in layout.js. */
 @theme {
-  --color-canvas: #f4f5f7;
-  --color-canvas-2: #e9ebef;
-  --color-canvas-3: #dcdfe5;
-  --color-ink: #0b0d12;
-  --color-muted: #5a5f6b;
-  --color-faint: #8a909c;
-  --color-line: rgb(11 13 18 / 0.11);
-  --color-accent: #2952ff;
-  --color-surface: #ffffff; /* cards on the canvas (product homepage, 2026-12-03) */
+  --color-canvas: #ffffff;
+  --color-canvas-2: #f4f4f2;
+  --color-canvas-3: #e7e7e3;
+  --color-ink: #0a0a0a;
+  --color-muted: #525252;
+  --color-faint: #7a7a7a;
+  --color-line: rgb(10 10 10 / 0.13);
+  --color-accent: #e5391a;
+  --color-surface: #ffffff;
 }
 
 /* Fonts stay inline: their variables are set by next/font on <html>. */
 @theme inline {
-  --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-serif-accent), ui-serif, Georgia, serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-label), ui-monospace, monospace;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 }
 
 
@@ -42,7 +47,6 @@ html {
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "ss01", "cv11";
 }
 
 * {
@@ -56,7 +60,19 @@ a {
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-canvas);
+  color: #ffffff;
+}
+
+/* Subtle Swiss architectural hairline grid for hero depth. */
+.bg-craft-grid {
+  background-image:
+    linear-gradient(to right, rgb(10 10 10 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 10 10 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.heading-sheen {
+  color: var(--color-ink);
 }
 
 /* Entrance animations used by the homepage hero. */

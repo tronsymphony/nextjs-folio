@@ -93,7 +93,7 @@ export default async function BlogPost({ params }) {
                                 <div className="flex items-center gap-3">
                                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-accent" />
                                     <div>
-                                        <div className="text-ink font-bold text-sm">Nitya Hoyos</div>
+                                        <div className="text-ink font-bold text-sm">Casa Dev</div>
                                         <div className="text-muted text-xs text-uppercase tracking-wider">Strategic Partner</div>
                                     </div>
                                 </div>

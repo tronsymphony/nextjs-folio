@@ -15,7 +15,7 @@ export function GET() {
   const lines = [
     `# ${SITE_NAME}`,
     '',
-    `> ${SITE_NAME} is the practice of ${PERSON.name}, a ${PERSON.location}-based software engineer with ${PERSON.yearsExperience} years of experience. It connects AI assistants to business tools, builds data products and maps, and integrates stores, CRMs and ERPs such as Oracle NetSuite.`,
+    `> ${SITE_NAME} is a ${PERSON.location}-based software engineering studio with ${PERSON.yearsExperience} years of experience. It connects AI assistants to business tools, builds data products and maps, and integrates stores, CRMs and ERPs such as Oracle NetSuite.`,
     '',
     '## Services',
     '',

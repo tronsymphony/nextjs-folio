@@ -5,9 +5,16 @@
 export function LogoMark({ size = 28, inverted = false, className = '' }) {
   return (
     <svg viewBox="0 0 32 32" width={size} height={size} className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill={inverted ? '#ffffff' : '#0b0d12'} />
-      <path d="M17.5 10.64A7 7 0 1 0 17.5 21.36" fill="none" stroke={inverted ? '#0b0d12' : '#f4f5f7'} strokeWidth="3.2" strokeLinecap="round" />
-      <rect className="logo-cursor" x="21.4" y="8.5" width="2.8" height="15" rx="0.6" fill="#2952ff" />
+      <rect
+        x="0.5"
+        y="0.5"
+        width="31"
+        height="31"
+        rx="6"
+        fill={inverted ? '#ffffff' : '#0a0a0a'}
+      />
+      <path d="M17.5 10.64A7 7 0 1 0 17.5 21.36" fill="none" stroke={inverted ? '#0a0a0a' : '#ffffff'} strokeWidth="3.2" strokeLinecap="round" />
+      <rect className="logo-cursor" x="21.4" y="8.5" width="2.8" height="15" rx="0.5" fill="#e5391a" />
     </svg>
   );
 }

@@ -224,7 +224,7 @@ function LetterHero() {
         </aside>
         <div className="lg:col-span-8 lg:col-start-5 flex flex-col">
           <h1 className={`text-[clamp(2.5rem,min(6vw,10vh),6.5rem)] font-medium leading-[0.95] tracking-[-0.05em] ${FADE}`}>
-            <Accent>Hi, I&rsquo;m Nitya.</Accent>
+            <Accent>Hi, I&rsquo;m Casa Dev.</Accent>
             <br />I make NetSuite talk to everything else.
           </h1>
           <div className="mt-[clamp(1.5rem,5vh,3.5rem)] grid md:grid-cols-2 gap-8 text-lg md:text-xl leading-relaxed tracking-[-0.01em] opacity-0 animate-[fadeInUp_1s_ease-out_0.2s_forwards]">

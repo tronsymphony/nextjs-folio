@@ -15,6 +15,7 @@ const SOURCES = {
   audit: 'Audit inquiry',
   magnet: 'Checklist download',
   calculator: 'Project calculator',
+  checkup: 'Website checkup',
 };
 const MIN_DWELL_MS = 2500;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -71,7 +72,7 @@ function autoReplyHtml(lead) {
     <p>${greeting}</p>
     ${body}
     <p>If it's easier to talk it through, just reply to this email.</p>
-    <p>${escapeHtml(PERSON.name)}<br>${escapeHtml(SITE_NAME)} · <a href="${SITE_URL}">casa-dev.com</a></p>
+    <p>${escapeHtml(SITE_NAME)} · <a href="${SITE_URL}">casa-dev.com</a></p>
   `;
 }
 

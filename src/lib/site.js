@@ -11,7 +11,7 @@ export const SITE_NAME = 'Casa Dev';
 export const GA_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS || 'G-BLRZ2X2X5W';
 
 export const PERSON = {
-  name: 'Nitya Hoyos',
+  name: 'Casa Dev',
   jobTitle: 'Oracle NetSuite & Custom Front-End Engineer',
   yearsExperience: 15,
   location: 'Los Angeles, California',

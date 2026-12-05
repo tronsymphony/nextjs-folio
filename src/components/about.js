@@ -2,7 +2,7 @@ import Script from "next/script";
 import Expertise from "./Expertise";
 import { Accent, ArrowLink, PrimaryCta, SecondaryCta } from "./ui/Cta";
 import { Block, NumberedList, PageHero, Prose } from "./ui/Page";
-import { PERSON } from "../lib/site";
+import { PERSON, SITE_NAME } from "../lib/site";
 
 const howIWork = [
   "One engineer from the first call to launch. The person you talk to is the person writing the code.",
@@ -19,7 +19,7 @@ export default function About() {
         eyebrow={PERSON.location}
         title={
           <>
-            {PERSON.name}, software engineer. <Accent>NetSuite, meet the front end.</Accent>
+            {SITE_NAME}, software engineering. <Accent>NetSuite, meet the front end.</Accent>
           </>
         }
         lede={`${PERSON.yearsExperience} years of software engineering. Today I focus on Oracle NetSuite and the applications built on it, and I build and run my own product, Safe Streets Map.`}

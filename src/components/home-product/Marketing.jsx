@@ -39,7 +39,7 @@ export default function Marketing() {
   return (
     <section className="py-14 md:py-24">
       <div className={`${WRAP} grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
-        <div>
+        <div data-reveal>
           <SectionTitle eyebrow="Online marketing" title="A site that brings in customers, not just visitors.">
             Marketing sites and the pages around them, planned from what people search, and built to turn a visit into an inquiry.
           </SectionTitle>
@@ -64,7 +64,9 @@ export default function Marketing() {
             ))}
           </ol>
         </div>
-        <SearchChart />
+        <div data-reveal style={{ '--reveal-delay': '120ms' }}>
+          <SearchChart />
+        </div>
       </div>
     </section>
   );

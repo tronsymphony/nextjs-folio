@@ -70,10 +70,14 @@ const linkIn = (groups, pathname) => groups.some((g) => g.links.some(([href]) =>
 function Menu({ groups }) {
   const wide = groups.length > 1;
   return (
-    <div className="absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200">
+    <div
+      className={`absolute top-full pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 ${
+        wide ? 'right-0 lg:left-1/2 lg:right-auto lg:-translate-x-1/2' : 'left-1/2 -translate-x-1/2'
+      }`}
+    >
       <div
-        className={`rounded-2xl border border-line bg-surface p-2 shadow-[0_24px_48px_-20px_rgb(11_13_18/0.25)] ${
-          wide ? 'grid w-[720px] grid-cols-3 gap-1' : 'w-[300px]'
+        className={`rounded-2xl border border-line bg-surface p-2 shadow-[0_24px_48px_-20px_rgb(20_19_17/0.22)] ${
+          wide ? 'grid w-[min(720px,calc(100vw-2.5rem))] grid-cols-3 gap-1' : 'w-[300px]'
         }`}
       >
         {groups.map((g) => (

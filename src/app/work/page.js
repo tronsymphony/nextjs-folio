@@ -8,7 +8,7 @@ import { publishedCaseStudies } from '../../data/caseStudies';
 export const metadata = {
   title: 'NetSuite Case Studies & Front-End Work',
   description:
-    'Case studies from Nitya Hoyos: a NetSuite-connected digital showroom for Total Warehouse, data platforms, and headless commerce builds.',
+    'Case studies from Casa Dev: a NetSuite-connected digital showroom for Total Warehouse, data platforms, and headless commerce builds.',
   alternates: { canonical: '/work/' },
 };
 
