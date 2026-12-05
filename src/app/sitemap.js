@@ -1,5 +1,6 @@
 import { publishedGuides } from '../data/appAuditGuides';
 import { ediDocuments, ediSlug } from '../data/ediDocuments';
+import { INDUSTRIES } from '../data/industries';
 import { publishedCaseStudies } from '../data/caseStudies';
 import { publishedTopics } from '../data/netsuiteTopics';
 import { SITE_URL } from '../lib/site';
@@ -26,6 +27,8 @@ const STATIC_ROUTES = [
   ['/edi/', 0.8],
   ['/netsuite/material-handling/', 0.8],
   ['/netsuite/integration-readiness-checklist/', 0.8],
+  ['/industries/', 0.9],
+  ['/tools/ada-quick-check/', 0.8],
   ['/tools/netsuite-integration-estimator/', 0.8],
   ['/tools/llms-txt-checker/', 0.8],
   ['/sales-order-automation/example/', 0.7],
@@ -63,7 +66,8 @@ export default function sitemap() {
   }));
 
   const edi = ediDocuments.map((d) => ({ url: `${SITE_URL}/edi/${ediSlug(d.code)}/`, priority: 0.6 }));
+  const industries = INDUSTRIES.map((i) => ({ url: `${SITE_URL}/industries/${i.slug}/`, priority: 0.85 }));
 
   // The blog posts are noindexed (see posts.js), so they stay out of the sitemap.
-  return [...staticEntries, ...caseStudies, ...topics, ...guides, ...edi];
+  return [...staticEntries, ...industries, ...caseStudies, ...topics, ...guides, ...edi];
 }

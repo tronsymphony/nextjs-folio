@@ -16,6 +16,7 @@ const SOURCES = {
   magnet: 'Checklist download',
   calculator: 'Project calculator',
   checkup: 'Website checkup',
+  ada: 'California ADA quick-check',
 };
 const MIN_DWELL_MS = 2500;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

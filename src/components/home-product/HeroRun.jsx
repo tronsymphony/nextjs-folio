@@ -29,7 +29,7 @@ function Stage({ n, step, title, children, stageRef }) {
         state === 'wait'
           ? 'border-line opacity-45'
           : state === 'now'
-            ? 'border-accent/70 shadow-[0_16px_40px_-18px_rgb(229_57_26/0.35)] -translate-y-0.5'
+            ? 'border-accent/70 shadow-[0_16px_40px_-18px_rgb(12_102_156/0.35)] -translate-y-0.5'
             : 'border-line'
       }`}
     >
@@ -53,7 +53,7 @@ function Joint({ live }) {
   return (
     <div aria-hidden="true" className="relative hidden md:block md:h-px md:w-full md:self-center md:bg-ink/15">
       {live && (
-        <span className="absolute left-0 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_4px_rgb(229_57_26/0.18)] motion-safe:animate-[runX_0.8s_ease-in-out_both]" />
+        <span className="absolute left-0 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_0_4px_rgb(12_102_156/0.18)] motion-safe:animate-[runX_0.8s_ease-in-out_both]" />
       )}
     </div>
   );

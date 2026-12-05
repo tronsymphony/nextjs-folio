@@ -3,17 +3,17 @@
 
 @source "..";
 
-/* Design tokens: Bold Swiss Studio palette — pure white, stark jet black, crisp neutral hairlines,
-   and punchy vermilion red-orange accent. Fonts come from next/font in layout.js. */
+/* Design tokens: Deep Pacific Blue & Sky Aqua palette — distinctly Southern California,
+   crisp light canvas, deep oceanic navy ink/bands, and ocean-blue accent. Fonts come from next/font in layout.js. */
 @theme {
-  --color-canvas: #ffffff;
-  --color-canvas-2: #f4f4f2;
-  --color-canvas-3: #e7e7e3;
-  --color-ink: #0a0a0a;
-  --color-muted: #525252;
-  --color-faint: #7a7a7a;
-  --color-line: rgb(10 10 10 / 0.13);
-  --color-accent: #e5391a;
+  --color-canvas: #f6f9fb;
+  --color-canvas-2: #ebf2f6;
+  --color-canvas-3: #dce8ef;
+  --color-ink: #062236;
+  --color-muted: #40596b;
+  --color-faint: #6c8496;
+  --color-line: rgb(6 34 54 / 0.12);
+  --color-accent: #0c669c;
   --color-surface: #ffffff;
 }
 
@@ -124,6 +124,20 @@ a {
   to { transform: translateX(-50%); }
 }
 
+/* Slow, silky organic emerald light drift for the hero background. */
+@keyframes heroDriftA {
+  0%, 100% { transform: translate3d(-6%, -4%, 0) rotate(-14deg) scale(1); }
+  50% { transform: translate3d(8%, 6%, 0) rotate(-8deg) scale(1.12); }
+}
+@keyframes heroDriftB {
+  0%, 100% { transform: translate3d(6%, 5%, 0) rotate(16deg) scale(1.05); }
+  50% { transform: translate3d(-8%, -6%, 0) rotate(24deg) scale(0.95); }
+}
+@keyframes heroDriftC {
+  0%, 100% { transform: translate3d(0%, 4%, 0) scale(1); opacity: 0.35; }
+  50% { transform: translate3d(5%, -5%, 0) scale(1.18); opacity: 0.6; }
+}
+
 /* Scroll reveal: RevealObserver adds .reveal-ready to <html> once it runs, so
    without JavaScript everything is simply visible. */
 .reveal-ready [data-reveal] {
@@ -164,6 +178,7 @@ a:hover .logo-cursor {
   [class*="animate-[fade"] { animation: none !important; opacity: 1 !important; }
   [class*="animate-[marquee"] { animation: none !important; }
   [class*="animate-[travel"] { animation: none !important; display: none; }
+  [class*="animate-[heroDrift"] { animation: none !important; }
   .logo-cursor { animation: none !important; }
   [class*="animate-[wordUp"] { animation: none !important; translate: none !important; }
   .reveal-ready [data-reveal] { opacity: 1; transform: none; transition: none; }

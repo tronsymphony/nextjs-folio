@@ -1,113 +1,158 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarCheck,
+  Forklift,
+  Globe,
+  Network,
+  Search,
+  Sparkles,
+} from "lucide-react";
 import { WRAP } from "./ProductHero";
+import { OFFERS, formatUSD } from "../../lib/site";
 
-// Chapter 2: The tension. Names the exact handoff breakdown between agencies, SEO firms, ERP consultants, and
-// half-finished AI apps — and contrasts it with one builder owning the whole chain.
+// Chapter 2: Anchor Group-inspired Specialties Grid + Zaelab-style outcome CTAs,
+// framed around replacing three disconnected agencies with one senior partner.
 
-const HANDOFFS = [
+const SPECIALTIES = [
   {
-    n: "01",
-    role: "Your website",
-    broken: "A web company builds it and disappears — then it’s slow on phones and simple updates take weeks.",
-    mine: "A clean, fast website or online store that looks great on phones and is easy to keep up to date.",
+    Icon: Globe,
+    tag: "Websites & Stores",
+    title: "Websites & Live Showrooms",
+    body: "Fast, phone-ready websites, Shopify stores, and live equipment showrooms connected directly to your real inventory — easy for your team to update.",
+    forWho: "Best for outdated sites, slow stores & hardcoded catalogs",
     href: "/services/",
-    link: "Websites & stores",
+    cta: "Explore web & showrooms",
   },
   {
-    n: "02",
-    role: "Getting found",
-    broken: "A marketing agency sends confusing reports full of buzzwords while your phone still isn’t ringing.",
-    mine: "Clear pages built around what your customers actually search on Google and ask ChatGPT — tied to real calls and inquiries.",
+    Icon: Search,
+    tag: "Google & AI Search",
+    title: "Google & ChatGPT Visibility",
+    body: "Clear pages built around what your customers actually search on Google and ask ChatGPT, with clean tracking so you see which pages bring in calls.",
+    forWho: `Starts with a ${formatUSD(OFFERS.seoAudit.price)} plain-English checkup`,
     href: "/seo/",
-    link: "Google & AI search",
+    cta: "Explore Google & AI search",
   },
   {
-    n: "03",
-    role: "Orders & busywork",
-    broken: "Your website, email, and back-office software don’t talk, so your team wastes hours retyping orders.",
-    mine: "Orders from your store, inbox, and sales team flow straight into QuickBooks, NetSuite, or your books automatically.",
+    Icon: Network,
+    tag: "Automation & ERP",
+    title: "NetSuite & Order Automation",
+    body: "Connect your website, Shopify, CRM, EDI partners, and emailed PDF orders straight into NetSuite or QuickBooks so your staff stops retyping.",
+    forWho: `Audits ${formatUSD(OFFERS.audit.price)} · builds from ${formatUSD(OFFERS.implementationFrom)}`,
     href: "/netsuite/",
-    link: "Order automation",
+    cta: "Explore NetSuite & orders",
   },
   {
-    n: "04",
-    role: "AI apps & tools",
-    broken: "Someone tried building an app with AI (Lovable, Bolt or Cursor), got stuck, and now it isn’t safe for real customers.",
-    mine: "Finished, secured, connected to payments and real data, and looked after so it doesn’t break.",
+    Icon: Forklift,
+    tag: "Industrial & B2B",
+    title: "Equipment Dealers, Rental & 3PLs",
+    body: "Live searchable inventory catalogs, job-site quote flows, and local LA & Inland Empire search pages built from real experience with Total Warehouse.",
+    forWho: "Forklift dealers, rental yards, distributors & 3PLs",
+    href: "/industries/",
+    cta: "Explore industrial & B2B",
+  },
+  {
+    Icon: Sparkles,
+    tag: "AI App Rescue",
+    title: "Finish & Secure AI-Built Apps",
+    body: "Started an app in Lovable, Bolt, or Cursor and hit a wall? I lock down customer data and logins, wire up real payments, and get it ready for launch.",
+    forWho: `Safety & launch review ${formatUSD(OFFERS.appAudit.price)} (credited to fixes)`,
     href: "/ai-app-audit/",
-    link: "Finish an AI app",
+    cta: "Explore AI app rescue",
+  },
+  {
+    Icon: CalendarCheck,
+    tag: "Ongoing Support",
+    title: "Your Monthly Web & Tech Partner",
+    body: "One person on call every month for site updates, active order-sync monitoring, priority fixes, and monthly Google reviews — without hiring three full-time staff.",
+    forWho: `Monthly plans from ${formatUSD(OFFERS.retainerFrom)}/mo`,
+    href: "/pricing/",
+    cta: "See monthly plans",
   },
 ];
 
 export default function StoryTension() {
   return (
-    <section id="the-problem" className="scroll-mt-24 border-y border-line bg-canvas-2 py-16 md:py-28">
+    <section id="specialties" className="scroll-mt-24 border-y border-line bg-canvas-2 py-16 md:py-24">
       <div className={WRAP}>
-        <div data-reveal className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+        <div data-reveal className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-end">
           <div>
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-accent">
-              01 · Why it feels so hard
+              01 · Services &amp; specialties
             </p>
-            <h2 className="mt-3 text-[clamp(2.1rem,4.2vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance] heading-sheen">
-              You shouldn’t need to speak “tech” to grow your business.
+            <h2 className="mt-3 text-[clamp(2.1rem,4.2vw,3.4rem)] font-bold leading-[1.0] tracking-[-0.035em] text-ink [text-wrap:balance]">
+              Six specialties. One partner who owns the whole chain.
             </h2>
           </div>
-          <p className="text-lg leading-relaxed text-muted">
-            Most business owners end up paying three separate companies who all point fingers when something breaks. Having one person own the whole picture saves money, time, and headaches.
+          <p className="text-[17px] leading-relaxed text-muted">
+            Instead of paying a web agency, an SEO firm, and a software consultant who don’t talk to each other, pick the specialty you need right now — or have one person connect them all.
           </p>
         </div>
 
-        <div className="mt-12 border-t border-line">
-          <div className="hidden grid-cols-[90px_1fr_1fr_170px] gap-6 border-b border-line py-3 font-mono text-[11px] uppercase tracking-[0.08em] text-faint lg:grid">
-            <span>Area</span>
-            <span>What usually happens</span>
-            <span className="text-accent">With Casa Dev</span>
-            <span className="text-right">Learn more</span>
-          </div>
-
-          <ol className="divide-y divide-line">
-            {HANDOFFS.map(({ n, role, broken, mine, href, link }, i) => (
-              <li
-                key={n}
-                data-reveal
-                style={{ "--reveal-delay": `${i * 70}ms` }}
-                className="grid gap-4 py-7 lg:grid-cols-[90px_1fr_1fr_170px] lg:items-baseline lg:gap-6 lg:py-8"
+        <ul className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2 lg:grid-cols-3">
+          {SPECIALTIES.map(({ Icon, tag, title, body, forWho, href, cta }, i) => (
+            <li
+              key={title}
+              data-reveal
+              style={{ "--reveal-delay": `${(i % 3) * 70}ms` }}
+            >
+              <Link
+                href={href}
+                className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-6 !text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_20px_48px_-24px_rgb(10_10_10/0.22)]"
               >
-                <span className="font-mono text-xs text-faint">
-                  {n} <span className="ml-2 text-ink/70 lg:hidden">· {role}</span>
-                </span>
                 <div>
-                  <p className="hidden font-mono text-[11px] uppercase tracking-[0.08em] text-faint lg:block">
-                    {role}
-                  </p>
-                  <p className="mt-1 text-[15px] leading-relaxed text-muted line-through decoration-ink/25 lg:no-underline">
-                    {broken}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-canvas-2 text-accent transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-faint">
+                      {tag}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 text-xl font-bold tracking-[-0.02em] text-ink group-hover:text-accent transition-colors">
+                    {title}
+                  </h3>
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-muted">
+                    {body}
                   </p>
                 </div>
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent lg:hidden">
-                    With one builder
-                  </p>
-                  <p className="mt-1 text-[16px] font-medium leading-relaxed text-ink">
-                    {mine}
-                  </p>
-                </div>
-                <div className="lg:text-right">
-                  <Link
-                    href={href}
-                    className="group inline-flex items-center gap-1.5 text-sm font-medium !text-ink/85 transition-colors hover:!text-accent"
-                  >
-                    {link}
+
+                <div className="mt-6 border-t border-line pt-4">
+                  <p className="text-[12px] font-medium text-faint">{forWho}</p>
+                  <span className="mt-2.5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink group-hover:text-accent transition-colors">
+                    {cta}
                     <ArrowRight
-                      className="h-3.5 w-3.5 text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                      className="h-4 w-4 transition-transform group-hover:translate-x-1"
                       aria-hidden="true"
                     />
-                  </Link>
+                  </span>
                 </div>
-              </li>
-            ))}
-          </ol>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* Zaelab-style high-contrast bottom action strip */}
+        <div
+          data-reveal
+          className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-ink px-6 py-5 text-canvas sm:px-8"
+        >
+          <div>
+            <p className="text-[16px] font-bold text-canvas">
+              Not sure which specialty fits your business best?
+            </p>
+            <p className="mt-0.5 text-[14px] text-canvas/70">
+              Tell me what’s slowing your team down on a free 30-minute call — I’ll point you to the smallest fix worth paying for.
+            </p>
+          </div>
+          <Link
+            href="/call/"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-accent px-5 py-3 text-[15px] font-semibold !text-white transition-colors hover:bg-canvas hover:!text-ink"
+          >
+            Schedule a free consultation
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

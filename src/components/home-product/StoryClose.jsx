@@ -49,6 +49,7 @@ const FAQS = [
 ];
 
 const FREE_LINKS = [
+  ["/tools/ada-quick-check/", "California ADA quick-check"],
   ["/sales-order-automation/example/", "Sales order PO walkthrough"],
   ["/tools/netsuite-integration-estimator/", "Integration cost estimator"],
   ["/tools/llms-txt-checker/", "llms.txt checker"],

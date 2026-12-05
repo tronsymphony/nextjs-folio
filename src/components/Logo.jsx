@@ -11,10 +11,10 @@ export function LogoMark({ size = 28, inverted = false, className = '' }) {
         width="31"
         height="31"
         rx="6"
-        fill={inverted ? '#ffffff' : '#0a0a0a'}
+        fill={inverted ? '#ffffff' : '#062236'}
       />
-      <path d="M17.5 10.64A7 7 0 1 0 17.5 21.36" fill="none" stroke={inverted ? '#0a0a0a' : '#ffffff'} strokeWidth="3.2" strokeLinecap="round" />
-      <rect className="logo-cursor" x="21.4" y="8.5" width="2.8" height="15" rx="0.5" fill="#e5391a" />
+      <path d="M17.5 10.64A7 7 0 1 0 17.5 21.36" fill="none" stroke={inverted ? '#062236' : '#ffffff'} strokeWidth="3.2" strokeLinecap="round" />
+      <rect className="logo-cursor" x="21.4" y="8.5" width="2.8" height="15" rx="0.5" fill={inverted ? '#0c669c' : '#7dd3fc'} />
     </svg>
   );
 }

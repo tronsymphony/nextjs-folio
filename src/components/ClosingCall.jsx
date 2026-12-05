@@ -1,8 +1,8 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { OFFERS, formatUSD } from '../lib/site';
 
-// The dark "bring one problem to a free call" band: the homepage's ending, and the footer's band on other pages.
-// No data imports beyond OFFERS, so the client footer can use it without pulling in page data.
+// The deep forest emerald closing CTA band with Zaelab-style arrow-box button straight to /contact/.
 
 const cheapestAudit = Math.min(OFFERS.seoAudit.price, OFFERS.appAudit.price, OFFERS.audit.price);
 
@@ -12,41 +12,44 @@ export default function ClosingCall() {
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div
           data-reveal
-          className="relative overflow-hidden rounded-2xl bg-ink px-6 py-14 text-canvas shadow-[0_28px_70px_-30px_rgb(10_10_10/0.45)] md:px-14 md:py-20"
+          className="relative overflow-hidden rounded-2xl bg-[#06253b] px-6 py-14 text-white shadow-[0_28px_70px_-30px_rgb(6_34_54/0.45)] md:px-14 md:py-20"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_0%,rgb(229_57_26/0.28),transparent_70%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_55%_0%,rgb(14_116_168/0.55),transparent_70%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.12)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_70%_90%_at_100%_100%,black,transparent)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(125_211_252/0.2)_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_70%_90%_at_100%_100%,black,transparent)]"
           />
           <div className="relative">
-            <h2 className="max-w-2xl text-[clamp(2.1rem,4.5vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-canvas">
-              Bring one problem to a free call.
+            <h2 className="max-w-2xl text-[clamp(2.1rem,4.5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white">
+              Ready to make your website actually bring in business?
             </h2>
-            <p className="mt-4 max-w-xl text-lg text-canvas/70">
-              A slow site, a page that doesn’t show up on Google, or orders your team retypes. Thirty minutes in plain English, and you leave knowing the simplest fix worth paying for.
+            <p className="mt-4 max-w-xl text-lg text-sky-100/75">
+              Tell me what you’re working on — a slow site, Google visibility, or orders your team retypes. Plain English, clear upfront pricing.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
-                href="/call/"
-                className="inline-flex items-center justify-center rounded-full bg-canvas px-6 py-3 font-medium !text-ink hover:bg-accent hover:!text-white transition-colors"
+                href="/contact/"
+                className="group inline-flex items-center gap-3 rounded-lg bg-[#e6f4fc] py-2 pl-5 pr-2 font-semibold !text-[#062236] transition-colors hover:bg-white"
               >
-                Book a free 30-min call
+                Get Started
+                <span className="grid h-8 w-8 place-items-center rounded-md bg-[#06253b] text-[#7dd3fc] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
               </Link>
               <Link
                 href="/pricing/"
-                className="inline-flex items-center justify-center rounded-full border border-canvas/25 px-6 py-3 font-medium !text-canvas hover:border-canvas/60 transition-colors"
+                className="inline-flex items-center justify-center rounded-lg border border-sky-200/25 px-5 py-3 font-medium !text-white hover:border-sky-200/60 transition-colors"
               >
                 Or start with a checkup, from {formatUSD(cheapestAudit)}
               </Link>
             </div>
-            <p className="mt-5 text-sm text-canvas/55">
-              Prefer email first?{' '}
-              <Link href="/contact/" className="!text-canvas/85 underline decoration-canvas/30 underline-offset-4 hover:!text-canvas">
-                Send your website or question instead →
+            <p className="mt-5 text-sm text-sky-100/60">
+              Prefer a live video walkthrough?{' '}
+              <Link href="/call/" className="!text-[#bae6fd] underline decoration-[#7dd3fc]/40 underline-offset-4 hover:!text-white">
+                Book a free 30-min call →
               </Link>
             </p>
           </div>

@@ -88,7 +88,7 @@ export default function Footer({ cta = true }) {
                   <h3 className="mb-4 text-[13px] font-semibold">{col.title}</h3>
                   <ul className="space-y-2.5">
                     {col.links.map(([href, label]) => (
-                      <li key={href}>
+                      <li key={`${href}-${label}`}>
                         <Link href={href} className={`text-[14px] ${link}`}>
                           {label}
                         </Link>

@@ -165,17 +165,17 @@ export default function HeroBeforeAfter() {
               {/* Clunky outdated hero block */}
               <div className="mt-3 rounded-lg border border-ink/15 bg-[#f2f0eb] p-4">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-faint">
-                  Welcome to our website
+                  Basic hardcoded page
                 </p>
                 <p className="mt-1 font-serif text-xl text-ink/75 sm:text-2xl">
-                  Quality Products &amp; Services Since 2004
+                  Out-of-date listings &amp; manual quotes
                 </p>
                 <p className="mt-2 max-w-xs text-[12px] leading-relaxed text-muted">
-                  Please call our office during business hours for current inventory, pricing, or to place an order.
+                  Hardcoded product info that drifts out of sync — buyers have to call the office just to see what’s actually in stock.
                 </p>
                 <div className="mt-3 flex gap-2">
                   <span className="rounded border border-ink/20 bg-white px-2.5 py-1 text-[11px] text-muted">
-                    Download 2021 PDF Catalog
+                    Call for availability &amp; pricing
                   </span>
                 </div>
               </div>
@@ -224,7 +224,7 @@ export default function HeroBeforeAfter() {
       </div>
 
       <p className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-faint">
-        <span>Real showroom on the right: Total Warehouse (1,700+ machines online)</span>
+        <span>Illustrative “Before” vs. real finished showroom (Total Warehouse · 1,700+ machines live)</span>
         <span>Built &amp; connected in Los Angeles</span>
       </p>
     </div>
