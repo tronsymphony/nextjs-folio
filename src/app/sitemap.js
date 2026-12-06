@@ -13,6 +13,7 @@ const STATIC_ROUTES = [
   ['/ai/tools/', 0.8],
   ['/ai-integration/', 0.9],
   ['/mcp-server-development/', 0.9],
+  ['/trends/mcp-servers/', 0.7],
   ['/ai-document-processing/', 0.9],
   ['/sales-order-automation/', 0.9],
   ['/api-integration-services/', 0.9],

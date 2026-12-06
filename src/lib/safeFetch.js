@@ -63,7 +63,7 @@ export function siteUrl(input) {
   return u;
 }
 
-function requestOnce(url, { timeoutMs, maxBytes, method }) {
+function requestOnce(url, { timeoutMs, maxBytes, method, userAgent }) {
   return new Promise((resolve, reject) => {
     const lib = url.protocol === 'https:' ? https : http;
     const req = lib.request(
@@ -72,7 +72,7 @@ function requestOnce(url, { timeoutMs, maxBytes, method }) {
         method,
         lookup: safeLookup,
         timeout: timeoutMs,
-        headers: { 'user-agent': 'CasaDev-llms-txt-checker/1.0 (+https://www.casa-dev.com/tools/llms-txt-checker/)', accept: 'text/plain, text/markdown, text/html;q=0.8, */*;q=0.5' },
+        headers: { 'user-agent': userAgent, accept: 'text/plain, text/markdown, text/html;q=0.8, */*;q=0.5' },
       },
       (res) => {
         const chunks = [];
@@ -103,10 +103,12 @@ function requestOnce(url, { timeoutMs, maxBytes, method }) {
 
 // GET (or HEAD) a public URL, following up to `maxRedirects` redirects. Resolves with the final URL, status, headers
 // and up to `maxBytes` of the body as text.
-export async function safeFetch(input, { timeoutMs = 8000, maxBytes = 512 * 1024, maxRedirects = 4, method = 'GET' } = {}) {
+const CHECKER_AGENT = 'CasaDev-llms-txt-checker/1.0 (+https://www.casa-dev.com/tools/llms-txt-checker/)';
+
+export async function safeFetch(input, { timeoutMs = 8000, maxBytes = 512 * 1024, maxRedirects = 4, method = 'GET', userAgent = CHECKER_AGENT } = {}) {
   let url = input instanceof URL ? input : siteUrl(input);
   for (let hop = 0; hop <= maxRedirects; hop++) {
-    const res = await requestOnce(url, { timeoutMs, maxBytes, method });
+    const res = await requestOnce(url, { timeoutMs, maxBytes, method, userAgent });
     const location = res.headers.location;
     if (res.status >= 300 && res.status < 400 && location) {
       url = siteUrl(new URL(location, url).href);

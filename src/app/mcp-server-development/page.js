@@ -157,6 +157,7 @@ export default function McpServerDevelopmentPage() {
               { href: '/ai-integration/', tag: 'Service', title: 'AI integration', body: 'Assistants, automations and AI features connected to your tools.' },
               { href: '/api-integration-services/', tag: 'Service', title: 'Custom API integration', body: 'The system-to-system sync an assistant reads from.' },
               { href: '/netsuite/netsuite-ai/', tag: 'Guide', title: 'NetSuite AI: what’s built in, and what’s worth adding' },
+              { href: '/trends/mcp-servers/', tag: 'Data', title: 'How many MCP servers are there?', body: 'The official registry, counted every week.' },
             ]}
           />
         </Block>

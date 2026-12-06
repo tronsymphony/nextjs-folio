@@ -96,8 +96,9 @@ export function checkLlmsTxt(text) {
   return { ...out, issues };
 }
 
-// Which of the AI crawlers robots.txt shuts out of the whole site ("Disallow: /" in the group that applies to it).
-export function blockedCrawlers(robotsText, crawlers = AI_CRAWLERS) {
+// robots.txt as its groups: each group's user-agent tokens (lower case) and its Allow/Disallow rules in order.
+// Consecutive User-agent lines share one group, as RFC 9309 says.
+export function robotsGroups(robotsText) {
   const groups = [];
   let current = null;
   let lastWasAgent = false;
@@ -116,15 +117,25 @@ export function blockedCrawlers(robotsText, crawlers = AI_CRAWLERS) {
       if (current && (key === 'allow' || key === 'disallow')) current.rules.push({ allow: key === 'allow', path: value.trim() });
     }
   }
-  const blocksAll = (rules) => {
-    const root = rules.filter((r) => r.path === '/' || r.path === '/*');
-    return root.some((r) => !r.allow) && !root.some((r) => r.allow);
-  };
-  return crawlers.filter((bot) => {
-    const own = groups.filter((g) => g.agents.includes(bot.toLowerCase()));
-    const applies = own.length ? own : groups.filter((g) => g.agents.includes('*'));
-    return applies.some((g) => blocksAll(g.rules));
-  });
+  return groups;
+}
+
+// Whether a group's rules shut out the whole site: "Disallow: /" (or "/*") with no "Allow: /" beside it.
+export function blocksWholeSite(rules) {
+  const root = rules.filter((r) => r.path === '/' || r.path === '/*');
+  return root.some((r) => !r.allow) && !root.some((r) => r.allow);
+}
+
+// The groups that apply to a crawler: the ones naming its token, else the "*" groups.
+export function groupsFor(groups, token) {
+  const own = groups.filter((g) => g.agents.includes(token.toLowerCase()));
+  return own.length ? own : groups.filter((g) => g.agents.includes('*'));
+}
+
+// Which of the AI crawlers robots.txt shuts out of the whole site ("Disallow: /" in the group that applies to it).
+export function blockedCrawlers(robotsText, crawlers = AI_CRAWLERS) {
+  const groups = robotsGroups(robotsText);
+  return crawlers.filter((bot) => groupsFor(groups, bot).some((g) => blocksWholeSite(g.rules)));
 }
 
 // The Sitemap: lines in robots.txt.
