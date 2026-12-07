@@ -1,172 +1,274 @@
 'use client'
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import {
+  ArrowRight,
+  Calculator,
+  ChevronDown,
+  FileCheck2,
+  FileText,
+  Globe,
+  ListChecks,
+  Scale,
+  ScanSearch,
+  ShieldCheck,
+} from 'lucide-react';
 
-const Navigation = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileSubmenuOpen, setMobileSubmenuOpen] = useState(false);
+// Main navigation (rebuilt 2026-12-03 with the broadened homepage): Services in three groups, Work, AI (the /ai/ hub), Free tools,
+// Pricing, About and the call. It keeps every link the old menu had (NetSuite, material handling, rental, the audit,
+// the estimator, EDI, order automation, SEO, all capabilities), since search engines follow them.
+// Links take ! colours: globals.css's unlayered `a { color: inherit }` beats Tailwind's layered utilities.
 
-  // FIX 1: Lock body scroll when menu is open
+export const SERVICES = [
+  {
+    title: 'Design & development',
+    links: [
+      ['/services/', 'All capabilities'],
+      ['/ai-integration/', 'AI integration'],
+      ['/mcp-server-development/', 'MCP server development'],
+      ['/data-products/', 'Data products & maps'],
+      ['/ai-app-audit/', 'AI-built app security'],
+    ],
+  },
+  {
+    title: 'Search & marketing',
+    links: [
+      ['/seo/', 'SEO & AI search'],
+      ['/seo/technical-seo-audit/', 'Technical SEO audit'],
+      ['/seo/ai-search-optimization/', 'AI search optimization'],
+      ['/seo/llms-txt/', 'llms.txt guide'],
+    ],
+  },
+  {
+    title: 'Integrations & industries',
+    links: [
+      ['/industries/', 'Industries (LA & SoCal)'],
+      ['/industries/forklift-material-handling-dealers/', 'Forklift & material handling'],
+      ['/industries/industrial-equipment-rental/', 'Equipment rental'],
+      ['/industries/wholesale-distributors/', 'Wholesale distributors'],
+      ['/industries/warehouse-3pl-logistics/', '3PL & warehousing'],
+      ['/netsuite/', 'NetSuite integrations'],
+      ['/sales-order-automation/', 'Order automation'],
+      ['/netsuite/material-handling/', 'Material handling on NetSuite'],
+      ['/netsuite/netsuite-rental-management/', 'Equipment rental on NetSuite'],
+      ['/api-integration-services/', 'API integrations'],
+      ['/ai-document-processing/', 'AI document processing'],
+      ['/netsuite-audit/', 'NetSuite integration audit'],
+    ],
+  },
+];
+
+export const FREE = [
+  {
+    title: 'Website & Google tools',
+    links: [
+      ['/#free-checkup', '12-Point Website Checkup', 'Check Google, ChatGPT, phones & speed in 5s', Globe],
+      ['/#free-checkup', 'Competitor Comparison', 'Score your site side-by-side against a rival', Scale],
+      ['/tools/ada-quick-check/', 'California ADA Quick-Check', '8-point WCAG & accessibility scan', ShieldCheck],
+      ['/tools/llms-txt-checker/', 'llms.txt & AI Checker', 'See if ChatGPT & AI crawlers can read your site', ScanSearch],
+    ],
+  },
+  {
+    title: 'Orders & NetSuite tools',
+    links: [
+      ['/tools/netsuite-integration-estimator/', 'Integration Cost Estimator', 'Get a scope outline & budget range in 2 minutes', Calculator],
+      ['/sales-order-automation/example/', 'Sales Order PO Walkthrough', 'Watch 3 emailed PDF orders get checked automatically', FileCheck2],
+      ['/netsuite/integration-readiness-checklist/', 'Readiness Checklist', 'What to settle before connecting your store or 3PL', ListChecks],
+      ['/edi/', 'EDI Documents Guide', '850, 855, 856 & 810 explained in plain English', FileText],
+    ],
+  },
+];
+
+const ITEMS = [
+  { label: 'Services', groups: SERVICES },
+  { href: '/work/', label: 'Work' },
+  { href: '/ai/', label: 'AI' },
+  { label: 'Free tools', groups: FREE },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/about/', label: 'About' },
+];
+
+const linkIn = (groups, pathname) => groups.some((g) => g.links.some(([href]) => pathname?.startsWith(href)));
+
+function Menu({ groups }) {
+  const wide = groups.length > 1;
+  const isTools = groups.some((g) => g.links.some((item) => item.length > 2));
+  return (
+    <div
+      className={`absolute top-full pt-3 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 ${
+        wide ? 'right-0 lg:left-1/2 lg:right-auto lg:-translate-x-1/2' : 'left-1/2 -translate-x-1/2'
+      }`}
+    >
+      <div
+        className={`rounded-2xl border border-line bg-surface p-2.5 shadow-[0_24px_48px_-20px_rgb(10_10_10/0.24)] ${
+          isTools
+            ? 'grid w-[min(640px,calc(100vw-2.5rem))] grid-cols-2 gap-2'
+            : wide
+              ? 'grid w-[min(720px,calc(100vw-2.5rem))] grid-cols-3 gap-1'
+              : 'w-[300px]'
+        }`}
+      >
+        {groups.map((g) => (
+          <div key={g.title} className="p-2">
+            <p className="px-2 pb-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-faint">{g.title}</p>
+            <ul className={isTools ? 'space-y-1' : ''}>
+              {g.links.map(([href, label, desc, Icon]) => (
+                <li key={`${href}-${label}`}>
+                  <Link
+                    href={href}
+                    className={`group/item flex items-start gap-2.5 rounded-xl px-2.5 py-2 !text-ink transition-colors hover:bg-canvas-2 hover:!text-accent ${
+                      isTools ? '' : 'text-[14px]'
+                    }`}
+                  >
+                    {Icon && (
+                      <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-line bg-surface text-accent group-hover/item:border-accent/40">
+                        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                    )}
+                    <span className="block">
+                      <span className="block text-[14px] font-medium leading-tight">{label}</span>
+                      {desc && <span className="mt-0.5 block text-[12px] leading-snug text-muted">{desc}</span>}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const Navigation = ({ darkHero = false }) => {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Lock page scroll behind the mobile menu.
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    // Cleanup function to ensure scroll is restored if component unmounts
+    document.body.style.overflow = open ? 'hidden' : '';
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     };
-  }, [mobileMenuOpen]);
+  }, [open]);
 
-  const toggleMobileMenu = () => setMobileMenuOpen(!mobileMenuOpen);
+  // Close the menu on navigation.
+  useEffect(() => setOpen(false), [pathname]);
+
+  const itemClass = (active) =>
+    `flex items-center gap-1 rounded-lg px-3.5 py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors ${
+      darkHero
+        ? active
+          ? '!text-white bg-white/10'
+          : '!text-white/85 hover:!text-white'
+        : active
+          ? '!text-ink bg-ink/5'
+          : '!text-ink/75 hover:!text-ink'
+    }`;
 
   return (
-    <nav>
-      {/* ------------------- DESKTOP MENU ------------------- */}
-      <ul className="hidden md:flex items-center gap-8">
-        {/* Services Dropdown */}
-        <li className="group relative py-4">
-          <Link href="/services" className="flex items-center gap-1 text-sm font-medium text-neutral-400 group-hover:text-white transition-colors">
-            Services
-            <ChevronDown className="w-3 h-3 transition-transform group-hover:rotate-180" />
-          </Link>
-
-          <div className="absolute top-full -left-4 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-            <div className="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-2 min-w-[220px] shadow-2xl">
-              <DropdownLink href="/services">All Services</DropdownLink>
-              <DropdownLink href="/services/industrial-logistics">
-                Industrial & Logistics ERP
-              </DropdownLink>
-            </div>
-          </div>
-        </li>
-
-        <li>
-          <Link href="/portfolio" className="text-sm font-medium text-neutral-400 hover:text-white transition-colors">
-            Portfolio
-          </Link>
-        </li>
-        <li>
-          <Link href="/safepath" className="flex items-center gap-1.5 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Rider Safety
-          </Link>
-        </li>
-        <li>
-          <Link href="/blog" className="text-sm font-medium text-neutral-400 hover:text-white transition-colors">
-            Blog
-          </Link>
-        </li>
-
-        {/* Dropdown Group */}
-        <li className="group relative py-4">
-          <Link href="/about" className="flex items-center gap-1 text-sm font-medium text-neutral-400 group-hover:text-white transition-colors">
-            About
-            <ChevronDown className="w-3 h-3 transition-transform group-hover:rotate-180" />
-          </Link>
-
-          <div className="absolute top-full -left-4 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-            <div className="bg-[#0a0a0a] border border-neutral-800 rounded-xl p-2 min-w-[160px] shadow-2xl">
-              <DropdownLink href="/about/los-angeles">Los Angeles</DropdownLink>
-              <DropdownLink href="/about/portland">Portland</DropdownLink>
-              <DropdownLink href="/about/irvine">Irvine</DropdownLink>
-            </div>
-          </div>
-        </li>
-
-        <li>
-          <Link href="/contact" className="px-5 py-2.5 bg-white !text-black text-sm font-bold rounded-lg hover:bg-neutral-200 transition-colors">
-            Start Project
+    <nav aria-label="Main">
+      {/* Desktop */}
+      <ul className="hidden md:flex items-center gap-0.5">
+        {ITEMS.map(({ href, label, groups }) => (
+          <li key={label} className="group relative">
+            {groups ? (
+              <>
+                <button type="button" className={itemClass(linkIn(groups, pathname))} aria-haspopup="true">
+                  {label}
+                  <ChevronDown className="h-3.5 w-3.5 opacity-50 transition-transform group-hover:rotate-180" aria-hidden="true" />
+                </button>
+                <Menu groups={groups} />
+              </>
+            ) : (
+              <Link href={href} className={itemClass(pathname?.startsWith(href))}>
+                {label}
+              </Link>
+            )}
+          </li>
+        ))}
+        <li className="ml-3">
+          <Link
+            href="/contact/"
+            className={`group inline-flex items-center gap-2.5 rounded-lg py-1.5 pl-4 pr-1.5 text-[14px] font-semibold transition-colors ${
+              darkHero
+                ? 'bg-[#e6f4fc] !text-[#062236] hover:bg-white'
+                : 'bg-ink !text-white hover:bg-accent'
+            }`}
+          >
+            Get Started
+            <span
+              className={`grid h-7 w-7 place-items-center rounded-md transition-transform group-hover:translate-x-0.5 ${
+                darkHero ? 'bg-[#06253b] text-[#7dd3fc]' : 'bg-white/15 text-white'
+              }`}
+              aria-hidden="true"
+            >
+              <ArrowRight className="h-3.5 w-3.5" />
+            </span>
           </Link>
         </li>
       </ul>
 
-      {/* ------------------- MOBILE CONTROLS ------------------- */}
-
-      {/* FIX 2: High Z-Index (z-[60]) ensures button is ALWAYS on top of the overlay */}
+      {/* Mobile toggle */}
       <button
-        className="md:hidden relative z-[60] text-white p-2 focus:outline-none"
-        onClick={toggleMobileMenu}
-        aria-label="Toggle Menu"
+        className={`md:hidden relative z-[60] flex items-center gap-2 rounded-lg border px-4 py-2 text-[14px] font-medium ${
+          darkHero && !open
+            ? 'border-white/25 bg-white/10 text-white'
+            : 'border-line bg-surface text-ink'
+        }`}
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls="mobile-menu"
       >
-        {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        {open ? 'Close' : 'Menu'}
       </button>
 
-      {/* ------------------- MOBILE OVERLAY ------------------- */}
-      {/* FIX 3: h-[100dvh] handles mobile browser address bars better */}
+      {/* Mobile overlay */}
       <div
-        className={`fixed inset-0 bg-[#0a0a0a] z-50 flex flex-col justify-center px-8 transition-all duration-500 ease-in-out md:hidden ${mobileMenuOpen ? 'opacity-100 visible translate-x-0' : 'opacity-0 invisible translate-x-full'
-          }`}
+        id="mobile-menu"
+        className={`md:hidden fixed inset-0 z-50 overflow-y-auto bg-canvas px-5 pt-24 pb-10 transition-[opacity,visibility] duration-300 ${
+          open ? 'opacity-100 visible' : 'opacity-0 invisible'
+        }`}
         style={{ height: '100dvh' }}
       >
-        <ul className="space-y-6">
-          <MobileLink href="/services" onClick={toggleMobileMenu}>Services</MobileLink>
-          <li>
-            <Link
-              href="/services/industrial-logistics"
-              onClick={toggleMobileMenu}
-              className="text-xl font-medium text-blue-400 block hover:text-blue-300 transition-colors pl-4 border-l-2 border-blue-500/40"
-            >
-              Industrial & Logistics ERP
-            </Link>
-          </li>
-          <MobileLink href="/portfolio" onClick={toggleMobileMenu}>Portfolio</MobileLink>
-          <MobileLink href="/safepath" onClick={toggleMobileMenu}>
-            <span className="text-emerald-400 flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse inline-block"></span>
-              Rider Safety Map
-            </span>
-          </MobileLink>
-          <MobileLink href="/blog" onClick={toggleMobileMenu}>Blog</MobileLink>
-
-          {/* Mobile Accordion */}
-          <li>
-            <button
-              onClick={() => setMobileSubmenuOpen(!mobileSubmenuOpen)}
-              className="flex items-center justify-between w-full text-2xl font-bold text-white focus:outline-none"
-            >
-              About
-              <ChevronDown className={`w-6 h-6 transition-transform duration-300 ${mobileSubmenuOpen ? 'rotate-180' : ''}`} />
-            </button>
-
-            <div className={`overflow-hidden transition-all duration-300 ${mobileSubmenuOpen ? 'max-h-60 opacity-100 mt-4' : 'max-h-0 opacity-0'}`}>
-              <div className="flex flex-col gap-4 pl-4 border-l-2 border-neutral-800 ml-1">
-                <Link href="/about/los-angeles" onClick={toggleMobileMenu} className="text-lg text-neutral-400 hover:text-white">Los Angeles</Link>
-                <Link href="/about/portland" onClick={toggleMobileMenu} className="text-lg text-neutral-400 hover:text-white">Portland</Link>
-                <Link href="/about/irvine" onClick={toggleMobileMenu} className="text-lg text-neutral-400 hover:text-white">Irvine</Link>
-              </div>
-            </div>
-          </li>
-
-          <MobileLink href="/contact" onClick={toggleMobileMenu}>Contact</MobileLink>
+        <ul className="space-y-1">
+          {[
+            ['/work/', 'Work'],
+            ['/ai/', 'AI for business'],
+            ['/pricing/', 'Pricing'],
+            ['/about/', 'About'],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <Link href={href} className="block py-2 text-3xl font-semibold tracking-[-0.03em] !text-ink">
+                {label}
+              </Link>
+            </li>
+          ))}
         </ul>
+        <div className="mt-8 grid gap-6 border-t border-line pt-6">
+          {[...SERVICES, ...FREE].map((g) => (
+            <div key={g.title}>
+              <p className="text-[13px] font-medium text-faint">{g.title}</p>
+              <ul className="mt-2 grid grid-cols-1 gap-y-1.5 sm:grid-cols-2">
+                {g.links.map(([href, label]) => (
+                  <li key={`${href}-${label}`}>
+                    <Link href={href} className="text-[16px] !text-ink">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <Link href="/contact/" className="mt-8 flex items-center justify-center gap-2 rounded-lg bg-ink px-6 py-4 font-semibold !text-canvas">
+          Get Started
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </nav>
   );
 };
 
 export default Navigation;
-
-// Helper Components
-const DropdownLink = ({ href, children }) => (
-  <Link
-    href={href}
-    className="block px-4 py-2 text-sm text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-  >
-    {children}
-  </Link>
-);
-
-const MobileLink = ({ href, onClick, children }) => (
-  <li>
-    <Link
-      href={href}
-      onClick={onClick}
-      className="text-3xl font-bold text-white block hover:text-blue-400 transition-colors"
-    >
-      {children}
-    </Link>
-  </li>
-);

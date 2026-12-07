@@ -1,30 +1,39 @@
 'use client'
+import { useEffect, useState } from 'react';
 import Link from "next/link";
-import Image from 'next/image';
+import { usePathname } from "next/navigation";
 import Navigation from "./Navigation";
+import Logo from "./Logo";
 
+// Site header: sits transparently in crisp white over the deep forest-green homepage hero,
+// then transitions to a frosted light bar once the page scrolls (and on light subpages).
 export default function Header() {
-  return (
-    <header className="fixed top-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/5 transition-all duration-300">
-      <div className="container mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-        
-        {/* Logo */}
-        <div className="relative z-50">
-          <Link href="/" className="block">
-            <Image
-              src="/images/logo2.webp"
-              alt="Casa Dev"
-              width={100}
-              height={50}
-              priority
-              className="w-auto h-8 md:h-10 object-contain" // Responsive logo sizing
-            />
-          </Link>
-        </div>
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const onDarkHero = pathname === '/' && !scrolled;
 
-        {/* Navigation */}
-        <Navigation />
-        
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`fixed top-0 w-full z-50 transition-[background-color,border-color,backdrop-filter,color] duration-300 border-b ${
+        scrolled
+          ? 'bg-canvas/85 backdrop-blur-xl border-line text-ink'
+          : onDarkHero
+            ? 'bg-transparent border-transparent text-white'
+            : 'bg-transparent border-transparent text-ink'
+      }`}
+    >
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 h-[72px] flex items-center justify-between">
+        <Link href="/" className="relative z-[60] flex items-center" aria-label="Casa Dev home">
+          <Logo inverted={onDarkHero} />
+        </Link>
+        <Navigation darkHero={onDarkHero} />
       </div>
     </header>
   );

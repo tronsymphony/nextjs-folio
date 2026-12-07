@@ -1,72 +1,59 @@
 import HomeFollow from "../components/home-follow";
-import HomeMain from "../components/home-main";
 import Footer from "../components/footer";
+import StoryHero from "../components/home-product/StoryHero";
+import StoryTension from "../components/home-product/StoryTension";
+import StoryChain from "../components/home-product/StoryChain";
+import StoryWork from "../components/home-product/StoryWork";
+import StoryClose from "../components/home-product/StoryClose";
+import ClosingCall from "../components/ClosingCall";
+
+// The homepage: a tight 5-chapter story built around "One senior builder vs. three disconnected agencies"
+// (StoryHero -> StoryTension -> StoryChain -> StoryWork -> StoryClose -> ClosingCall).
+// Deep links to all services, NetSuite guides, and free tools stay in the narrative, nav, and footer.
 
 export default function Home() {
   return (
     <>
-      <HomeFollow></HomeFollow>
-      <HomeMain></HomeMain>
-      <Footer></Footer>
+      <HomeFollow />
+      <div className="bg-canvas">
+        <StoryHero />
+        <StoryTension />
+        <StoryChain />
+        <StoryWork />
+        <StoryClose />
+        <ClosingCall />
+      </div>
+      <Footer cta={false} />
     </>
   );
 }
+
+// The OG image comes from src/app/opengraph-image.jsx.
 export const metadata = {
-  metadataBase: new URL("https://casa-dev.com"),
+  title: {
+    absolute: "Web Design, Marketing & NetSuite Development in Los Angeles | Casa Dev",
+  },
+  description:
+    "Your developer, designer and marketer without three full-time hires: your website, marketing, NetSuite integrations and apps built with AI, connected and looked after monthly. Los Angeles and Southern California, 15 years of experience. It starts with a free call.",
   alternates: {
     canonical: "/",
-    languages: {
-      "en-US": "/en-US",
-    },
   },
   robots: {
     index: true,
     follow: true,
-    nocache: false,
     googleBot: {
       index: true,
       follow: true,
-      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
   },
   openGraph: {
-    // 📢 OPEN GRAPH TITLE: Focus on Expertise and Strategy
-    title: "Casa Dev: Strategic Digital Partner | 10+ YOE in Dev, Design, & Marketing",
-    // 📢 OPEN GRAPH DESCRIPTION: Anti-AI/Strategic Value
+    title: "Your developer, designer and marketer, without three full-time hires.",
     description:
-      "Avoid technical debt from AI boilerplate. I am your strategic partner, delivering custom, hand-coded platforms built for long-term ROI and guaranteed scalability. 10+ years of holistic expertise.",
-    url: "https://casa-dev.com",
-    siteName: "Casa Dev",
-    images: [
-      {
-        url: "https://casa-dev.com/images/og-image.jpg", // Update to your real OG image
-        width: 1200,
-        height: 630,
-      },
-    ],
-    locale: "en_US",
+      "Websites, marketing, apps and NetSuite integrations designed, connected and kept running by one person in Los Angeles. It starts with a free call.",
+    url: "/",
     type: "website",
   },
-  // 📢 MAIN TITLE: High-Value, Specialized Positioning
-  title:
-    "Casa Dev: Senior Full-Stack Developer | React, Angular, NetSuite & WordPress Expert",
-  // 📢 MAIN DESCRIPTION: Specific tech stack + strategic value
-  description:
-    "Senior developer with 10+ years specializing in React, Angular, NetSuite ERP, and WordPress. I deliver custom high-performance platforms and data-driven UX design backed by advanced analytics (PostHog, Mixpanel, GA4).",
-  // 📢 KEYWORDS: Targeted tech stack and roles
-  keywords: [
-    "NetSuite developer",
-    "Angular expert",
-    "React developer",
-    "WordPress development",
-    "PostHog analytics",
-    "Mixpanel expert",
-    "Google Analytics 4",
-    "custom SaaS development",
-    "ERP integration",
-    "technical strategy"
-  ],
 };

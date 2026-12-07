@@ -1,0 +1,44 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Length 929 >>
+stream
+BT /F1 16 Tf 50 760 Td (NORTHLINE BUILDERS) Tj ET
+BT /F1 12 Tf 50 738 Td (Purchase Order 4471) Tj ET
+BT /F1 9 Tf 50 720 Td (Date: 12/02/2026) Tj ET
+BT /F1 9 Tf 50 705 Td (To: Example Industrial Supply) Tj ET
+BT /F1 9 Tf 50 690 Td (Ship to: deliver to the jobsite, call Mike for the gate code) Tj ET
+BT /F1 9 Tf 50 675 Td () Tj ET
+BT /F1 9 Tf 50 660 Td (Item           Description                     Qty    Each      Total) Tj ET
+BT /F1 9 Tf 50 645 Td (NB-TAPE48      Packing tape 48mm clear cs       4     62.00    248.00) Tj ET
+BT /F1 9 Tf 50 630 Td (FK-42-48       Forks 42x48                      2    689.00   1378.00) Tj ET
+BT /F1 9 Tf 50 615 Td (NB-STRAP-HD    Heavy duty ratchet straps        10    18.00    180.00) Tj ET
+BT /F1 9 Tf 50 600 Td (               Gloves - same as last order) Tj ET
+BT /F1 9 Tf 50 585 Td () Tj ET
+BT /F1 9 Tf 50 570 Td (                                          Order total     1806.00) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000309 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1289
+%%EOF

@@ -28,7 +28,7 @@ export default function HomeDot() {
     return (
         <>
             <div ref={ref} className="dotcontainer">
-                <div className="dottext">dev nitya nanda hoyos laravel wordpress shopify apps ecommerce php javascript react dev nitya nanda hoyos laravel wordpress shopify apps ecommerce php javascript react  </div>
+                <div className="dottext">casa dev nextjs netsuite laravel wordpress shopify apps ecommerce javascript react casa dev nextjs netsuite laravel wordpress shopify apps ecommerce javascript react  </div>
                 <Canvas
                     shadows
                     frameloop="demand"

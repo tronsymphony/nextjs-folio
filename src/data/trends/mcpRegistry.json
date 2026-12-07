@@ -1,0 +1,108 @@
+{
+  "latest": {
+    "date": "2026-12-02",
+    "read": "2026-12-02T20:22:09.682Z",
+    "source": "https://registry.modelcontextprotocol.io/v0/servers",
+    "versions": 312481,
+    "servers": 80535,
+    "publishers": 49016,
+    "largestPublisherServers": 4295,
+    "top20PublisherShare": 19.2,
+    "byStatus": {
+      "active": 79334,
+      "deprecated": 1200,
+      "unknown": 1
+    },
+    "active": {
+      "count": 79334,
+      "remoteOnly": 49469,
+      "packageOnly": 23907,
+      "both": 5228,
+      "neither": 730,
+      "packageRegistries": {
+        "npm": 20368,
+        "pypi": 5781,
+        "mcpb": 2052,
+        "oci": 2182,
+        "cargo": 184,
+        "nuget": 195
+      },
+      "namespaces": {
+        "domain": 37193,
+        "github": 42141
+      }
+    },
+    "firstPublishedByMonth": {
+      "2025-09": 452,
+      "2025-10": 293,
+      "2025-11": 173,
+      "2025-12": 271,
+      "2026-01": 384,
+      "2026-02": 1112,
+      "2026-03": 1900,
+      "2026-04": 2521,
+      "2026-05": 2995,
+      "2026-06": 3808,
+      "2026-07": 5033,
+      "2026-08": 6502,
+      "2026-09": 11815,
+      "2026-10": 16175,
+      "2026-11": 25430,
+      "2026-12": 1671
+    },
+    "newPublishersByMonth": {
+      "2025-09": 274,
+      "2025-10": 191,
+      "2025-11": 137,
+      "2025-12": 206,
+      "2026-01": 279,
+      "2026-02": 784,
+      "2026-03": 1330,
+      "2026-04": 1474,
+      "2026-05": 1558,
+      "2026-06": 2121,
+      "2026-07": 3629,
+      "2026-08": 3917,
+      "2026-09": 5992,
+      "2026-10": 11420,
+      "2026-11": 14591,
+      "2026-12": 1113
+    }
+  },
+  "weeks": [
+    {
+      "date": "2026-12-02",
+      "read": "2026-12-02T20:22:09.682Z",
+      "source": "https://registry.modelcontextprotocol.io/v0/servers",
+      "versions": 312481,
+      "servers": 80535,
+      "publishers": 49016,
+      "largestPublisherServers": 4295,
+      "top20PublisherShare": 19.2,
+      "byStatus": {
+        "active": 79334,
+        "deprecated": 1200,
+        "unknown": 1
+      },
+      "active": {
+        "count": 79334,
+        "remoteOnly": 49469,
+        "packageOnly": 23907,
+        "both": 5228,
+        "neither": 730,
+        "packageRegistries": {
+          "npm": 20368,
+          "pypi": 5781,
+          "mcpb": 2052,
+          "oci": 2182,
+          "cargo": 184,
+          "nuget": 195
+        },
+        "namespaces": {
+          "domain": 37193,
+          "github": 42141
+        }
+      }
+    }
+  ]
+}
