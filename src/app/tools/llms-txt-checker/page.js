@@ -11,9 +11,9 @@ import { ORG_ID, breadcrumbNode, faqNode, graph, url } from '../../../lib/schema
 // A free tool also earns links, which a young domain needs. Rules in src/lib/llmsTxt.js; fetching in /api/llms-txt.
 
 export const metadata = {
-  title: 'llms.txt Checker & Generator: Test or Create Your llms.txt',
+  title: 'Free llms.txt Checker & Generator Tool',
   description:
-    'Free llms.txt checker and generator. Test any site’s llms.txt against the format at llmstxt.org, check its links and whether robots.txt blocks AI crawlers, or draft one from your sitemap in seconds.',
+    'Free llms.txt validator and generator: check llmstxt.org syntax, live links, and AI crawler rules in robots.txt, or draft one from your sitemap.',
   alternates: { canonical: '/tools/llms-txt-checker/' },
 };
 

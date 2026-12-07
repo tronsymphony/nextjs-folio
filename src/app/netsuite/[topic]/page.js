@@ -65,6 +65,8 @@ export default async function NetSuiteTopicPage({ params }) {
             headline: topic.h1,
             description: topic.description,
             url: url(`/netsuite/${topic.slug}/`),
+            image: url('/opengraph-image/'),
+            datePublished: topic.publishedAt || topic.updatedAt,
             dateModified: topic.updatedAt,
             author: { '@id': PERSON_ID },
             publisher: { '@id': ORG_ID },

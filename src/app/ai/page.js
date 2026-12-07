@@ -17,9 +17,9 @@ import { ORG_ID, breadcrumbNode, graph, url } from '../../lib/schema';
 // The app-audit guides are a section but not pushed: people building apps with AI tools are not the main audience
 // (2026-10-11). The rules repeat /ai-integration/'s guardrails.
 
-const TITLE = 'AI for Business: Get Found, Cut Busywork, Build Safely';
+const TITLE = 'AI for Business: Search, Automation & Audits';
 const DESCRIPTION =
-  'Where AI helps a business today, in plain words: showing up in ChatGPT and Google’s AI answers, ChatGPT and Claude connected to your own tools, emailed orders read for you, and apps built with AI checked before launch. Plus the popular AI tools and what businesses use them for. Guides, free tools and services from a Los Angeles engineer.';
+  'Practical AI for business: ChatGPT & AI Overviews visibility, Claude/ChatGPT tool integrations, automated PO entry, and $395 AI-app audits.';
 
 export const metadata = {
   title: TITLE,

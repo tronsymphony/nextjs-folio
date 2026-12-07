@@ -16,8 +16,8 @@ const priceText = audit.price ? `${formatUSD(audit.price)} flat` : 'Fixed fee, q
 export const metadata = {
   // 2026-11-03 keyword research: "ai search optimization" and "ai search engine optimization services" are 5,000 a month
   // each (bids to $47), "ai search optimization agency" 500; the page already showed at ~12 for "ai overviews" queries.
-  title: 'AI Search Optimization Services: ChatGPT, Perplexity & AI Overviews',
-  description: `AI search engine optimization services by an engineer in Los Angeles: crawler access for ChatGPT, Claude and Perplexity, structured data, pages that answer what people ask, and a check of what AI assistants say about you now. Part of the ${priceText} technical SEO audit.`,
+  title: 'AI Search Optimization: ChatGPT & AI Overviews',
+  description: `Get cited in ChatGPT, Claude, Perplexity & Google AI Overviews: AI crawler access, schema, llms.txt & answer-ready pages. Audit ${priceText}.`,
   alternates: { canonical: '/seo/ai-search-optimization/' },
 };
 

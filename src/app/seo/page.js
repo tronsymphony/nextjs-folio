@@ -11,9 +11,9 @@ import { PERSON } from '../../lib/site';
 // in 28 days; ../safestreets/scripts/gsc.mjs report --site=safestreetsmap.com --days=28). Recheck before changing it.
 
 export const metadata = {
-  title: 'SEO & AI Search Optimization Services, Built by an Engineer',
+  title: 'Technical SEO & AI Search Optimization',
   description:
-    'SEO and AI search optimization: technical SEO, visibility in ChatGPT, Perplexity and Google’s AI Overviews, pages built from your own data, content planned from Search Console and Semrush, and lead capture that turns visits into inquiries. An engineer who fixes the site and builds the pages, not just a report.',
+    'Engineer-led technical SEO and ChatGPT/AI Overviews optimization: crawl fixes, schema, programmatic pages, and $395 fixed-scope code audits.',
   alternates: { canonical: '/seo/' },
 };
 

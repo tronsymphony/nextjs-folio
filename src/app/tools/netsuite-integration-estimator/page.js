@@ -7,9 +7,9 @@ import { CONFIG } from '../../../lib/estimator/netsuite';
 import { PERSON_ID, breadcrumbNode, faqNode, graph, url } from '../../../lib/schema';
 
 export const metadata = {
-  title: 'NetSuite Integration Cost Estimator',
+  title: 'NetSuite Integration Cost Estimator (Free)',
   description:
-    'How much does a NetSuite integration cost? Describe the systems, records, and sync you need and get a scope outline, the risks to plan for, and a realistic cost and timeline range. Free, no email required.',
+    'Estimate your NetSuite integration cost and timeline in 2 minutes: compare connectors, Celigo, and custom code with scope and risks. Free.',
   alternates: { canonical: '/tools/netsuite-integration-estimator/' },
 };
 

@@ -30,6 +30,22 @@ const STUDIO = {
 
 const COLUMNS = [...SERVICES, ...FREE, STUDIO];
 
+// High-intent technical guides kept one click from every page so internal link equity reaches them.
+const POPULAR_GUIDES = [
+  ["/netsuite/netsuite-shopify-integration/", "NetSuite + Shopify"],
+  ["/netsuite/netsuite-salesforce-integration/", "NetSuite + Salesforce"],
+  ["/netsuite/netsuite-hubspot-integration/", "NetSuite + HubSpot"],
+  ["/netsuite/netsuite-bigcommerce-integration/", "NetSuite + BigCommerce"],
+  ["/netsuite/netsuite-edi-integration/", "NetSuite EDI"],
+  ["/netsuite/netsuite-3pl-integration/", "NetSuite + 3PL"],
+  ["/netsuite/suiteql-vs-saved-search/", "SuiteQL vs Saved Search"],
+  ["/netsuite/netsuite-restlet-vs-rest-api/", "REST API vs RESTlets"],
+  ["/ai/tools/", "AI Tools for Business"],
+  ["/trends/mcp-servers/", "MCP Registry Trends"],
+  ["/ai-app-audit/lovable-app-security/", "Lovable Security Audit"],
+  ["/ai-app-audit/cursor-hooks-security/", "Cursor Hooks Security"],
+];
+
 const SOCIAL = [
   ["LinkedIn", PERSON.linkedin],
   ["GitHub", PERSON.github],
@@ -80,6 +96,13 @@ export default function Footer({ cta = true }) {
                 </Link>{" "}
                 · <LocalTime />
               </p>
+              {PERSON.telephone && (
+                <p className="mt-1.5 text-sm text-muted">
+                  <a href={`tel:${PERSON.telephone}`} className={link}>
+                    (424) 384-9528
+                  </a>
+                </p>
+              )}
             </div>
 
             <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 xl:grid-cols-5">
@@ -96,6 +119,17 @@ export default function Footer({ cta = true }) {
                     ))}
                   </ul>
                 </div>
+              ))}
+            </nav>
+          </div>
+
+          <div className="border-t border-line py-5">
+            <nav aria-label="Popular guides" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">Guides</span>
+              {POPULAR_GUIDES.map(([href, label]) => (
+                <Link key={href} href={href} className={link}>
+                  {label}
+                </Link>
               ))}
             </nav>
           </div>

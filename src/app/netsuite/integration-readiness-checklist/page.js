@@ -8,8 +8,8 @@ import { checklist, checklistCount } from '../../../data/readinessChecklist';
 import { ORG_ID, PERSON_ID, breadcrumbNode, graph, url } from '../../../lib/schema';
 
 export const metadata = {
-  title: 'NetSuite Integration Go-Live & Readiness Checklist',
-  description: `${checklistCount} checks to run before connecting a storefront, portal, 3PL, or any other system to Oracle NetSuite: data ownership, sync design, failure handling, security, cutover, and the first two weeks after go-live.`,
+  title: `NetSuite Integration Checklist (${checklistCount} Checks)`,
+  description: `${checklistCount} checks to run before connecting Shopify, a portal, or a 3PL to NetSuite: data ownership, retries, idempotency, security & cutover.`,
   alternates: { canonical: '/netsuite/integration-readiness-checklist/' },
 };
 
@@ -26,6 +26,9 @@ export default function ChecklistPage() {
             headline: 'NetSuite Integration Readiness Checklist',
             description: metadata.description,
             url: url('/netsuite/integration-readiness-checklist/'),
+            image: url('/opengraph-image/'),
+            datePublished: '2026-10-05',
+            dateModified: '2026-12-07',
             author: { '@id': PERSON_ID },
             publisher: { '@id': ORG_ID },
           },

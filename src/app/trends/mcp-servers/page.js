@@ -30,8 +30,8 @@ const deprecated = latest.byStatus.deprecated || 0;
 const REGISTRY_NAMES = { npm: 'npm', pypi: 'PyPI', oci: 'Docker / OCI image', mcpb: 'MCP bundle (.mcpb)', nuget: 'NuGet', cargo: 'Cargo (crates.io)' };
 
 export const metadata = {
-  title: 'How Many MCP Servers Are There? The Official Registry, Month by Month',
-  description: `The official MCP registry listed ${fmt(latest.servers)} MCP servers from ${fmt(latest.publishers)} publishers on ${formatDay(latest.date)}, with ${fmt(lastServers)} first published in ${monthName(lastYm)}. Counted weekly from the registry's own list: growth by month, remote vs installed servers, and who publishes them.`,
+  title: 'How Many MCP Servers Exist? (Official Registry)',
+  description: `Official MCP registry count: ${fmt(latest.servers)} servers from ${fmt(latest.publishers)} publishers as of ${formatDay(latest.date)} — monthly growth, remote vs. local, and top registries.`,
   alternates: { canonical: '/trends/mcp-servers/' },
 };
 

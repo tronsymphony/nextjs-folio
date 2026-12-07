@@ -43,8 +43,8 @@ export default function PrivacyPolicy() {
 
           <h2>Your Rights</h2>
           <p>
-            You have the right to request access, correction, or deletion of your personal information. To exercise these rights, please 
-            <a href="/contact">contact us</a>.
+            You have the right to request access, correction, or deletion of your personal information. To exercise these rights, please{' '}
+            <a href="/contact/">contact us</a>.
           </p>
 
           <h2>Updates to This Policy</h2>
@@ -63,9 +63,9 @@ export const metadata = {
   alternates: {
     canonical: "/privacy-policy/",
   },
-  title: "Privacy Policy | Casa Dev",
+  title: "Privacy Policy",
   description:
-    "Learn how Casa Dev protects your privacy. Read our Privacy Policy to understand the information we collect, how we use it, and the measures we take to safeguard your data.",
+    "Read the Casa Dev Privacy Policy to see what information we collect, how we use contact and analytics data, and how to request deletion.",
   keywords:
     "privacy policy, data protection, Casa Dev privacy policy, information usage, user data privacy, Casa Dev",
 };

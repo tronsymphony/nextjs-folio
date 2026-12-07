@@ -1,19 +1,32 @@
 import Footer from '../../components/footer';
 import HomeFollow from '../../components/home-follow';
+import JsonLd from '../../components/JsonLd';
 import Pricing from '../../components/pricing';
 import { OFFERS, formatUSD } from '../../lib/site';
+import { appAuditServiceNode, auditServiceNode, breadcrumbNode, graph, seoAuditServiceNode } from '../../lib/schema';
 
 const { audit, appAudit, seoAudit } = OFFERS;
 
 export const metadata = {
-  title: `Pricing: Free Review, Audits From ${formatUSD(Math.min(audit.price, appAudit.price, seoAudit.price))}, Projects, Retainers`,
-  description: `Start with a free 30-minute review. Fixed-price audits: NetSuite integrations ${formatUSD(audit.price)}, apps built with AI ${formatUSD(appAudit.price)}, technical SEO ${formatUSD(seoAudit.price)}. Then fixed-scope projects and monthly retainers.`,
+  title: `Pricing: Free Review, Audits From ${formatUSD(Math.min(audit.price, appAudit.price, seoAudit.price))}`,
+  description: `Free 30-min review, fixed-price audits (NetSuite ${formatUSD(audit.price)}, AI apps ${formatUSD(appAudit.price)}, SEO ${formatUSD(seoAudit.price)}), fixed-scope builds from ${formatUSD(OFFERS.implementationFrom)}, and monthly retainers.`,
   alternates: { canonical: '/pricing/' },
 };
 
 export default function PricingPage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          breadcrumbNode([
+            ['Home', '/'],
+            ['Pricing', '/pricing/'],
+          ]),
+          auditServiceNode(),
+          appAuditServiceNode(),
+          seoAuditServiceNode(),
+        )}
+      />
       <HomeFollow />
       <Pricing />
       <Footer />

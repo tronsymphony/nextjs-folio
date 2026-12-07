@@ -224,49 +224,49 @@ const Navigation = ({ darkHero = false }) => {
         {open ? 'Close' : 'Menu'}
       </button>
 
-      {/* Mobile overlay */}
-      <div
-        id="mobile-menu"
-        className={`md:hidden fixed inset-0 z-50 overflow-y-auto bg-canvas px-5 pt-24 pb-10 transition-[opacity,visibility] duration-300 ${
-          open ? 'opacity-100 visible' : 'opacity-0 invisible'
-        }`}
-        style={{ height: '100dvh' }}
-      >
-        <ul className="space-y-1">
-          {[
-            ['/work/', 'Work'],
-            ['/ai/', 'AI for business'],
-            ['/pricing/', 'Pricing'],
-            ['/about/', 'About'],
-          ].map(([href, label]) => (
-            <li key={href}>
-              <Link href={href} className="block py-2 text-3xl font-semibold tracking-[-0.03em] !text-ink">
-                {label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-8 grid gap-6 border-t border-line pt-6">
-          {[...SERVICES, ...FREE].map((g) => (
-            <div key={g.title}>
-              <p className="text-[13px] font-medium text-faint">{g.title}</p>
-              <ul className="mt-2 grid grid-cols-1 gap-y-1.5 sm:grid-cols-2">
-                {g.links.map(([href, label]) => (
-                  <li key={`${href}-${label}`}>
-                    <Link href={href} className="text-[16px] !text-ink">
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      {/* Mobile overlay — mounted only when open so SSR HTML doesn't duplicate every nav link */}
+      {open && (
+        <div
+          id="mobile-menu"
+          className="md:hidden fixed inset-0 z-50 overflow-y-auto bg-canvas px-5 pt-24 pb-10"
+          style={{ height: '100dvh' }}
+        >
+          <ul className="space-y-1">
+            {[
+              ['/work/', 'Work'],
+              ['/ai/', 'AI for business'],
+              ['/pricing/', 'Pricing'],
+              ['/about/', 'About'],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="block py-2 text-3xl font-semibold tracking-[-0.03em] !text-ink">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 grid gap-6 border-t border-line pt-6">
+            {[...SERVICES, ...FREE].map((g) => (
+              <div key={g.title}>
+                <p className="text-[13px] font-medium text-faint">{g.title}</p>
+                <ul className="mt-2 grid grid-cols-1 gap-y-1.5 sm:grid-cols-2">
+                  {g.links.map(([href, label]) => (
+                    <li key={`${href}-${label}`}>
+                      <Link href={href} className="text-[16px] !text-ink">
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <Link href="/contact/" className="mt-8 flex items-center justify-center gap-2 rounded-lg bg-ink px-6 py-4 font-semibold !text-canvas">
+            Get Started
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
-        <Link href="/contact/" className="mt-8 flex items-center justify-center gap-2 rounded-lg bg-ink px-6 py-4 font-semibold !text-canvas">
-          Get Started
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-      </div>
+      )}
     </nav>
   );
 };

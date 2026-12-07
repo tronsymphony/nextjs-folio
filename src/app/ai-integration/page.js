@@ -13,9 +13,9 @@ import { PERSON } from '../../lib/site';
 // ride listings). TODO(owner): add client AI projects as they ship.
 
 export const metadata = {
-  title: 'AI Integration Services: Connect ChatGPT & Claude to Your Business Tools',
+  title: 'AI Integration Services: ChatGPT & Claude',
   description:
-    'AI integration services from a Los Angeles engineer: ChatGPT, Claude and AI agents connected to Shopify, HubSpot, QuickBooks, NetSuite or your own database, limited to the data and actions you allow. Starts with a free 30-minute call.',
+    'Connect ChatGPT, Claude, and AI agents to Shopify, HubSpot, QuickBooks, NetSuite, or your database via MCP or APIs. Free 30-min call.',
   alternates: { canonical: '/ai-integration/' },
 };
 

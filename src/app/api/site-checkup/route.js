@@ -176,8 +176,19 @@ export async function POST(request) {
   if (/connect\.facebook\.net|fbq\(/i.test(html)) trackingTools.push('Meta Pixel');
   const hasTracking = trackingTools.length > 0;
 
-  // External script / plugin count on the homepage
-  const externalScripts = (html.match(/<script\b[^>]*\bsrc\s*=/gi) || []).length;
+  // Third-party & CMS plugin script count on the homepage (excludes first-party framework chunks like /_next/static/).
+  const siteHost = finalUrl.hostname.replace(/^www\./, '').toLowerCase();
+  const scriptSrcs = [...html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]);
+  const externalScripts = scriptSrcs.filter((src) => {
+    try {
+      const u = new URL(src, finalUrl.origin);
+      const h = u.hostname.replace(/^www\./, '').toLowerCase();
+      if (h !== siteHost) return true;
+      return /\/(wp-content\/plugins|wp-includes|plugins|widgets)\//i.test(u.pathname);
+    } catch {
+      return false;
+    }
+  }).length;
 
   const checks = [
     // Category 1: Getting found on Google & AI

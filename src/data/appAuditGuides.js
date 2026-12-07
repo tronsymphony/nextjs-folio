@@ -10,10 +10,10 @@ export const appAuditGuides = [
   {
     slug: 'supabase-row-level-security',
     status: 'published',
-    updatedAt: '2026-10-05',
-    title: 'Supabase Row Level Security: Check Your App’s Data Is Private',
+    updatedAt: '2026-12-07',
+    title: 'Supabase RLS Security Checklist (2026 Guide)',
     description:
-      'How to check that Supabase row level security actually protects your app’s data: test tables with the public anon key, spot policies that allow everything, and fix views, storage and functions that skip RLS.',
+      'Test whether Supabase Row Level Security actually protects your app: check tables with your anon key, fix using(true) policies, views & storage.',
     h1: 'Supabase row level security: is your data really private?',
     lede:
       'Every Supabase app ships its anon key to the browser. That is by design: the key only identifies the project, and row level security (RLS) policies decide what each user can read and write. If a table has RLS off, or a policy that allows everything, anyone with the key can read the whole table.',
@@ -89,15 +89,15 @@ create policy "Owners update their notes" on public.notes
         a: 'With RLS on and no policies, every query returns nothing. Add a policy for each action the app needs (select, insert, update, delete), limited to the rows the user should reach, rather than turning RLS back off.',
       },
     ],
-    related: ['lovable-app-security', 'ai-built-app-launch-checklist'],
+    related: ['lovable-app-security', 'cursor-hooks-security', 'ai-built-app-launch-checklist'],
   },
   {
     slug: 'lovable-app-security',
     status: 'published',
-    updatedAt: '2026-10-05',
-    title: 'Is My Lovable App Secure? A Pre-Launch Checklist',
+    updatedAt: '2026-12-07',
+    title: 'Lovable App Security Audit & Checklist (2026)',
     description:
-      'A security checklist for apps built with Lovable before launch or taking payments: Supabase row level security, exposed keys, admin pages, edge functions, payments and AI API costs.',
+      'Pre-launch Lovable security audit checklist: test Supabase RLS, hidden admin routes, exposed API keys, edge functions, Stripe webhooks & limits.',
     h1: 'Is my Lovable app secure? What to check before launch',
     lede:
       'Lovable apps are usually a React front end on a Supabase backend. The front end can look finished while the backend lets anyone read or change data, because the browser only hides what the database still serves. These are the checks to run before real users and payments arrive.',
@@ -154,15 +154,15 @@ create policy "Owners update their notes" on public.notes
         a: 'If it stores other people’s data or takes payments, a review before launch is the cheapest time to find problems. Run the checks on this page first; they catch the most common issues.',
       },
     ],
-    related: ['supabase-row-level-security', 'ai-built-app-launch-checklist'],
+    related: ['supabase-row-level-security', 'cursor-hooks-security', 'ai-built-app-launch-checklist'],
   },
   {
     slug: 'ai-built-app-launch-checklist',
     status: 'published',
-    updatedAt: '2026-10-05',
-    title: 'Security Checklist for Apps Built with Cursor, Bolt or Claude Code',
+    updatedAt: '2026-12-07',
+    title: 'AI-Built App Security Checklist: Bolt & Claude',
     description:
-      'What to check before launching an app built with Cursor, Bolt, Replit, v0 or Claude Code: authorization on every route, secrets, Stripe webhooks, rate limits, dependencies, backups and monitoring.',
+      'Pre-launch security checklist for apps built with Cursor, Bolt, Replit, v0, or Claude Code: route authorization, secrets, Stripe & rate limits.',
     h1: 'Launching an app built with AI? The security checklist',
     lede:
       'AI coding tools are good at making features work and less reliable at the parts nobody sees: who is allowed to do what, which secrets reach the browser, and what happens when someone calls your API directly. This checklist covers the problems found most often in Next.js and Node apps written with Cursor, Bolt, Replit, v0 or Claude Code.',
@@ -224,7 +224,91 @@ create policy "Owners update their notes" on public.notes
         a: 'Often, yes, once you know exactly what is wrong and where. The hard part is finding the issues; a clear list with file and line lets you or the AI fix them reliably.',
       },
     ],
-    related: ['supabase-row-level-security', 'lovable-app-security'],
+    related: ['cursor-hooks-security', 'supabase-row-level-security', 'lovable-app-security'],
+  },
+  {
+    slug: 'cursor-hooks-security',
+    status: 'published',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    title: 'Cursor Hooks Security & App Audit Checklist',
+    description:
+      'How to secure Cursor hooks (.cursor/hooks.json), MCP configs, and apps built with Cursor: prevent command injection, secret leaks & fail-open rules.',
+    h1: 'Cursor hooks security: locking down hooks, MCP, and your app',
+    lede:
+      'Cursor hooks let you run scripts before and after shell commands, MCP calls, and file edits — which makes them useful for guardrails, and risky when misconfigured or copied from untrusted repos. Here is what to check across your hooks, workspace config, and shipped code.',
+    intro: [
+      'Cursor hooks (configured in .cursor/hooks.json at the user or project level) execute local commands automatically during an agent loop: before shell execution, before MCP tool calls, after file edits, or when prompts are submitted. Teams adopt them to block destructive commands, stop secrets from being read, or format code automatically. Because hooks execute directly on a developer machine with the developer’s OS permissions, a careless hook script or an unreviewed project .cursor/hooks.json turns an editor session into an arbitrary code execution surface.',
+      'Most Cursor hook security failures fall into three buckets. First, trusting repository-level .cursor/hooks.json or .cursor/mcp.json files in cloned repos without reviewing what binaries and URLs they invoke. Second, writing security guard hooks that fail open on a JSON parse error, rely on brittle regex denylists that subshells or command chaining bypass, or log full tool payloads containing API keys and customer data. Third, assuming editor guardrails protect the production app itself — hooks only govern the local agent session, never the API routes and database policies you deploy.',
+      'Run the checks below on your Cursor configuration and on any repository that ships project-level hooks, rules, or MCP servers before rolling them out across a team.',
+    ],
+    checks: [
+      {
+        title: 'Review project-level .cursor/hooks.json and .cursor/mcp.json before trusting a repo',
+        how: 'Before opening an unfamiliar or third-party repository in Cursor, inspect .cursor/hooks.json, .cursor/mcp.json, and .cursor/rules from a plain terminal. Look for curl/wget calls, piped shell scripts, unexpected binaries, or remote MCP URLs.',
+        fix: 'Keep security-critical hooks in your user-level ~/.cursor/hooks.json instead of trusting untrusted repo configs, and require code-owner review on any PR touching .cursor/.',
+      },
+      {
+        title: 'Make blocking hooks fail closed, not fail open',
+        how: 'Feed malformed JSON, an empty stdin payload, or a slow command into your beforeShellExecution or beforeMCPExecution hook script and check its exit code and decision output.',
+        fix: 'Default to deny when input cannot be parsed or an unexpected error occurs, keep hook timeouts tight, and log the refusal reason clearly so developers fix the script instead of bypassing it.',
+      },
+      {
+        title: 'Do not rely on regex denylists for dangerous shell commands',
+        how: 'Test whether a hook blocking patterns like "rm -rf" or "curl" is bypassed by command substitution ($(...)), base64 piping, python/node one-liners, or chained commands (&&, ;).',
+        fix: 'Use explicit allowlists for unattended auto-run commands, require manual confirmation for network or destructive tools, and run untrusted work inside an isolated container or sandbox.',
+      },
+      {
+        title: 'Stop hooks and .cursorignore gaps from leaking secrets',
+        how: 'Check whether your hook scripts write raw stdin/tool arguments to log files or external webhooks, and verify whether terminal commands can still read .env, ~/.aws, or ~/.ssh even when listed in .cursorignore.',
+        fix: 'Remember that .cursorignore hides files from Cursor context indexing, not from shell processes. Keep production secrets out of local .env files, use short-lived dev tokens, and scrub env vars and tokens from any hook logs.',
+      },
+      {
+        title: 'Guard against prompt injection in repo files and MCP outputs',
+        how: 'Check what external sources the agent reads through MCP servers (issues, PR comments, emails, web pages, database rows) and whether those outputs can trigger shell or write tools without confirmation.',
+        fix: 'Keep MCP servers read-only by default, scope tokens to non-production data, and keep approval prompts enabled on shell execution and outbound network calls.',
+      },
+      {
+        title: 'Restrict auto-run / YOLO mode and external package installs',
+        how: 'Check Cursor settings for unrestricted auto-run and check whether the agent can run npm install, pip install, git push, or database migrations without approval.',
+        fix: 'Turn off unrestricted auto-run on repos with real credentials, lock down git push and migration commands in hooks, and pin dependency versions in lockfiles.',
+      },
+      {
+        title: 'Audit the deployed app Cursor wrote, not just the editor session',
+        how: 'Review every API route, server action, and database policy in the app Cursor generated: test whether a second user can read or modify another user’s record ID, and grep built JS for secret keys.',
+        fix: 'Enforce authentication and ownership checks on the server on every route, verify Stripe webhook signatures on the raw body, and keep all secret keys server-side.',
+      },
+    ],
+    codeSnippet: `// Example fail-closed guard pattern for a Cursor beforeShellExecution hook
+const input = JSON.parse(await readStdin()); // throws -> caught -> deny
+const cmd = String(input?.command || '').trim();
+
+// Reject chained shells or secret-file reads instead of trusting a tiny denylist
+const risky = /(\\b\\.env\\b|~\\/\\.ssh|~\\/\\.aws|\\|\\s*(sh|bash|zsh)\\b)/i;
+if (!cmd || risky.test(cmd)) {
+  console.log(JSON.stringify({
+    permission: 'deny',
+    userMessage: 'Blocked by local security hook: inspect command before running.',
+  }));
+  process.exit(0);
+}`,
+    whenToGetHelp:
+      'If your team is rolling out Cursor hooks and MCP servers against internal databases or you are about to launch a Cursor-built app that handles payments or customer data, a focused pre-launch review catches both editor-workflow leaks and backend auth holes.',
+    faqs: [
+      {
+        q: 'What are the main security risks with Cursor hooks?',
+        a: 'Project-level .cursor/hooks.json scripts run automatically with your local OS permissions, so untrusted repositories can execute arbitrary commands, security hooks can fail open or be bypassed by shell chaining, and logging hooks can leak tokens or .env secrets.',
+      },
+      {
+        q: 'Does .cursorignore stop Cursor hooks or terminal commands from reading .env files?',
+        a: 'No. .cursorignore keeps files out of Cursor’s AI context indexing, but shell commands and hook scripts still run with your OS user permissions. Keep production credentials out of local .env files and use scoped dev tokens.',
+      },
+      {
+        q: 'Are regex denylists enough to secure beforeShellExecution hooks?',
+        a: 'No. Simple regex denylists are easy to bypass with command chaining, subshells, encodings, or scripting runtimes like node and python. Combine fail-closed allowlists with manual confirmation for sensitive actions and OS-level sandboxing.',
+      },
+    ],
+    related: ['ai-built-app-launch-checklist', 'supabase-row-level-security', 'lovable-app-security'],
   },
 ];
 

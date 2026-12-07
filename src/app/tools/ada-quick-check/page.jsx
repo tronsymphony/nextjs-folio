@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import HomeFollow from '../../../components/home-follow';
 import Footer from '../../../components/footer';
+import JsonLd from '../../../components/JsonLd';
 import AdaCheckTool from '../../../components/AdaCheckTool';
+import { breadcrumbNode, graph, webAppNode } from '../../../lib/schema';
 
 export const metadata = {
   title: 'Free California ADA Website Quick-Check',
   description:
-    'Check your website in seconds for common ADA & WCAG 2.1 accessibility issues: missing image descriptions, unlabeled buttons and forms, mobile zoom blocks, and heading structure. Plain English, no sign-up.',
+    'Free 5-second California ADA & WCAG 2.1 website check: alt text, form labels, headings, and mobile zoom in plain English. No sign-up.',
   alternates: {
     canonical: '/tools/ada-quick-check/',
   },
@@ -22,6 +24,20 @@ export const metadata = {
 export default function AdaQuickCheckPage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          breadcrumbNode([
+            ['Home', '/'],
+            ['Free California ADA Website Quick-Check', '/tools/ada-quick-check/'],
+          ]),
+          webAppNode({
+            path: '/tools/ada-quick-check/',
+            name: 'Free California ADA Website Quick-Check',
+            description: metadata.description,
+            applicationCategory: 'UtilitiesApplication',
+          }),
+        )}
+      />
       <HomeFollow />
       <div className="bg-canvas pt-28 pb-20 md:pt-36 md:pb-28">
         <div className="mx-auto max-w-[1000px] px-5 sm:px-8">

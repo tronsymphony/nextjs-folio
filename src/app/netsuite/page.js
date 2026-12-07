@@ -11,9 +11,9 @@ import { ORG_ID, breadcrumbNode, faqNode, graph, url } from '../../lib/schema';
 import { PERSON } from '../../lib/site';
 
 export const metadata = {
-  title: 'Oracle NetSuite Integration & Front-End Development',
+  title: 'NetSuite Integration & Custom Front-End Dev',
   description:
-    'NetSuite integrations, customer and dealer portals, and ERP-connected storefronts. Custom Next.js, React and Angular front ends on live NetSuite data, from a senior engineer with 15 years of experience.',
+    'Oracle NetSuite integrations, Shopify/EDI/3PL sync, and custom Next.js portals on live ERP data. 15 years experience; $995 fixed-price audit.',
   alternates: { canonical: '/netsuite/' },
 };
 

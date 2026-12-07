@@ -9,8 +9,8 @@ import { auditServiceNode, breadcrumbNode, faqNode, graph } from '../../lib/sche
 const audit = OFFERS.audit;
 
 export const metadata = {
-  title: 'NetSuite Integration Audit: Fixed Scope, Fixed Price',
-  description: `A ${audit.durationDays}-business-day review of how Oracle NetSuite connects to your storefront, portals, and third-party systems. Written findings, a prioritized remediation plan, and effort estimates.`,
+  title: `NetSuite Integration Audit (${formatUSD(audit.price)}, ${audit.durationDays} Days)`,
+  description: `Fixed-scope ${audit.durationDays}-day review of your NetSuite storefront, portal, and API integrations (${formatUSD(audit.price)}, credited to fixes). Written report & fix plan.`,
   alternates: { canonical: '/netsuite-audit/' },
 };
 

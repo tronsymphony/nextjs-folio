@@ -14,9 +14,9 @@ export const netsuiteTopics = [
     // TODO(owner): add your own project experience to `diagnosis` and `gotchas`.
     status: 'published',
     updatedAt: '2026-10-05',
-    title: 'NetSuite Shopify Integration & Connector: Cost, Options and Setup',
+    title: 'NetSuite Shopify Integration: Cost & Options',
     description:
-      'How to integrate Shopify with Oracle NetSuite: the NetSuite Connector, Celigo or custom code, what each costs, the field-mapping decisions that cause most failures, and when not to build custom.',
+      'Compare NetSuite Connector, Celigo, and custom Shopify–NetSuite integrations: 2026 cost ranges, timelines, SKU/order mapping, and setup pitfalls.',
     h1: 'NetSuite Shopify integration: connector, Celigo or custom code',
     lede:
       'There are three ways to connect Shopify to NetSuite: Oracle’s NetSuite Connector, an integration platform like Celigo, or custom code on the NetSuite and Shopify APIs. The right choice depends less on features than on how far your catalog, pricing, and fulfillment differ from the defaults each tool assumes.',
@@ -77,9 +77,9 @@ export const netsuiteTopics = [
     // edition with API access; the pages state no price and no record list, so neither is claimed here.
     status: 'published',
     updatedAt: '2026-12-03',
-    title: 'NetSuite Salesforce Integration: Connectors, CPQ Quotes and Cost',
+    title: 'NetSuite Salesforce Integration: CPQ & Cost',
     description:
-      'Connecting Salesforce to NetSuite: Oracle’s Salesforce Connector, Celigo or custom code; how quotes and CPQ reach NetSuite orders and billing; what drives cost and timeline; and the sync mistakes that create duplicate customers.',
+      'Connect Salesforce CPQ quotes to NetSuite orders and billing: Oracle Connector, Celigo, or custom code, 2026 cost & timelines, and sync pitfalls.',
     h1: 'NetSuite + Salesforce integration: quote in one, invoice in the other',
     lede:
       'Salesforce runs the sales process and NetSuite runs the money. The integration is the handoff between them: a closed deal becomes a NetSuite customer and sales order, and invoices, payments and order status flow back so sales can see them without a NetSuite login.',
@@ -139,9 +139,9 @@ export const netsuiteTopics = [
     slug: 'netsuite-hubspot-integration',
     status: 'published',
     updatedAt: '2026-10-05',
-    title: 'NetSuite HubSpot Integration: Cost, Timeline and Approach',
+    title: 'NetSuite HubSpot Integration: Cost & Timeline',
     description:
-      'How to connect HubSpot to Oracle NetSuite: matching companies and contacts to customers, turning deals into sales orders, sending order history back for marketing, and what each approach costs.',
+      'Connect HubSpot deals and companies to NetSuite customers and orders: 2026 cost ranges, timelines, two-way order history sync, and field mapping.',
     h1: 'NetSuite + HubSpot integration: getting order data into marketing',
     lede:
       'Most companies connect HubSpot to NetSuite for one of two reasons: sales wants won deals to become NetSuite orders without retyping, or marketing wants purchase history in HubSpot to segment and email customers. The two goals need different data flowing in different directions.',
@@ -195,9 +195,9 @@ export const netsuiteTopics = [
     // "Connector" and the B2B FAQs answer those.
     status: 'published',
     updatedAt: '2026-12-03',
-    title: 'NetSuite BigCommerce Integration & Connector: Cost and B2B',
+    title: 'NetSuite BigCommerce Integration: Cost & B2B',
     description:
-      'How to integrate BigCommerce with Oracle NetSuite: catalog and variants, B2B price lists, orders and fulfillments, and when a connector stops being enough.',
+      'Integrate BigCommerce with NetSuite: connector vs. Celigo vs. custom code, B2B price lists, variants, orders, and realistic 2026 cost & timelines.',
     h1: 'NetSuite BigCommerce integration and connector: catalog, prices and orders',
     lede:
       'BigCommerce stores often connect to NetSuite through Oracle’s NetSuite Connector or an integration app, and that works for standard catalogs. The cost and risk rise with B2B pricing, customer-specific catalogs and products that NetSuite stores as kits or matrix items.',
@@ -256,9 +256,9 @@ export const netsuiteTopics = [
     slug: 'netsuite-3pl-integration',
     status: 'published',
     updatedAt: '2026-10-05',
-    title: 'NetSuite 3PL Integration: Orders, Shipments and Inventory',
+    title: 'NetSuite 3PL Integration: Orders & Inventory',
     description:
-      'How to connect Oracle NetSuite to a third-party logistics warehouse: sending orders, receiving shipment confirmations and tracking, keeping inventory in step, and what it costs by approach.',
+      'Connect NetSuite to a 3PL WMS: EDI 940/945 or API sync for orders, tracking, and live inventory counts, plus 2026 cost & timeline by approach.',
     h1: 'NetSuite + 3PL integration: keeping orders and stock in step',
     lede:
       'When a 3PL ships your orders, NetSuite stops seeing the warehouse directly. The integration has to send each order to the 3PL, record what actually shipped, and keep NetSuite’s inventory close enough to the 3PL’s count that sales and purchasing can trust it.',
@@ -313,9 +313,9 @@ export const netsuiteTopics = [
     slug: 'netsuite-edi-integration',
     status: 'published',
     updatedAt: '2026-10-05',
-    title: 'NetSuite EDI Integration: Providers, Cost, ASNs and Invoices',
+    title: 'NetSuite EDI Integration: Cost, 850/856 & 810',
     description:
-      'How EDI works with Oracle NetSuite: the 850, 855, 856 and 810 documents, choosing an EDI provider, what an integration costs, retailer certification, and the mistakes that cause chargebacks.',
+      'NetSuite EDI integration guide: automate 850 POs, 856 ASNs, and 810 invoices, compare EDI providers, 2026 costs, certification & chargeback fixes.',
     h1: 'NetSuite EDI integration: trading with retailers without retyping',
     lede:
       'Large retailers and distributors send purchase orders and expect advance ship notices and invoices back as EDI documents, on their schedule and in their format. A NetSuite EDI integration turns those documents into sales orders and sends the replies from NetSuite’s fulfillments and invoices.',
@@ -380,9 +380,9 @@ export const netsuiteTopics = [
     slug: 'suiteql-vs-saved-search',
     status: 'published',
     updatedAt: '2026-10-05',
-    title: 'SuiteQL vs Saved Search: Which to Use in NetSuite',
+    title: 'SuiteQL vs Saved Search in NetSuite (Guide)',
     description:
-      'When to use SuiteQL and when a NetSuite saved search is the better tool: joins, performance, permissions, the N/query module and REST endpoint, and the field-name traps that slow teams down.',
+      'SuiteQL vs. NetSuite saved search: joins, speed, permissions, N/query & REST examples, and field-name traps so you pick the right tool fast.',
     h1: 'SuiteQL vs saved search: picking the right NetSuite query tool',
     lede:
       'Saved searches are NetSuite’s point-and-click reports that anyone with the right role can build, share and schedule. SuiteQL is SQL over the same data, for developers and integrations. Most accounts need both: saved searches for people, SuiteQL for code.',
@@ -448,9 +448,9 @@ define(['N/query'], (query) => {
     slug: 'netsuite-restlet-vs-rest-api',
     status: 'published',
     updatedAt: '2026-10-05',
-    title: 'NetSuite REST API vs RESTlets: Which to Use for Integrations',
+    title: 'NetSuite REST API vs RESTlets (With Example)',
     description:
-      'The NetSuite REST API (SuiteTalk REST web services) or a RESTlet? When to use each: control over the contract, governance, authentication, idempotency, and a RESTlet example that cannot create duplicate orders.',
+      'SuiteTalk REST API vs. NetSuite RESTlets: governance, auth, idempotency, when to choose each, plus a copy-paste RESTlet that blocks duplicate POs.',
     h1: 'NetSuite REST API vs RESTlets: choosing an integration API',
     lede:
       'SuiteTalk REST web services give you standard create, read, update and delete on NetSuite records plus a SuiteQL endpoint. A RESTlet is your own SuiteScript endpoint with whatever contract you design. Use REST for plain record access; use a RESTlet when one call must do several things in NetSuite.',
@@ -521,9 +521,9 @@ define(['N/record', 'N/search'], (record, search) => {
     slug: 'netsuite-customer-portal',
     status: 'published',
     updatedAt: '2026-10-05',
-    title: 'NetSuite Customer Portal: Customer Center, SuiteCommerce or Custom',
+    title: 'NetSuite Customer Portal: 4 Options & Costs',
     description:
-      'The ways to give customers a NetSuite portal for orders, invoices and payments: the built-in Customer Center, SuiteCommerce My Account, portal apps, and a custom portal, with what each costs and where each falls short.',
+      'Compare 4 ways to build a NetSuite customer portal for orders, invoices & payments: Customer Center, SuiteCommerce, portal apps, or custom Next.js.',
     h1: 'NetSuite customer portal: four ways to let customers serve themselves',
     lede:
       'Customers want to see their orders, download invoices, pay balances and reorder without emailing your team. NetSuite can offer that through its built-in Customer Center, through SuiteCommerce My Account, through third-party portal apps, or through a custom portal that reads NetSuite data.',
@@ -576,9 +576,9 @@ define(['N/record', 'N/search'], (record, search) => {
     // TODO(owner): add your own project experience to `diagnosis` and `gotchas`.
     status: 'published',
     updatedAt: '2026-10-05',
-    title: 'NetSuite AI: Built-In Features, MCP, and Emailed Orders into Sales Orders',
+    title: 'NetSuite AI: Built-In Tools, MCP & PO Entry',
     description:
-      'What AI NetSuite already includes (Bill Capture, Text Enhance, the N/llm module, the AI Connector Service for MCP), and how to add the piece most distributors still type by hand: purchase orders that arrive by email, turned into checked sales orders.',
+      'What AI NetSuite includes today (Bill Capture, Text Enhance, N/llm, MCP AI Connector) — plus how to automate emailed PDF purchase orders safely.',
     h1: 'NetSuite AI: what’s built in, and what’s worth adding',
     lede:
       'NetSuite now ships its own AI: Bill Capture for supplier invoices, Text Enhance for writing, the N/llm module for SuiteScript, and the AI Connector Service for assistants like Claude. What usually remains is the customer side: purchase orders that arrive by email and still get typed in by hand.',
@@ -645,9 +645,9 @@ define(['N/record', 'N/search'], (record, search) => {
     // forecasting asks rank 25-65: the FAQs below answer them.
     status: 'published',
     updatedAt: '2026-12-03',
-    title: 'NetSuite Rental Management for Equipment Rental Companies',
+    title: 'NetSuite Rental Management & Contract Billing',
     description:
-      'How equipment rental companies run on Oracle NetSuite: a rental SuiteApp, custom records and scripts, or rental software synced to NetSuite. Covers availability and scheduling, contracts, period billing, re-rents, maintenance, utilization and the fleet as fixed assets.',
+      'Run equipment rentals on NetSuite: SuiteApp vs. custom records vs. synced rental software — scheduling, contract billing, maintenance & fleet ROI.',
     h1: 'NetSuite rental management for equipment rental companies',
     lede:
       'Standard NetSuite sells and stocks items; it has no rental contract record. Equipment rental companies on NetSuite add one of three things: a rental SuiteApp, custom records and scripts, or separate rental software that syncs to NetSuite. Whichever you pick, the core question is the same: is this unit out right now, and who is billed for it?',

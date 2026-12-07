@@ -32,9 +32,8 @@ export const metadata = {
   alternates: {
     canonical: "/about/portland/",
   },
-  title: "NetSuite Integration & Front-End Engineering in Portland",
+  robots: { index: false, follow: true },
+  title: "NetSuite & Front-End Engineering in Portland",
   description:
-    "Scale your Portland-based business with expert technical strategy, custom web applications, and AI-driven SEO. Hand-crafted solutions for the Pacific Northwest's thriving tech scene.",
-  keywords:
-    "Portland web development, SEO services Portland, PDX tech strategy, custom software Portland, local SEO PDX",
+    "Remote NetSuite integrations, custom web apps, and technical SEO for Portland businesses from Casa Dev in Los Angeles.",
 };

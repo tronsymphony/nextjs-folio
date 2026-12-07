@@ -3,13 +3,15 @@ import { ArrowRight } from 'lucide-react';
 import HomeFollow from '../../components/home-follow';
 import Footer from '../../components/footer';
 import ClosingCall from '../../components/ClosingCall';
+import JsonLd from '../../components/JsonLd';
 import { WRAP } from '../../components/home-product/ProductHero';
 import { INDUSTRIES } from '../../data/industries';
+import { breadcrumbNode, graph, url } from '../../lib/schema';
 
 export const metadata = {
-  title: 'Industries: Equipment Dealers, Rental, Wholesale & 3PLs in Southern California',
+  title: 'Industrial B2B Web, SEO & NetSuite (SoCal)',
   description:
-    'Websites, live inventory showrooms, Google & ChatGPT visibility, and NetSuite order automation for forklift dealers, equipment rental yards, wholesale distributors, and 3PLs in Los Angeles and Southern California.',
+    'Live NetSuite showrooms, B2B websites, Google & ChatGPT visibility, and order automation for SoCal forklift dealers, rentals, wholesale & 3PLs.',
   alternates: {
     canonical: '/industries/',
   },
@@ -18,6 +20,30 @@ export const metadata = {
 export default function IndustriesPage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          breadcrumbNode([
+            ['Home', '/'],
+            ['Industries', '/industries/'],
+          ]),
+          {
+            '@type': 'CollectionPage',
+            '@id': url('/industries/#collection'),
+            name: metadata.title,
+            description: metadata.description,
+            url: url('/industries/'),
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: INDUSTRIES.map((ind, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: ind.shortName,
+                url: url(`/industries/${ind.slug}/`),
+              })),
+            },
+          },
+        )}
+      />
       <HomeFollow />
       <div className="bg-canvas pt-28 pb-16 md:pt-36 md:pb-24">
         <div className={WRAP}>

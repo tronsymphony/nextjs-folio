@@ -32,9 +32,8 @@ export const metadata = {
   alternates: {
     canonical: "/about/irvine/",
   },
-  title: "NetSuite Integration & Front-End Engineering in Irvine",
+  robots: { index: false, follow: true },
+  title: "NetSuite & Front-End Engineering in Irvine",
   description:
-    "Expert technical solutions for Irvine's enterprise and innovation sectors. Custom web development, AI integration, and results-driven SEO for Orange County leaders.",
-  keywords:
-    "Irvine web development, SEO services Irvine, Orange County digital strategy, tech partner Irvine, OC custom software",
+    "NetSuite integrations, custom web apps, and technical SEO for Irvine and Orange County businesses from Casa Dev in Los Angeles.",
 };

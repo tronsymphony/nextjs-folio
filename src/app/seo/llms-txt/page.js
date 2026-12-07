@@ -9,7 +9,7 @@ import { PERSON } from '../../../lib/site';
 const UPDATED = '2026-10-05';
 
 export const metadata = {
-  title: 'What Is llms.txt? How to Add One to Next.js or WordPress',
+  title: 'What Is llms.txt? Next.js & WordPress Guide',
   description:
     'What llms.txt is, what goes in it, whether it helps SEO or AI search today, and how to add one to a Next.js or WordPress site, with a working example.',
   alternates: { canonical: '/seo/llms-txt/' },
@@ -108,6 +108,8 @@ export default function LlmsTxtGuide() {
             headline: 'What is llms.txt, and how to add one',
             description: metadata.description,
             url: url('/seo/llms-txt/'),
+            image: url('/opengraph-image/'),
+            datePublished: UPDATED,
             dateModified: UPDATED,
             author: { '@id': PERSON_ID },
             publisher: { '@id': ORG_ID },

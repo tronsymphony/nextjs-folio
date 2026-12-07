@@ -14,9 +14,9 @@ import { PERSON } from '../../lib/site';
 // names that kind of vendor. No client results are claimed.
 
 export const metadata = {
-  title: 'Sales Order Automation: Customer POs Straight into Your ERP',
+  title: 'Sales Order Automation: PDF POs to NetSuite',
   description:
-    'Sales order automation for distributors and manufacturers: customer purchase orders from email, EDI, your store or portal turned into checked sales orders in NetSuite, QuickBooks or Shopify, with exceptions sent to a person. Los Angeles engineer, free 30-minute call.',
+    'Automate customer POs from email, PDFs, EDI, or portals into NetSuite, QuickBooks, or Shopify — pricing checked, exceptions held for review.',
   alternates: { canonical: '/sales-order-automation/' },
 };
 

@@ -46,6 +46,8 @@ export default async function AppAuditGuidePage({ params }) {
             headline: guide.h1,
             description: guide.description,
             url: url(`/ai-app-audit/${guide.slug}/`),
+            image: url('/opengraph-image/'),
+            datePublished: guide.publishedAt || guide.updatedAt,
             dateModified: guide.updatedAt,
             author: { '@id': PERSON_ID },
             publisher: { '@id': ORG_ID },

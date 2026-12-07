@@ -38,9 +38,7 @@ const STATIC_ROUTES = [
   ['/call/', 0.7],
   ['/services/', 0.6],
   ['/about/', 0.6],
-  ['/about/los-angeles/', 0.4],
-  ['/about/portland/', 0.4],
-  ['/about/irvine/', 0.4],
+  ['/about/los-angeles/', 0.5],
   ['/contact/', 0.5],
   ['/privacy-policy/', 0.1],
 ];

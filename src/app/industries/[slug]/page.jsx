@@ -5,10 +5,12 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import HomeFollow from '../../../components/home-follow';
 import Footer from '../../../components/footer';
 import ClosingCall from '../../../components/ClosingCall';
+import JsonLd from '../../../components/JsonLd';
 import SiteCheckup from '../../../components/home-product/SiteCheckup';
 import { Button, WRAP } from '../../../components/home-product/ProductHero';
 import { INDUSTRIES, getIndustry } from '../../../data/industries';
 import { getCaseStudy } from '../../../data/caseStudies';
+import { ORG_ID, breadcrumbNode, graph, url } from '../../../lib/schema';
 
 export function generateStaticParams() {
   return INDUSTRIES.map((i) => ({ slug: i.slug }));
@@ -43,6 +45,24 @@ export default async function IndustryPage({ params }) {
 
   return (
     <>
+      <JsonLd
+        data={graph(
+          breadcrumbNode([
+            ['Home', '/'],
+            ['Industries', '/industries/'],
+            [industry.shortName, `/industries/${industry.slug}/`],
+          ]),
+          {
+            '@type': 'Service',
+            '@id': url(`/industries/${industry.slug}/#service`),
+            name: industry.seoTitle,
+            serviceType: `${industry.shortName} web development, SEO, and NetSuite integration`,
+            description: industry.seoDescription,
+            url: url(`/industries/${industry.slug}/`),
+            provider: { '@id': ORG_ID },
+          },
+        )}
+      />
       <HomeFollow />
       <div className="bg-canvas">
         {/* Hero + Embedded Free Checkup / Competitor Compare Tool */}

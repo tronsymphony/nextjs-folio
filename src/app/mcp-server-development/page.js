@@ -16,9 +16,9 @@ import { PERSON } from '../../lib/site';
 // (../ailearn/01-mcp-crash-data). No client results are claimed.
 
 export const metadata = {
-  title: 'Custom MCP Servers: Connect Claude & ChatGPT to Your Systems',
+  title: 'Custom MCP Server Development (Claude & AI)',
   description:
-    'Custom MCP server development: Claude, ChatGPT and other AI assistants connected to NetSuite, HubSpot, QuickBooks, your store or your own database through the Model Context Protocol, read-only first and limited to what each person may see. Los Angeles engineer, free 30-minute call.',
+    'Custom MCP servers connecting Claude and ChatGPT to NetSuite, HubSpot, QuickBooks, or your database — read-only first, per-user permissions.',
   alternates: { canonical: '/mcp-server-development/' },
 };
 

@@ -15,7 +15,9 @@ export const caseStudies = [
     industry: 'Material handling & industrial equipment',
     role: 'Engineer, working mostly autonomously', // TODO(owner): add your title if you want it shown
     title: 'A NetSuite-connected digital showroom for forklifts and warehouse equipment',
-    seoTitle: 'NetSuite Case Study: Total Warehouse Equipment Showroom',
+    seoTitle: 'NetSuite Case Study: Total Warehouse Showroom',
+    seoDescription:
+      'Case study: custom Next.js digital showroom synced to ~1,700 live Oracle NetSuite forklift units, with equipment search, quotes, and technical SEO.',
     summary:
       'A custom Next.js showroom that reads product and inventory data directly from Oracle NetSuite, so customers can browse equipment and request quotes against live ERP data.',
     problem:
@@ -65,6 +67,9 @@ export const caseStudies = [
     industry: 'Public safety data',
     role: 'Founder and sole engineer',
     title: 'Turning California crash records into an interactive safety map',
+    seoTitle: 'Safe Streets Map Case Study (1,500+ SEO Pages)',
+    seoDescription:
+      'Case study: interactive Mapbox GL California crash safety map and 1,500+ static SEO pages built from public CCRS/FARS records (~14k monthly impr).',
     summary:
       'Free maps and more than 1,500 statically built pages of California crash data for people walking, cycling and riding motorcycles, built from the state’s CCRS records, federal FARS data and OpenStreetMap.',
     problem:
@@ -112,7 +117,9 @@ export const caseStudies = [
     industry: 'City open data',
     role: 'Founder and sole engineer',
     title: 'Street sweeping schedules for 25 cities, built from their own open data',
-    seoTitle: 'Case Study: Curb Reader, Street Sweeping Schedules from City Open Data',
+    seoTitle: 'Curb Reader Case Study: 25-City Open Data App',
+    seoDescription:
+      'Case study: Curb Reader turns messy open data from 25 US cities (LA, SF, NYC, Chicago) into street-sweeping schedules, ticket stats & static pages.',
     summary:
       'When street sweeping is on every street in Los Angeles, San Francisco, San Diego, New York, Chicago, Boston and 19 more cities and counties, with the tickets written there, read from each city’s own data and rebuilt every month.',
     problem:
@@ -161,6 +168,9 @@ export const caseStudies = [
     industry: 'Consumer e-commerce',
     role: null, // TODO(owner)
     title: 'A headless Shopify storefront built for speed',
+    seoTitle: 'Bulletproof Headless Shopify Case Study',
+    seoDescription:
+      'Case study: headless Shopify storefront built for Bulletproof with sub-second page speed, clean technical SEO, and high-converting checkout flows.',
     summary: 'A headless Shopify implementation designed for speed, search visibility, and high-conversion purchase flows.',
     problem:
       'A high-traffic direct-to-consumer brand needed a storefront faster and more flexible than a standard Shopify theme allows, without giving up Shopify as the commerce engine.',

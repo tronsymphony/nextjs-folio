@@ -7,9 +7,9 @@ import { Eyebrow } from '../../components/ui/Cta';
 import { CAL_LINK, PERSON } from '../../lib/site';
 
 export const metadata = {
-  title: 'Free 30-Minute Review: NetSuite, AI-Built Apps, SEO',
+  title: 'Free 30-Min Tech Review: NetSuite, AI & SEO',
   description:
-    'A free 30-minute review of your NetSuite setup, your app built with AI tools, or your site’s search. Share a link, we go through it together, and you leave knowing what to fix first.',
+    'Book a free 30-minute review of your NetSuite integration, AI-built app, or technical SEO. Share a link and leave with a prioritized fix list.',
   alternates: { canonical: '/call/' },
 };
 

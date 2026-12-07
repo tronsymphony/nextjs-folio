@@ -1,11 +1,13 @@
 import HomeFollow from '../../../components/home-follow';
 import Footer from '../../../components/footer';
+import JsonLd from '../../../components/JsonLd';
 import IndustrialLogisticsService from '../../../components/IndustrialLogisticsService';
+import { ORG_ID, breadcrumbNode, graph, url } from '../../../lib/schema';
 
 export const metadata = {
-  title: 'NetSuite for Material Handling, Logistics & Industrial Distribution',
+  title: 'NetSuite for Material Handling & Logistics',
   description:
-    'Custom web platforms, NetSuite ERP integrations, equipment rental engines, and CoStar lead automation systems built for material handling, warehousing, and industrial logistics leaders.',
+    'Custom NetSuite showrooms, equipment rental portals, B2B quote flows, and lead automation for forklift dealers, warehousing, and logistics.',
   keywords: [
     'Material Handling web development',
     'NetSuite ERP portal developer',
@@ -31,6 +33,24 @@ export const metadata = {
 export default function IndustrialLogisticsPage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          breadcrumbNode([
+            ['Home', '/'],
+            ['NetSuite', '/netsuite/'],
+            ['Material Handling & Logistics', '/netsuite/material-handling/'],
+          ]),
+          {
+            '@type': 'Service',
+            '@id': url('/netsuite/material-handling/#service'),
+            name: metadata.title,
+            serviceType: 'NetSuite ERP portal and integration development',
+            description: metadata.description,
+            url: url('/netsuite/material-handling/'),
+            provider: { '@id': ORG_ID },
+          },
+        )}
+      />
       <HomeFollow />
       <IndustrialLogisticsService />
       <Footer />

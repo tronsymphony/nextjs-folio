@@ -31,10 +31,10 @@ export default function Home() {
 // The OG image comes from src/app/opengraph-image.jsx.
 export const metadata = {
   title: {
-    absolute: "Web Design, Marketing & NetSuite Development in Los Angeles | Casa Dev",
+    absolute: "Casa Dev: Websites, SEO & NetSuite Engineering in LA",
   },
   description:
-    "Your developer, designer and marketer without three full-time hires: your website, marketing, NetSuite integrations and apps built with AI, connected and looked after monthly. Los Angeles and Southern California, 15 years of experience. It starts with a free call.",
+    "Websites, Google & ChatGPT visibility, and NetSuite order automation from one Los Angeles engineer (15 yrs). Audits from $395. Free call.",
   alternates: {
     canonical: "/",
   },
@@ -50,9 +50,9 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: "Your developer, designer and marketer, without three full-time hires.",
+    title: "Casa Dev: Websites, SEO & NetSuite Engineering in LA",
     description:
-      "Websites, marketing, apps and NetSuite integrations designed, connected and kept running by one person in Los Angeles. It starts with a free call.",
+      "Websites, Google & ChatGPT visibility, and NetSuite order automation built and maintained by one Los Angeles engineer. Free 30-min call.",
     url: "/",
     type: "website",
   },

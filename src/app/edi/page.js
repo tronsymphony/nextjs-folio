@@ -8,9 +8,9 @@ import { STAGES, ediDocuments, ediSlug, getEdiByCode } from '../../data/ediDocum
 import { ORG_ID, breadcrumbNode, faqNode, graph, url } from '../../lib/schema';
 
 export const metadata = {
-  title: 'EDI Transaction Sets Explained: 850, 855, 856, 810 and More',
+  title: `EDI Transaction Sets Explained (${ediDocuments.length} Docs)`,
   description:
-    'A plain-language reference to the EDI documents suppliers, distributors and 3PLs exchange: purchase orders, acknowledgments, ASNs, invoices, warehouse and carrier documents, with how each maps to NetSuite.',
+    'Plain-English guide to X12 EDI documents (850, 855, 856, 810, 860, 870, 830, 940, 945): what each carries, NetSuite mapping & chargebacks.',
   alternates: { canonical: '/edi/' },
 };
 

@@ -13,9 +13,9 @@ import { ORG_ID, breadcrumbNode, faqNode, graph, url } from '../../../lib/schema
 // the real checks and CSV running in the browser. No upload, so nothing a visitor has leaves their browser.
 
 export const metadata = {
-  title: 'Sales Order Automation Example: A Purchase Order, Step by Step',
+  title: 'Sales Order Automation Example (3 Real POs)',
   description:
-    'Three sample purchase orders taken through sales order automation step by step: what gets read, how items, prices and customers are matched, what is held for a person and why, and the CSV for NetSuite.',
+    'Interactive walkthrough of 3 emailed PDF purchase orders: SKU & price checks, exception holds, and ready-to-import NetSuite CSV output.',
   alternates: { canonical: '/sales-order-automation/example/' },
 };
 

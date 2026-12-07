@@ -15,9 +15,9 @@ import { OFFERS, PERSON, formatUSD } from '../../lib/site';
 const audit = OFFERS.audit;
 
 export const metadata = {
-  title: 'Custom API Integration Services: Connect Your Store, CRM & ERP',
+  title: 'Custom API & ERP Integration Services',
   description:
-    'Custom API integration and CRM integration services from a Los Angeles engineer: Shopify, BigCommerce, HubSpot, Salesforce, NetSuite, QuickBooks, 3PLs and EDI partners kept in sync, with retries, logs and alerts, so nobody retypes data between systems.',
+    'Sync Shopify, BigCommerce, Salesforce, HubSpot, NetSuite, QuickBooks, 3PLs, and EDI with retries, alerts, and zero manual retyping.',
   alternates: { canonical: '/api-integration-services/' },
 };
 

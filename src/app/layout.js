@@ -6,7 +6,7 @@ import { PostHogProvider } from '../providers/providers';
 import JsonLd from '../components/JsonLd';
 import RevealObserver from '../components/ui/RevealObserver';
 import { GA_ID, SITE_NAME, SITE_URL } from '../lib/site';
-import { graph, organizationNode, personNode } from '../lib/schema';
+import { graph, organizationNode, personNode, websiteNode } from '../lib/schema';
 
 const body = Manrope({ subsets: ['latin'], variable: '--font-body' });
 const heading = Syne({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-heading' });
@@ -21,11 +21,11 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Casa Dev: AI Integrations, Data Products & Systems Integration',
+    default: 'Casa Dev: Websites, NetSuite & AI Integrations (LA)',
     template: '%s | Casa Dev',
   },
   description:
-    'AI assistants connected to your business tools, data turned into maps and pages people search for, and integrations that keep your systems in sync. From a Los Angeles engineer with 15 years of experience; it starts with a free call.',
+    'Websites, NetSuite integrations, AI tools, and technical SEO from a Los Angeles engineer with 15 years of experience. Free 30-min call.',
   robots: {
     index: true,
     follow: true,
@@ -45,7 +45,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${body.variable} ${heading.variable} ${mono.variable}`}>
       <body className="font-sans bg-canvas text-ink">
         <RevealObserver />
-        <JsonLd data={graph(organizationNode(), personNode())} />
+        <JsonLd data={graph(websiteNode(), organizationNode(), personNode())} />
         {/* Production builds only, so local runs stay out of the numbers */}
         {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId={GA_ID} />}
         <PostHogProvider>

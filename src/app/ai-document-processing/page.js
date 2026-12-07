@@ -12,9 +12,9 @@ import { PERSON } from '../../lib/site';
 // own screenshot-to-draft workflow; no client results are claimed.
 
 export const metadata = {
-  title: 'AI Document Processing: Emailed Orders & Invoices into Your System',
+  title: 'AI Document Processing for POs & Invoices',
   description:
-    'AI document processing built into your own systems: purchase orders, invoices and forms that arrive by email are read by AI, checked against NetSuite, QuickBooks, Shopify or your CRM, and saved as drafts for approval. Los Angeles engineer, free 30-minute call.',
+    'Turn emailed PDF purchase orders, invoices, and forms into verified NetSuite, QuickBooks, or Shopify drafts automatically. Free 30-min call.',
   alternates: { canonical: '/ai-document-processing/' },
 };
 

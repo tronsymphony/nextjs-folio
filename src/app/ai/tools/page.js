@@ -15,9 +15,8 @@ import { breadcrumbNode, faqNode, graph, url } from '../../../lib/schema';
 // Not a ranking; the data and its rules are in data/aiTools.js.
 
 const N = toolCount();
-const TITLE = `AI Tools for Business: ${N} Tools and What Each One Is For`;
-const DESCRIPTION =
-  'A plain-words list of AI tools for business, sorted by job: assistants like ChatGPT, Claude, Gemini and Copilot, AI in email and meetings, marketing and design, customer service, your store and books, AI search, automation, and building apps. Where to start, and what each one is for.';
+const TITLE = `${N} AI Tools for Business (2026 Plain Guide)`;
+const DESCRIPTION = `A plain-English guide to ${N} business AI tools (ChatGPT, Claude, Gemini, Copilot, automation & AI search), sorted by job with where to start.`;
 
 export const metadata = {
   title: TITLE,

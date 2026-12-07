@@ -15,15 +15,30 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
+const EDI_PUBLISHED = '2026-10-05';
+const EDI_UPDATED = '2026-12-07';
+
+function buildDescription(d) {
+  if (d.seoDescription) return d.seoDescription;
+  const full = `${d.summary} Fields, NetSuite mapping & chargeback fixes.`;
+  if (full.length <= 158) return full;
+  const short = `${d.summary} NetSuite mapping & pitfalls.`;
+  if (short.length <= 158) return short;
+  if (d.summary.length <= 158) return d.summary;
+  return d.summary.slice(0, 155).replace(/\s+\S*$/, '…');
+}
+
 export async function generateMetadata({ params }) {
   const { doc: slug } = await params;
   const d = getEdiDocument(slug);
   if (!d) return {};
+  const title = d.seoTitle || d.title;
+  const description = buildDescription(d);
   return {
-    title: d.title,
-    description: `${d.summary} What the EDI ${d.code} contains, where it fits, how it maps to NetSuite, and the mistakes that cause chargebacks.`,
+    title,
+    description,
     alternates: { canonical: `/edi/${slug}/` },
-    openGraph: { type: 'article', title: d.title, description: d.summary, url: `/edi/${slug}/` },
+    openGraph: { type: 'article', title, description, url: `/edi/${slug}/` },
   };
 }
 
@@ -60,8 +75,11 @@ export default async function EdiDocumentPage({ params }) {
           {
             '@type': 'Article',
             headline: d.title,
-            description: d.summary,
+            description: buildDescription(d),
             url: url(`/edi/${slug}/`),
+            image: url('/opengraph-image/'),
+            datePublished: d.publishedAt || EDI_PUBLISHED,
+            dateModified: d.updatedAt || EDI_UPDATED,
             author: { '@id': PERSON_ID },
             publisher: { '@id': ORG_ID },
           },

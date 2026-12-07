@@ -10,8 +10,8 @@ import { ORG_ID, breadcrumbNode, faqNode, graph, url } from '../../../lib/schema
 // Casa Dev's home-market page: Los Angeles and California. Facts only; no
 // claims about clients or rankings that we can't show.
 
-const TITLE = 'NetSuite, AI Integration & SEO Engineer in Los Angeles';
-const DESCRIPTION = `A senior engineer based in Los Angeles: NetSuite integrations, AI features in the tools you already run, audits for apps built with AI, and technical SEO, for businesses across California. Free 30-minute review; audits from ${formatUSD(
+const TITLE = 'NetSuite, AI & SEO Engineer in Los Angeles';
+const DESCRIPTION = `Senior Los Angeles engineer for NetSuite integrations, AI tool automation, app security, and technical SEO. Free call; audits from ${formatUSD(
   Math.min(OFFERS.audit.price, OFFERS.appAudit.price, OFFERS.seoAudit.price)
 )}.`;
 

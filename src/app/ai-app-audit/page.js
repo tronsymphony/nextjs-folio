@@ -11,8 +11,8 @@ import { appAuditServiceNode, breadcrumbNode, faqNode, graph } from '../../lib/s
 const audit = OFFERS.appAudit;
 
 export const metadata = {
-  title: 'AI-Built App Audit: Security and Production Readiness',
-  description: `A ${audit.durationDays}-business-day security and production-readiness review of an app built with Lovable, Bolt, Cursor, Replit, v0 or Claude Code. Written findings, a prioritized fix plan, and effort estimates.`,
+  title: `AI-Built App Security Audit (${formatUSD(audit.price)}, ${audit.durationDays} Days)`,
+  description: `${audit.durationDays}-day security review for Lovable, Cursor, Bolt & Claude Code apps (${formatUSD(audit.price)}, credited to fixes): auth, RLS, Stripe & secrets report.`,
   alternates: { canonical: '/ai-app-audit/' },
 };
 

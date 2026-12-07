@@ -10,9 +10,8 @@ const audit = OFFERS.seoAudit;
 const priceText = audit.price ? `${formatUSD(audit.price)} flat` : 'Fixed fee, quoted on a call';
 
 export const metadata = {
-  title: 'Technical SEO Audit: Fixed Scope, Done by an Engineer',
-  description:
-    'A technical SEO audit that reads your templates and code, not just a crawler report: indexing, canonicals, rendering, structured data, sitemaps, speed and AI crawler access, with a prioritized fix list and the option to have the fixes made.',
+  title: `Technical SEO Audit (${audit.price ? formatUSD(audit.price) : 'Fixed Fee'}, Engineer-Led)`,
+  description: `Code-level technical SEO audit (${priceText}): indexing, canonicals, rendering, schema, Core Web Vitals & AI crawlers, with a prioritized fix plan.`,
   alternates: { canonical: '/seo/technical-seo-audit/' },
 };
 

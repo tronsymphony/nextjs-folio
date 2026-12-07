@@ -8,9 +8,9 @@ export const INDUSTRIES = [
     slug: 'forklift-material-handling-dealers',
     shortName: 'Forklift & Material Handling Dealers',
     eyebrow: 'Forklift, Racking & Material Handling · Southern California',
-    seoTitle: 'Websites, Live Showrooms & NetSuite for Forklift & Material Handling Dealers',
+    seoTitle: 'Websites & NetSuite for Forklift Dealers',
     seoDescription:
-      'Turn your back-office forklift and warehouse equipment inventory into a fast, searchable online showroom that ranks on Google and ChatGPT and captures quote requests automatically. Los Angeles & Inland Empire.',
+      'Turn back-office NetSuite forklift inventory into a fast online showroom that ranks on Google & ChatGPT and captures quote requests in SoCal.',
     headline: 'Turn your warehouse equipment inventory into a live online showroom.',
     subhead:
       'Most forklift and material-handling dealers have hundreds of machines sitting in NetSuite or spreadsheets while their website shows static, out-of-date listings. I build fast online showrooms that update themselves and bring in real quote requests.',
@@ -47,9 +47,9 @@ export const INDUSTRIES = [
     slug: 'industrial-equipment-rental',
     shortName: 'Industrial & Construction Equipment Rental',
     eyebrow: 'Equipment Rental & Sales · Los Angeles & SoCal',
-    seoTitle: 'Websites, Quote Flows & ERP Sync for Equipment Rental Companies',
+    seoTitle: 'Websites & ERP Sync for Equipment Rentals',
     seoDescription:
-      'Fast mobile websites, live rental catalogs, and automated quote & order sync for industrial and construction equipment rental companies in Southern California.',
+      'Fast mobile catalogs, job-site quote forms, and NetSuite/QuickBooks order sync for industrial & construction equipment rental yards in SoCal.',
     headline: 'Make it effortless for job-site buyers to browse and request rentals on their phone.',
     subhead:
       'Contractors and warehouse managers look up scissor lifts, forklifts, generators, and trailers from their phones on the job site. If your site is slow or forces them to dig through PDFs, they call the next rental yard.',
@@ -85,9 +85,9 @@ export const INDUSTRIES = [
     slug: 'wholesale-distributors',
     shortName: 'Wholesale Distributors & B2B Suppliers',
     eyebrow: 'Wholesale & Industrial Distribution · Southern California',
-    seoTitle: 'B2B Websites, Google Visibility & Order Automation for Wholesale Distributors',
+    seoTitle: 'B2B Websites & PO Automation for Distributors',
     seoDescription:
-      'Modern B2B catalogs, Google & ChatGPT search visibility, and automatic emailed purchase order entry for wholesale distributors and industrial suppliers.',
+      'Searchable B2B product catalogs, Google & ChatGPT SKU visibility, and automated emailed PDF purchase order entry for wholesale distributors.',
     headline: 'Stop losing B2B buyers to outdated catalogs — and stop retyping emailed orders.',
     subhead:
       'Wholesale distributors often run million-dollar operations on a 10-year-old website and an inbox full of PDF purchase orders. I modernize your online catalog, get your products found on Google and ChatGPT, and automate order entry.',
@@ -123,9 +123,9 @@ export const INDUSTRIES = [
     slug: 'warehouse-3pl-logistics',
     shortName: '3PLs, Warehousing & Logistics',
     eyebrow: '3PL, Fulfillment & Logistics · LA & Inland Empire',
-    seoTitle: 'Websites, Lead Generation & NetSuite/EDI Integration for 3PL & Logistics',
+    seoTitle: 'Websites & NetSuite/EDI Sync for 3PLs (LA)',
     seoDescription:
-      'Modern websites that bring in fulfillment and warehousing leads, plus clean NetSuite, Shopify, and EDI order connections for 3PLs in Los Angeles, Long Beach, and the Inland Empire.',
+      'Lead-generating 3PL websites plus reliable NetSuite, Shopify, and EDI 940/945 integrations for warehousing and fulfillment providers in SoCal.',
     headline: 'Win more warehousing & fulfillment contracts — and onboard clients faster.',
     subhead:
       'Brands looking for a 3PL near the Ports of LA and Long Beach judge your reliability by your website and how easily you connect to their Shopify or NetSuite store. I help you look sharp online and connect client systems cleanly.',

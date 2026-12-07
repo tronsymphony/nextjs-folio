@@ -5,8 +5,20 @@ import { OFFERS, PERSON, SITE_NAME, SITE_URL } from './site';
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const ORG_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export const url = (path = '/') => `${SITE_URL}${path}`;
+
+export function websiteNode() {
+  return {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: url('/'),
+    name: SITE_NAME,
+    inLanguage: 'en-US',
+    publisher: { '@id': ORG_ID },
+  };
+}
 
 export function personNode() {
   return {
@@ -29,7 +41,7 @@ export function organizationNode() {
     url: SITE_URL,
     logo: url('/images/casa-dev-logo.svg'),
     description:
-      'Design, marketing and development for businesses that sell online: storefronts and websites, SEO and AI search, and Oracle NetSuite integrations with stores, CRMs and EDI partners, including order-entry automation.',
+      'Los Angeles software engineering studio with 15 years of experience: websites and live inventory showrooms, technical SEO and AI search optimization, AI integrations and custom MCP servers, interactive data products and maps, and Oracle NetSuite, CRM, and EDI integrations.',
     founder: { '@id': PERSON_ID },
     telephone: PERSON.telephone,
     areaServed: [
@@ -91,6 +103,49 @@ export function appAuditServiceNode() {
     };
   }
   return node;
+}
+
+export function seoAuditServiceNode() {
+  const { seoAudit } = OFFERS;
+  const node = {
+    '@type': 'Service',
+    '@id': url('/seo/technical-seo-audit/#service'),
+    name: seoAudit.name,
+    serviceType: 'Technical SEO and AI search audit',
+    provider: { '@id': ORG_ID },
+    url: url('/seo/technical-seo-audit/'),
+    description:
+      'A fixed-scope review of crawling, indexing, rendering, structured data, sitemaps, speed, and AI crawler access, traced to code with a ranked fix list.',
+  };
+  if (seoAudit.price) {
+    node.offers = {
+      '@type': 'Offer',
+      price: seoAudit.price,
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: url('/seo/technical-seo-audit/'),
+    };
+  }
+  return node;
+}
+
+export function webAppNode({ path, name, description, applicationCategory = 'BusinessApplication' }) {
+  return {
+    '@type': 'WebApplication',
+    '@id': url(`${path}#app`),
+    name,
+    description,
+    url: url(path),
+    applicationCategory,
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: 0,
+      priceCurrency: 'USD',
+    },
+    provider: { '@id': ORG_ID },
+  };
 }
 
 export function breadcrumbNode(items) {

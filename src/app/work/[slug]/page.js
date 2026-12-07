@@ -18,11 +18,12 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const cs = getCaseStudy(slug);
   if (!cs) return {};
+  const description = cs.seoDescription || cs.summary;
   return {
     title: cs.seoTitle || `${cs.client} Case Study`,
-    description: cs.summary,
+    description,
     alternates: { canonical: `/work/${cs.slug}/` },
-    openGraph: { type: 'article', title: cs.title, description: cs.summary, url: `/work/${cs.slug}/` },
+    openGraph: { type: 'article', title: cs.seoTitle || cs.title, description, url: `/work/${cs.slug}/` },
   };
 }
 

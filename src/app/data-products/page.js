@@ -14,9 +14,9 @@ import { PERSON } from '../../lib/site';
 // "data visualization as a service" have 500 a month each, so the title leads with data visualization.
 
 export const metadata = {
-  title: 'Data Visualization Services: Interactive Maps from Public Records',
+  title: 'Interactive Maps & Data Products Engineering',
   description:
-    'Data visualization services: public records and your own data turned into interactive maps, searchable pages and data studies, by the Los Angeles engineer who built Safe Streets Map. Crash, permit, census and location data, with sources shown. Starts with a free 30-minute call.',
+    'Turn public records or internal data into fast Mapbox maps, searchable SEO pages, and data studies — by the builder of Safe Streets Map.',
   alternates: { canonical: '/data-products/' },
 };
 
