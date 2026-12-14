@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { trackConversion } from '../lib/conversions';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, ArrowRight } from 'lucide-react';
 import Honeypot from './Honeypot';
@@ -60,6 +61,13 @@ function Question({ title, hint, children }) {
 export default function EstimatorTool() {
   const [answers, setAnswers] = useState(DEFAULT_ANSWERS);
   const result = useMemo(() => estimate(answers), [answers]);
+  const interacted = useRef(false);
+  const recorded = useRef(false);
+  useEffect(() => {
+    if (!interacted.current || recorded.current || result.empty) return;
+    recorded.current = true;
+    trackConversion('estimate_complete');
+  }, [result]);
 
   // Integration guides link here with ?system=<id> to start from that system.
   useEffect(() => {
@@ -73,7 +81,7 @@ export default function EstimatorTool() {
 
   return (
     <div className="grid lg:grid-cols-5 gap-10 items-start">
-      <form className="lg:col-span-3 print:hidden" onSubmit={(e) => e.preventDefault()}>
+      <form onChangeCapture={() => { interacted.current = true; }} className="lg:col-span-3 print:hidden" onSubmit={(e) => e.preventDefault()}>
         <Question title="Which systems need to connect to NetSuite?">
           <Checks options={SYSTEMS} values={answers.systems} onToggle={toggle('systems')} />
         </Question>

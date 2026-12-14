@@ -1,4 +1,5 @@
 import './globals.css';
+import ConversionEvents from '../components/ConversionEvents';
 
 import { IBM_Plex_Mono, Manrope, Syne } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
@@ -48,6 +49,7 @@ export default function RootLayout({ children }) {
         <JsonLd data={graph(websiteNode(), organizationNode(), personNode())} />
         {/* Production builds only, so local runs stay out of the numbers */}
         {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId={GA_ID} />}
+        <ConversionEvents />
         <PostHogProvider>
           <main data-scroll-container>{children}</main>
         </PostHogProvider>

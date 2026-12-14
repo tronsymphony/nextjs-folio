@@ -3,13 +3,13 @@ import HomeFollow from '../../../components/home-follow';
 import Footer from '../../../components/footer';
 import JsonLd from '../../../components/JsonLd';
 import LeadMagnetCTA from '../../../components/LeadMagnetCTA';
-import { ArrowLink } from '../../../components/ui/Cta';
+import { ArrowLink, PrimaryCta } from '../../../components/ui/Cta';
 import { Block, Callout, DataTable, FaqList, LinkRows, NumberedList, PageHero, Prose, formatDay } from '../../../components/ui/Page';
 import { getTopic, publishedTopics } from '../../../data/netsuiteTopics';
 import { getCaseStudy } from '../../../data/caseStudies';
 import { ORG_ID, PERSON_ID, breadcrumbNode, faqNode, graph, url } from '../../../lib/schema';
 import { CONFIG, RECORDS, SYSTEMS, estimate } from '../../../lib/estimator/netsuite';
-import { PERSON, formatUSD } from '../../../lib/site';
+import { OFFERS, PERSON, formatUSD } from '../../../lib/site';
 
 const APPROACHES = [
   ['connector', 'Connector'],
@@ -88,11 +88,28 @@ export default async function NetSuiteTopicPage({ params }) {
             ['Covers', topic.estimate ? 'Approach, cost, mapping' : 'Approach, trade-offs'],
             ['Questions', `${topic.faqs.length} answered below`],
           ]}
-        />
+        >
+          <div className="space-y-4">
+            <p className="text-muted leading-relaxed">
+              {topic.reviewPrompt || 'Bring one NetSuite workflow and the step that slows your team down. We’ll review the options together in 30 minutes.'}
+            </p>
+            <PrimaryCta href="/call/">Request a free review</PrimaryCta>
+            <div className="text-sm">
+              <ArrowLink href="/netsuite-audit/">See the {formatUSD(OFFERS.audit.price)} written integration audit</ArrowLink>
+            </div>
+          </div>
+        </PageHero>
 
         <Block index={next()} label="The situation">
           <Prose paragraphs={topic.diagnosis} />
         </Block>
+
+        {topic.example && (
+          <Block index={next()} label="Worked example" title={topic.example.title}>
+            <DataTable columns={topic.example.columns} rows={topic.example.rows} />
+            <p className="mt-6 leading-relaxed text-muted">{topic.example.check}</p>
+          </Block>
+        )}
 
         {topic.estimate && (
           <Block index={next()} label="What it costs" title="Cost and timeline by approach">

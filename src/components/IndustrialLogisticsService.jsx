@@ -81,16 +81,15 @@ export default function IndustrialLogisticsService() {
           </div>
 
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-medium tracking-[-0.04em] mb-8">
-            High-Performance Web Platforms for{' '}
+            NetSuite dealer portals for{' '}
             <span className="font-serif italic font-normal">
-              Warehousing & Logistics Leaders
+              forklifts and warehouse equipment
             </span>
           </h1>
 
           <p className="text-lg sm:text-xl text-ink/80 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
-            We build custom ERP-integrated portals, equipment rental engines, and automated lead
-            generation systems that turn market intelligence (like CoStar industrial data) into closed
-            deals.
+            Give buyers a searchable catalog of equipment from NetSuite. Let them check capacity and availability, then send a quote request tied to the exact unit.{' '}
+            <Link className="underline underline-offset-4" href="/work/total-warehouse-netsuite-digital-showroom/">See the Total Warehouse showroom</Link>.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

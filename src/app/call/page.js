@@ -9,7 +9,7 @@ import { CAL_LINK, PERSON } from '../../lib/site';
 export const metadata = {
   title: 'Free 30-Min Tech Review: NetSuite, AI & SEO',
   description:
-    'Book a free 30-minute review of your NetSuite integration, AI-built app, or technical SEO. Share a link and leave with a prioritized fix list.',
+    'Request a free 30-minute review of your NetSuite integration, AI-built app or technical SEO. Get a personal reply within one business day.',
   alternates: { canonical: '/call/' },
 };
 
@@ -27,7 +27,7 @@ export default function CallPage() {
         <section className="pt-36 pb-12 px-4 sm:px-6">
           <div className="container mx-auto max-w-5xl">
             <Eyebrow>30 minutes · Free · Video call</Eyebrow>
-            <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.04em] mt-6 mb-6">Book a free 30-minute review.</h1>
+            <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.04em] mt-6 mb-6">{CAL_LINK ? 'Book' : 'Request'} a free 30-minute review.</h1>
             <p className="text-lg text-muted max-w-2xl">
               You&rsquo;ll talk directly to the senior engineer who builds your work, not a sales rep. {PERSON.yearsExperience} years of
               engineering across NetSuite integrations, app security and technical SEO.
@@ -52,20 +52,17 @@ export default function CallPage() {
                 </div>
                 <p className="mt-4 text-sm text-muted">
                   Calendar not loading?{' '}
-                  <a href={`https://cal.com/${CAL_LINK}`} target="_blank" rel="noopener noreferrer" className="text-accent underline">
+                  <a data-booking="calendar" href={`https://cal.com/${CAL_LINK}`} target="_blank" rel="noopener noreferrer" className="text-accent underline">
                     Open the booking page directly
                   </a>
                   .
                 </p>
+                <details className="mt-6">
+                  <summary className="mb-4 cursor-pointer font-medium">Prefer to arrange a time by email?</summary>
+                  <ReviewForm />
+                </details>
               </>
-            ) : (
-              <>
-                <p className="text-muted mb-6">
-                  Tell me what you&rsquo;d like reviewed (a link helps) and I&rsquo;ll reply within one business day with times that work.
-                </p>
-                <ContactForm source="contact" />
-              </>
-            )}
+            ) : <ReviewForm />}
             <p className="mt-8 text-sm text-muted">
               Already know you want a written assessment? See the fixed-price{' '}
               <Link href="/netsuite-audit/" className="text-accent underline">NetSuite integration audit</Link>.
@@ -74,6 +71,15 @@ export default function CallPage() {
         </section>
       </div>
       <Footer />
+    </>
+  );
+}
+
+function ReviewForm() {
+  return (
+    <>
+      <p className="mb-5 text-muted">I’ll reply within one business day with a few times to choose from.</p>
+      <ContactForm source="review" />
     </>
   );
 }

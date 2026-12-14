@@ -24,6 +24,10 @@ export const caseStudies = [
       'Total Warehouse sells new and used forklifts, warehouse equipment, and automation to customers across the U.S. The product catalog and inventory lived in Oracle NetSuite, but NetSuite’s built-in customer-facing tools didn’t fit how equipment buyers shop. Browsing inventory and getting a quote meant going through a sales rep, and any website copy of the catalog risked drifting out of sync with what was actually in stock.',
     approach: [
       {
+        heading: 'From a capacity search to a specific quote',
+        body: 'A buyer looking for a 5,000 lb forklift can compare units rated for that load or higher. Starting the quote on the product page tells sales which unit caught the buyer’s eye. That ties a general equipment search to a specific item in a catalog of about 1,700 units.',
+      },
+      {
         heading: 'NetSuite as the single source of truth',
         body: 'Rather than maintain a second product database, the showroom syncs product data directly from NetSuite. What customers see reflects what the ERP says is available.',
       },
@@ -55,7 +59,7 @@ export const caseStudies = [
     heroImage: '/images/totalwarehouse-showroom.webp',
     liveUrl: 'https://showroom.totalwarehouse.com',
     publishedAt: '2026-09-22',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-13',
     featured: true,
     order: 3,
     relatedTopics: [],
@@ -75,6 +79,10 @@ export const caseStudies = [
     problem:
       'California publishes detailed collision records, but as bulk datasets that are practically unusable for a rider or driver who just wants to know which roads are dangerous. The data needed to be cleaned, joined, and put on a map someone could actually read.',
     approach: [
+      {
+        heading: 'Why an empty map needs context',
+        body: 'A crash can appear in a city total without a usable location for the map. The data pipeline checks how often reports lack coordinates and flags incomplete coverage. That gives readers a reason to question an apparently quiet area before drawing a conclusion from the map.',
+      },
       {
         heading: 'Data pipeline from public records',
         body: 'Node build scripts turn CCRS crash records and FARS fatal-crash data into compact JSON files, and flag cities whose police reports mostly lack map locations, so undercounted places are labelled rather than shown as quiet.',
@@ -97,13 +105,13 @@ export const caseStudies = [
     // Impressions from Google Search Console, sc-domain:safestreetsmap.com, 2026-11-04 to 2026-12-01: 14,208.
     metrics: [
       { label: 'Pages', value: 'More than 1,500', note: 'Cities, streets, roads and crash statistics' },
-      { label: 'Google search impressions', value: 'About 14,000', note: 'In four weeks, November 2026' },
+      { label: 'Google search impressions', value: '14,208', note: 'Google Search Console, Nov 4–Dec 1, 2026' },
     ],
     quote: null,
     heroImage: '/images/safestreets-map-la.webp',
     liveUrl: 'https://www.safestreetsmap.com/',
     publishedAt: '2026-09-22',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-13',
     featured: true,
     order: 1,
     relatedTopics: [],
@@ -126,6 +134,10 @@ export const caseStudies = [
       'Every city publishes its street sweeping schedule differently: map layers, spreadsheets, a database of street signs, or hand-written text like “NS 2nd Fri, SS 2nd Thu”. None of it answers what a resident wants to know: when is my side of my street swept next, and how often does the city write tickets there? The answers sat in city map viewers that few people find.',
     approach: [
       {
+        heading: 'Turning a day on a sign into a date',
+        body: 'A Thursday sign in Los Angeles leaves a second question. Does this route run on the first and third Thursdays or the second and fourth? The schedule combines the route rotation with the city holiday calendar. A visitor can see the next dates for that block and use the same dates for reminders.',
+      },
+      {
         heading: 'Every city’s format, read into one schedule',
         body: 'Build scripts read each city’s source, from ArcGIS layers and open-data portals to zipped shapefiles in state plane coordinates and New York’s database of 194,870 broom signs, into one model of days, weeks, hours, sides and seasons. Rows the scripts can’t read are left out and logged, never guessed.',
       },
@@ -135,7 +147,7 @@ export const caseStudies = [
       },
       {
         heading: 'A page for every street',
-        body: 'About 10,800 pages, one per street in the largest cities and one per city, ward or neighborhood elsewhere, each titled with the search people type and showing the next sweep dates worked out in the browser.',
+        body: 'About 10,800 pages, one per street in the largest cities and one per city, ward or neighborhood elsewhere, each titled with the search people type and showing the next sweep dates in the initial HTML. The browser keeps the dates current after midnight.',
       },
       {
         heading: 'Next dates people can rely on',
@@ -156,7 +168,7 @@ export const caseStudies = [
     heroImage: '/images/curbreader-street-sweeping.webp',
     liveUrl: 'https://www.curbreader.com/',
     publishedAt: '2026-11-03',
-    updatedAt: '2026-11-03',
+    updatedAt: '2026-12-13',
     featured: true,
     order: 2,
     relatedTopics: [],

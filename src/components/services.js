@@ -38,7 +38,7 @@ export default function Services() {
         title={<>What I work on, and <Accent>what I&rsquo;ve built.</Accent></>}
         lede="Three lines of work: Oracle NetSuite integrations, audits for apps built with AI tools, and technical SEO. Behind them sit fifteen years of engineering, work I've owned end to end for a NetSuite business, and a product I build and run myself."
       >
-        <PrimaryCta href="/call/">Book a free 30-min review</PrimaryCta>
+        <PrimaryCta href="/call/">Request a free 30-min review</PrimaryCta>
         <SecondaryCta href="/work/">See the work</SecondaryCta>
       </PageHero>
 

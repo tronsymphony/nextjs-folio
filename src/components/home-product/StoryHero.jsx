@@ -7,7 +7,7 @@ import { WRAP } from "./ProductHero";
 import { PERSON } from "../../lib/site";
 
 // Chapter 1: Deep Pacific Blue hero with an animated Los Angeles Basin dot-map and soft drifting ocean light,
-// straight-to-the-point left/right split with primary CTA going straight to /contact/, followed immediately by
+// straight-to-the-point left/right split with primary CTA going straight to /call/, followed immediately by
 // the 3-tab Free Analysis tool and Before -> After showcase.
 
 const BADGES = [
@@ -31,7 +31,7 @@ export default function StoryHero() {
   return (
     <>
       {/* Above-the-fold deep Pacific blue hero with animated LA map */}
-      <section className="relative flex min-h-[84vh] flex-col justify-between overflow-hidden bg-[#06253b] pt-28 pb-10 text-white md:min-h-[88vh] md:pt-36">
+      <section className="relative flex min-h-[84vh] flex-col justify-between overflow-hidden bg-[#06253b] pt-20 sm:pt-28 pb-10 text-white md:min-h-[88vh] md:pt-36">
         {/* Animated ocean-blue light ribbons */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -left-[12%] top-[16%] h-[62%] w-[78%] rounded-full bg-[radial-gradient(ellipse_at_center,rgb(14_116_168/0.55),rgb(10_78_120/0.22)_55%,transparent_75%)] blur-3xl will-change-transform motion-safe:animate-[heroDriftA_16s_ease-in-out_infinite]" />
@@ -47,26 +47,26 @@ export default function StoryHero() {
           <BasinMap id="hero-la-map" labels={false} dark />
         </div>
 
-        <div className={`${WRAP} relative my-auto w-full py-10 md:py-16`}>
-          <div className="grid items-end gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <div className={`${WRAP} relative my-auto w-full py-7 sm:py-10 md:py-16`}>
+          <div className="grid items-end gap-5 sm:gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
             {/* Left: badge, punchy headline, 1-liner, 4 proof pills */}
             <div>
               <p className="inline-flex items-center gap-2 rounded-md border border-[#7dd3fc]/35 bg-[#083350]/70 pr-3 font-mono text-[11px] font-medium uppercase tracking-[0.09em] text-[#bae6fd] backdrop-blur">
                 <span className="grid h-6 w-6 place-items-center rounded-[5px] bg-[#7dd3fc] text-[#062236]">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
-                Websites · Google · Orders
+                NetSuite · Shopify · EDI
               </p>
 
               <h1 className="mt-6 text-[clamp(2.5rem,5vw,4.35rem)] font-bold leading-[1.0] tracking-[-0.03em] text-white [text-wrap:balance]">
-                Websites &amp; Systems Built to Bring Customers.
+                NetSuite integrations and custom software for growing businesses.
               </h1>
 
               <p className="mt-4 text-[16px] text-sky-100/75">
-                Websites, Google visibility, and order automation in plain English — {PERSON.yearsExperience} years in Los Angeles.
+                Los Angeles · {PERSON.yearsExperience} years of engineering experience
               </p>
 
-              <ul className="mt-6 flex flex-wrap gap-2">
+              <ul className="mt-6 hidden flex-wrap gap-2 lg:flex">
                 {BADGES.map((b) => (
                   <li
                     key={b}
@@ -82,15 +82,15 @@ export default function StoryHero() {
             {/* Right: straight-to-the-point paragraph + dual arrow-box CTAs */}
             <div className="lg:pb-1">
               <p className="max-w-md text-[17px] leading-relaxed text-sky-50/90 md:text-[18px]">
-                Casa Dev connects your website, Google &amp; ChatGPT search, and back-office orders into one reliable system — handled by one dedicated partner so you stop juggling agencies.
+                I connect Shopify to NetSuite, automate purchase orders and build customer portals for stock checks and quotes.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
                 <Link
-                  href="/contact/"
+                  href="/call/"
                   className="group inline-flex items-center gap-3 rounded-lg bg-[#e6f4fc] py-2 pl-5 pr-2 text-[15px] font-semibold !text-[#062236] transition-colors hover:bg-white"
                 >
-                  Talk to Casa Dev
+                  Free 30-minute review
                   <span
                     className="grid h-8 w-8 place-items-center rounded-md bg-[#06253b] text-[#7dd3fc] transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
@@ -99,18 +99,18 @@ export default function StoryHero() {
                   </span>
                 </Link>
 
-                <a
-                  href="#free-checkup"
+                <Link
+                  href="/work/"
                   className="group inline-flex items-center gap-3 rounded-lg border border-sky-200/30 bg-[#06253b]/50 py-2 pl-5 pr-2 text-[15px] font-semibold !text-white backdrop-blur transition-colors hover:border-sky-200/60 hover:bg-white/10"
                 >
-                  Start Free Analysis
+                  See real projects
                   <span
                     className="grid h-8 w-8 place-items-center rounded-md bg-[#e6f4fc] text-[#062236] transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>

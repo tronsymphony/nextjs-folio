@@ -360,6 +360,7 @@ export const ediDocuments = [
   },
   {
     code: '852',
+    updatedAt: '2026-12-13',
     name: 'Product Activity Data',
     stage: 'catalog',
     from: 'Retailer',
@@ -370,7 +371,7 @@ export const ediDocuments = [
     summary: 'The retailer’s report of your products’ sales and stock, often by store and week, used for replenishment and forecasting.',
     about: [
       'The 852 is a report from a retailer to a supplier: how many units of each of the supplier’s items sold, and how many are in stock, typically by store or distribution center and by week. Some retailers use it to let suppliers manage replenishment.',
-      'It is one of the most useful EDI documents for planning, and one of the least used, because the data rarely has a home in the supplier’s ERP.',
+      'For example, store 14 reports 12 units sold last week and six left on the shelf. At that pace, the stock covers half a week. Before recommending a shipment, check what is already on order and how long delivery takes.',
       'Large retailers often offer the same data through a supplier portal as well. The EDI version is easier to load automatically, which matters once you sell to more than a couple of retailers.',
     ],
     carries: [
@@ -383,7 +384,7 @@ export const ediDocuments = [
     netsuiteDetail:
       'NetSuite has no standard record for retail sell-through. Teams import 852 data into a custom record or a reporting database and use it for forecasts and reorder points, rather than into transactions.',
     mistakes: [
-      'Receiving 852s for months and never loading them anywhere useful.',
+      'Adding a corrected weekly report to the original. Match the retailer, store, item and reporting period first, then apply the partner’s correction rules so sales are counted once.',
       'Mixing the retailer’s item numbers with your own without a cross-reference, so sales can’t be tied to items.',
     ],
     faqs: [

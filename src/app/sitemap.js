@@ -64,7 +64,7 @@ export default function sitemap() {
     priority: 0.7,
   }));
 
-  const edi = ediDocuments.map((d) => ({ url: `${SITE_URL}/edi/${ediSlug(d.code)}/`, priority: 0.6 }));
+  const edi = ediDocuments.map((d) => ({ url: `${SITE_URL}/edi/${ediSlug(d.code)}/`, lastModified: d.updatedAt, priority: 0.6 }));
   const industries = INDUSTRIES.map((i) => ({ url: `${SITE_URL}/industries/${i.slug}/`, priority: 0.85 }));
 
   // The blog posts are noindexed (see posts.js), so they stay out of the sitemap.
