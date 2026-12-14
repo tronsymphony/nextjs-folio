@@ -44,8 +44,8 @@ export const PERSON = {
 };
 
 // Booking. Cal.com username/event slug, e.g. 'nitya/netsuite-fit-call'.
-// TODO(owner): create the event on cal.com and set this.
-export const CAL_LINK = null;
+const calPath = (process.env.NEXT_PUBLIC_CAL_LINK || '').trim().replace(/^https:\/\/cal\.com\//i, '').replace(/\/$/, '');
+export const CAL_LINK = /^[a-z0-9_-]+\/[a-z0-9_-]+$/i.test(calPath) ? calPath : null;
 
 // Offer ladder. TODO(owner): set real numbers; null hides the figure.
 export const OFFERS = {

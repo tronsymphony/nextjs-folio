@@ -98,8 +98,12 @@ export default function EdiHubPage() {
           </ol>
           <p className="mt-6 text-muted max-w-3xl">
             Changes arrive as an <Link href="/edi/edi-860/" className="underline decoration-line underline-offset-4 hover:decoration-ink">860</Link>,
-            and every document is answered with a <Link href="/edi/edi-997/" className="underline decoration-line underline-offset-4 hover:decoration-ink">997</Link>{' '}
-            receipt. Suppliers using a 3PL add the 940 and 945 between the order and the ASN.
+            and partners can use a <Link className="underline" href="/edi/edi-997/">997 acknowledgment</Link> to report whether a file passed their checks.
+            For outsourced shipping, follow the <Link className="underline" href="/edi/edi-940/">940 warehouse order</Link> and the <Link className="underline" href="/edi/edi-945/">945 shipping advice</Link>.
+          </p>
+          <p className="mt-4 text-muted max-w-3xl">
+            Need to know what sold in each store? Read the <Link className="underline" href="/edi/edi-852/">EDI 852 product activity report</Link>.
+            For the status of an open purchase order, use the <Link className="underline" href="/edi/edi-870/">EDI 870 order status report</Link>.
           </p>
         </Block>
 

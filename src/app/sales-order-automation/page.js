@@ -123,7 +123,7 @@ export default function SalesOrderAutomationPage() {
             ['Based in', PERSON.location],
           ]}
         >
-          <PrimaryCta href="/call/">Book a free 30-min call</PrimaryCta>
+          <PrimaryCta href="/call/">Request a free 30-min call</PrimaryCta>
           <SecondaryCta href="/sales-order-automation/example/">See a PO go through it</SecondaryCta>
         </PageHero>
 
@@ -185,6 +185,9 @@ export default function SalesOrderAutomationPage() {
           <LinkRows
             items={[
               { href: '/ai-document-processing/', tag: 'Service', title: 'AI document processing', body: 'How emailed POs, invoices and forms are read and checked.' },
+              { href: '/edi/edi-855/', tag: 'Confirmation', title: 'Show which lines you accepted with an EDI 855' },
+              { href: '/edi/edi-856/', tag: 'Fulfillment', title: 'Match an EDI 856 shipment to the order' },
+              { href: '/edi/edi-810/', tag: 'Invoicing', title: 'Reconcile the EDI 810 invoice with the PO' },
               { href: '/edi/', tag: 'Guide', title: 'EDI documents explained', body: 'The 850, 855, 856 and 810 that structured orders run on.' },
               { href: '/api-integration-services/', tag: 'Service', title: 'Custom API integration', body: 'Store, CRM and ERP kept in sync.' },
               { href: '/netsuite/netsuite-edi-integration/', tag: 'Guide', title: 'NetSuite EDI integration' },

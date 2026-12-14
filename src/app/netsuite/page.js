@@ -129,7 +129,18 @@ export default function NetSuiteHubPage() {
                 href: '/netsuite/material-handling/',
                 tag: 'Industry',
                 title: 'Material handling, logistics & industrial distribution',
-                body: 'Equipment catalogs, rental and RFQ engines, and multi-branch portals on NetSuite.',
+                body: 'Equipment catalogs, quote requests and multi-branch dealer portals on NetSuite.',
+              },
+              {
+                href: '/netsuite/netsuite-rental-management/',
+                tag: 'Rentals',
+                title: 'Equipment rental contracts and invoicing',
+                body: 'Compare billing options and work through an early return.',
+              },
+              {
+                href: '/edi/edi-852/',
+                tag: 'Retail',
+                title: 'Use EDI 852 sales and stock reports to plan replenishment',
               },
               ...(proof ? [{ href: `/work/${proof.slug}/`, tag: `Case study · ${proof.client}`, title: proof.title, body: proof.summary }] : []),
               {

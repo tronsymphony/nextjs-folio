@@ -11,6 +11,7 @@ import { PERSON, SITE_NAME, SITE_URL } from '../../../lib/site';
 
 const SOURCES = {
   contact: 'Contact form',
+  review: 'Free 30-minute review',
   estimator: 'Integration estimator',
   audit: 'Audit inquiry',
   magnet: 'Checklist download',
@@ -109,7 +110,7 @@ export async function POST(request) {
   if (!EMAIL_RE.test(lead.email)) {
     return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
   }
-  if ((lead.source === 'contact' || lead.source === 'audit') && (!lead.name || !lead.message)) {
+  if (['contact', 'review', 'audit'].includes(lead.source) && (!lead.name || !lead.message)) {
     return NextResponse.json({ error: 'Name, email, and message are required.' }, { status: 400 });
   }
 

@@ -500,7 +500,7 @@ export default function SiteCheckup() {
               href="/call/"
               className="shrink-0 font-semibold !text-red-900 underline decoration-red-400 underline-offset-4 hover:!text-accent"
             >
-              Need help fixing this? Book a free call →
+              Need help fixing this? Request a free call →
             </Link>
           </div>
         )}

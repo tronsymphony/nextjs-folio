@@ -77,7 +77,7 @@ export function Block({ label, index, title, id, children, wide = false }) {
             {label}
           </p>
         </div>
-        <div className={wide ? 'lg:col-span-9' : 'lg:col-span-8'} data-reveal>
+        <div className={wide ? 'min-w-0 lg:col-span-9' : 'min-w-0 lg:col-span-8'} data-reveal>
           {title && <h2 className="mb-10 text-[clamp(1.75rem,3.4vw,3rem)] font-medium leading-[1.02] tracking-[-0.035em] max-w-3xl">{title}</h2>}
           {children}
         </div>

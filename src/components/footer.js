@@ -88,7 +88,7 @@ export default function Footer({ cta = true }) {
                 href="/call/"
                 className="mt-6 inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-[15px] font-medium !text-canvas hover:bg-accent transition-colors"
               >
-                Book a free 30-min call
+                Request a free 30-min call
               </Link>
               <p className="mt-6 text-sm text-muted">
                 <Link href="/about/los-angeles/" className={link}>

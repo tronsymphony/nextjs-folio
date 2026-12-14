@@ -24,10 +24,10 @@ export default function ClosingCall() {
           />
           <div className="relative">
             <h2 className="max-w-2xl text-[clamp(2.1rem,4.5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white">
-              Ready to make your website actually bring in business?
+              Where does your team lose time?
             </h2>
             <p className="mt-4 max-w-xl text-lg text-sky-100/75">
-              Tell me what you’re working on — a slow site, Google visibility, or orders your team retypes. Plain English, clear upfront pricing.
+              Show me an order your team has to retype, a slow page or a quote request that gets lost. I’ll explain what I’d fix first and what it would cost.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
@@ -49,7 +49,7 @@ export default function ClosingCall() {
             <p className="mt-5 text-sm text-sky-100/60">
               Prefer a live video walkthrough?{' '}
               <Link href="/call/" className="!text-[#bae6fd] underline decoration-[#7dd3fc]/40 underline-offset-4 hover:!text-white">
-                Book a free 30-min call →
+                Request a free 30-min call →
               </Link>
             </p>
           </div>

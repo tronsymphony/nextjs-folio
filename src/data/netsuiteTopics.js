@@ -11,9 +11,21 @@
 export const netsuiteTopics = [
   {
     slug: 'netsuite-shopify-integration',
+    publishedAt: '2026-09-22',
     // TODO(owner): add your own project experience to `diagnosis` and `gotchas`.
     status: 'published',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-13',
+    reviewPrompt: 'Bring one Shopify order that was hard to reconcile. We’ll look at how a connector, Celigo or custom code would handle it in NetSuite.',
+    example: {
+      title: 'One Shopify order, two shipments and a refund',
+      columns: ['Test order', 'What to check in NetSuite', 'Expected result'],
+      rows: [
+        ['Three $40 items, no tax or shipping', 'Match the Shopify order ID and line IDs.', 'One $120 sales order, even after a retry.'],
+        ['Two ship today, one tomorrow', 'Match each shipment to the original lines.', 'Two fulfillment records covering three units in total.'],
+        ['One unit comes back for a refund', 'Match the refund to the returned line and check the restocking decision.', 'One $40 refund. Net sales are $80.'],
+      ],
+      check: 'Ask each vendor to replay the refund in a sandbox. The second delivery of the same event should leave the refund total at $40. Check sellable stock separately if the returned unit was damaged.',
+    },
     title: 'NetSuite Shopify Integration: Cost & Options',
     description:
       'Compare NetSuite Connector, Celigo, and custom Shopify–NetSuite integrations: 2026 cost ranges, timelines, SKU/order mapping, and setup pitfalls.',
@@ -311,8 +323,10 @@ export const netsuiteTopics = [
   },
   {
     slug: 'netsuite-edi-integration',
+    publishedAt: '2026-10-05',
     status: 'published',
-    updatedAt: '2026-10-05',
+    updatedAt: '2026-12-13',
+    reviewPrompt: 'Bring a trading partner’s document list. We’ll map the order, shipment and invoice to your NetSuite records and flag gaps before testing.',
     title: 'NetSuite EDI Integration: Cost, 850/856 & 810',
     description:
       'NetSuite EDI integration guide: automate 850 POs, 856 ASNs, and 810 invoices, compare EDI providers, 2026 costs, certification & chargeback fixes.',
@@ -373,7 +387,13 @@ export const netsuiteTopics = [
       },
     ],
     relatedCaseStudy: null,
-    relatedLinks: [{ href: '/edi/', tag: 'Reference', title: 'Every EDI document explained: 850, 855, 856, 810 and more' }],
+    relatedLinks: [
+      { href: '/edi/edi-850/', tag: 'Order', title: 'Map an EDI 850 purchase order to a sales order' },
+      { href: '/edi/edi-856/', tag: 'Shipping', title: 'Build the EDI 856 advance ship notice from fulfillment data' },
+      { href: '/edi/edi-810/', tag: 'Billing', title: 'Match the EDI 810 invoice to the original purchase order' },
+      { href: '/edi/edi-852/', tag: 'Reporting', title: 'Read EDI 852 retail sales and stock by store' },
+      { href: '/edi/', tag: 'Reference', title: 'Browse all EDI documents' },
+    ],
     relatedTopics: ['netsuite-3pl-integration', 'netsuite-restlet-vs-rest-api'],
   },
   {
@@ -635,6 +655,7 @@ define(['N/record', 'N/search'], (record, search) => {
   },
   {
     slug: 'netsuite-rental-management',
+    publishedAt: '2026-10-07',
     // Search Console (Sep-Oct 2026): ~20 variants of "netsuite rental management" / "equipment rental netsuite"
     // were landing on /netsuite/material-handling/ at positions 50-90.
     // TODO(owner): name the fields the Total Warehouse "Rented" formula reads, and add any rental gotchas you hit.
@@ -644,7 +665,18 @@ define(['N/record', 'N/search'], (record, search) => {
     // "rental contract billing" and "rental invoicing" rank ~10; asset tracking, rental inventory, project billing and
     // forecasting asks rank 25-65: the FAQs below answer them.
     status: 'published',
-    updatedAt: '2026-12-03',
+    updatedAt: '2026-12-13',
+    reviewPrompt: 'Bring your rate rules and a sample return date. We’ll trace one rental from reservation to final invoice and identify where manual adjustments happen.',
+    example: {
+      title: 'What should the invoice show after an early return?',
+      columns: ['Contract event', 'Example rate rule', 'Billing check'],
+      rows: [
+        ['A forklift is booked for 14 days', '$500 per full week, $100 per extra day', 'The original estimate is $1,000.'],
+        ['The unit comes back after nine billable days', 'The contract allows early returns without a penalty.', 'One week plus two days comes to $700 before tax.'],
+        ['The first week was already billed', 'Subtract the $500 already invoiced.', 'The final invoice adds $200.'],
+      ],
+      check: 'Run this example with your own minimum term and pickup policy. Confirm which timestamp stops billing and which inspection releases the unit for its next rental. Those events can happen on different days.',
+    },
     title: 'NetSuite Rental Management & Contract Billing',
     description:
       'Run equipment rentals on NetSuite: SuiteApp vs. custom records vs. synced rental software — scheduling, contract billing, maintenance & fleet ROI.',

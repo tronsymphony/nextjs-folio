@@ -5,9 +5,9 @@ import IndustrialLogisticsService from '../../../components/IndustrialLogisticsS
 import { ORG_ID, breadcrumbNode, graph, url } from '../../../lib/schema';
 
 export const metadata = {
-  title: 'NetSuite for Material Handling & Logistics',
+  title: 'NetSuite Dealer Portals for Material Handling',
   description:
-    'Custom NetSuite showrooms, equipment rental portals, B2B quote flows, and lead automation for forklift dealers, warehousing, and logistics.',
+    'Connect NetSuite inventory to a searchable equipment showroom. Help forklift buyers find a unit, check availability and request a quote from your sales team.',
   keywords: [
     'Material Handling web development',
     'NetSuite ERP portal developer',

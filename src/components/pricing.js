@@ -20,7 +20,7 @@ const tiers = [
       'What to fix first, whether or not you hire me',
       'A straight answer on fit',
     ],
-    cta: { href: '/call/', label: 'Book the review' },
+    cta: { href: '/call/', label: 'Request the review' },
     featured: true,
   },
   {
@@ -117,7 +117,7 @@ export default function Pricing() {
         <p className="text-center text-sm text-muted mt-10">
           Not sure which applies?{' '}
           <Link href="/call/" className="text-accent underline">
-            Book a free 30-minute review
+            Request a free 30-minute review
           </Link>
           .
         </p>
