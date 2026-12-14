@@ -52,7 +52,7 @@ export const metadata = {
   openGraph: {
     title: "NetSuite Integrations & Custom Software in LA | Casa Dev",
     description:
-      "Websites, Google & ChatGPT visibility, and NetSuite order automation built and maintained by one Los Angeles engineer. Free 30-min call.",
+      "Connect Shopify, EDI and customer portals to NetSuite with a Los Angeles engineer. Compare project costs, explore real builds or request a free 30-minute review.",
     url: "/",
     type: "website",
   },

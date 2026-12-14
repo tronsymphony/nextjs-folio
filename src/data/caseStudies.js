@@ -24,8 +24,8 @@ export const caseStudies = [
       'Total Warehouse sells new and used forklifts, warehouse equipment, and automation to customers across the U.S. The product catalog and inventory lived in Oracle NetSuite, but NetSuite’s built-in customer-facing tools didn’t fit how equipment buyers shop. Browsing inventory and getting a quote meant going through a sales rep, and any website copy of the catalog risked drifting out of sync with what was actually in stock.',
     approach: [
       {
-        heading: 'From a capacity search to a specific quote',
-        body: 'A buyer looking for a 5,000 lb forklift can compare units rated for that load or higher. Starting the quote on the product page tells sales which unit caught the buyer’s eye. That ties a general equipment search to a specific item in a catalog of about 1,700 units.',
+        heading: 'From a search to a specific quote',
+        body: 'Starting the quote on the product page tells sales which unit caught the buyer’s eye. That ties a general equipment search to a specific item in a catalog of about 1,700 units.',
       },
       {
         heading: 'NetSuite as the single source of truth',
